@@ -33,7 +33,7 @@
       },
       {
         "type": "prose",
-        "html": "Nothing in the library is ever a float, so a reported rank is a fact about the map rather than an artefact of rounding, and every decomposition is rebuilt and multiplied back out against the map before it is printed. The solver route writes its refutations as DRAT and has <code>drat-trim</code> check them, so a lower bound from a solver is verifiable rather than trusted, and the theorems the routes rest on are stated and proved in <code>article/bilinear-rank.pdf</code>. <strong>Every count the repository can re-derive is re-derived from the built binaries on every push</strong>, by <code>reproduce/measure.py --check</code>. The few it cannot are named one at a time, with what each would cost to run, in <code>reproduce/questions.py</code>, so a carried number says on its own row that nothing re-derives it."
+        "html": "Nothing in the library is ever a float, so a reported rank is a fact about the map rather than an artefact of rounding, and every decomposition is rebuilt and multiplied back out against the map before it is printed. The solver route writes its refutations as DRAT and has <code>drat-trim</code> check them, so a lower bound from a solver is verifiable rather than trusted, and the theorems the routes rest on are stated and proved in <code>writeup/article/bilinear-rank.pdf</code>. <strong>Every count the repository can re-derive is re-derived from the built binaries on every push</strong>, by <code>evidence/reproduce/measure.py --check</code>. The few it cannot are named one at a time, with what each would cost to run, in <code>evidence/reproduce/questions.py</code>, so a carried number says on its own row that nothing re-derives it."
       },
       {
         "type": "heading",
@@ -41,7 +41,7 @@
       },
       {
         "type": "prose",
-        "html": "Multiplying two 5-coefficient polynomials over GF(2) takes 25 multiplications done naively, and the cheap descent brings that to 14. Nine, ten and eleven products are then refused by <code>rank_lower_bound</code> before the search opens a single node. Twelve is ruled out by exhaustion, <strong>146 402 553 nodes</strong> walked to the end of the tree. <code>lower-the-bound</code> then exhibits a thirteen in <strong>80 nodes</strong>. Floor and ceiling meet, so the rank is exactly <strong>13</strong>, and both halves of that are now proved inside the repository. Barbulescu, Detrey, Estibals and Zimmermann published the same 13 in 2012, so nothing here beats it; what changed is that the line no longer rests on their reporting it. Sources: <code>descent_search/results.json</code>, <code>descent_search/what-the-exact-search-decides.md</code>, <code>incumbent_search/what-it-reaches.md</code>."
+        "html": "Multiplying two 5-coefficient polynomials over GF(2) takes 25 multiplications done naively, and the cheap descent brings that to 14. Nine, ten and eleven products are then refused by <code>rank_lower_bound</code> before the search opens a single node. Twelve is ruled out by exhaustion, <strong>146 402 553 nodes</strong> walked to the end of the tree. <code>tighten-rank-bound</code> then exhibits a thirteen in <strong>80 nodes</strong>. Floor and ceiling meet, so the rank is exactly <strong>13</strong>, and both halves of that are now proved inside the repository. Barbulescu, Detrey, Estibals and Zimmermann published the same 13 in 2012, so nothing here beats it; what changed is that the line no longer rests on their reporting it. Sources: <code>methods/bilinear_rank/greedy_heuristic/results.json</code>, <code>methods/bilinear_rank/exhaustive/what-it-decides.md</code>, <code>methods/bilinear_rank/branch_and_bound/what-it-reaches.md</code>."
       },
       {
         "type": "figure",
@@ -62,7 +62,7 @@
           ],
           "note": "nodes, F2 5x5 polynomial multiplication, log scale"
         },
-        "caption": "The two halves that close the map, and they cost nothing like the same. The refutation is the floor and the exhibit is the ceiling, and neither is the answer on its own. Sources: <code>descent_search/what-the-exact-search-decides.md</code> and <code>incumbent_search/what-it-reaches.md</code>."
+        "caption": "The two halves that close the map, and they cost nothing like the same. The refutation is the floor and the exhibit is the ceiling, and neither is the answer on its own. Sources: <code>methods/bilinear_rank/exhaustive/what-it-decides.md</code> and <code>methods/bilinear_rank/branch_and_bound/what-it-reaches.md</code>."
       },
       {
         "type": "heading",
@@ -142,7 +142,7 @@
             "desc": "C++20 on Givaro, thirteen tools, MIT. A test suite that asserts every published count, in about two minutes."
           },
           {
-            "href": "https://github.com/Tewf/tensor-rank-toolkit/blob/main/article/bilinear-rank.pdf",
+            "href": "https://github.com/Tewf/tensor-rank-toolkit/blob/main/writeup/article/bilinear-rank.pdf",
             "tag": "PDF",
             "title": "The write-up",
             "desc": "Definitions, theorems and proofs: the first descent step exact by Rado-Edmonds, the descent sound and terminating, the orbit quotient invariant."
@@ -191,7 +191,7 @@
       },
       {
         "type": "prose",
-        "html": "Rien dans la bibliothèque n'est jamais un flottant, de sorte qu'un rang rapporté est un fait portant sur l'application et non un artefact d'arrondi, et chaque décomposition est reconstruite et remultipliée contre l'application avant d'être affichée. La voie du solveur écrit ses réfutations en DRAT et les fait vérifier par <code>drat-trim</code>, si bien qu'une borne inférieure venue d'un solveur est vérifiable et non pas crue sur parole, et les théorèmes sur lesquels reposent ces voies sont énoncés et démontrés dans <code>article/bilinear-rank.pdf</code>. <strong>Chaque décompte que le dépôt sait redériver est redérivé depuis les binaires construits à chaque poussée</strong>, par <code>reproduce/measure.py --check</code>. Les quelques-uns qu'il ne sait pas redériver sont nommés un par un, avec ce que chacun coûterait à relancer, dans <code>reproduce/questions.py</code> : un nombre reporté dit ainsi sur sa propre ligne que rien ne le redérive."
+        "html": "Rien dans la bibliothèque n'est jamais un flottant, de sorte qu'un rang rapporté est un fait portant sur l'application et non un artefact d'arrondi, et chaque décomposition est reconstruite et remultipliée contre l'application avant d'être affichée. La voie du solveur écrit ses réfutations en DRAT et les fait vérifier par <code>drat-trim</code>, si bien qu'une borne inférieure venue d'un solveur est vérifiable et non pas crue sur parole, et les théorèmes sur lesquels reposent ces voies sont énoncés et démontrés dans <code>writeup/article/bilinear-rank.pdf</code>. <strong>Chaque décompte que le dépôt sait redériver est redérivé depuis les binaires construits à chaque poussée</strong>, par <code>evidence/reproduce/measure.py --check</code>. Les quelques-uns qu'il ne sait pas redériver sont nommés un par un, avec ce que chacun coûterait à relancer, dans <code>evidence/reproduce/questions.py</code> : un nombre reporté dit ainsi sur sa propre ligne que rien ne le redérive."
       },
       {
         "type": "heading",
@@ -199,7 +199,7 @@
       },
       {
         "type": "prose",
-        "html": "Multiplier deux polynômes à 5 coefficients sur GF(2) demande 25 multiplications de façon naïve, et la descente bon marché ramène cela à 14. Neuf, dix et onze produits sont ensuite refusés par <code>rank_lower_bound</code> avant que la recherche n'ouvre le moindre nœud. Douze est écarté par exhaustion, <strong>146 402 553 nœuds</strong> parcourus jusqu'au bout de l'arbre. <code>lower-the-bound</code> exhibe alors un treize en <strong>80 nœuds</strong>. Le plancher et le plafond se rejoignent : le rang vaut donc exactement <strong>13</strong>, et les deux moitiés en sont désormais démontrées à l'intérieur du dépôt. Barbulescu, Detrey, Estibals et Zimmermann ont publié ce même 13 en 2012, et rien ici ne les dépasse ; ce qui a changé, c'est que la ligne ne repose plus sur le fait qu'ils l'aient rapporté. Sources : <code>descent_search/results.json</code>, <code>descent_search/what-the-exact-search-decides.md</code>, <code>incumbent_search/what-it-reaches.md</code>."
+        "html": "Multiplier deux polynômes à 5 coefficients sur GF(2) demande 25 multiplications de façon naïve, et la descente bon marché ramène cela à 14. Neuf, dix et onze produits sont ensuite refusés par <code>rank_lower_bound</code> avant que la recherche n'ouvre le moindre nœud. Douze est écarté par exhaustion, <strong>146 402 553 nœuds</strong> parcourus jusqu'au bout de l'arbre. <code>tighten-rank-bound</code> exhibe alors un treize en <strong>80 nœuds</strong>. Le plancher et le plafond se rejoignent : le rang vaut donc exactement <strong>13</strong>, et les deux moitiés en sont désormais démontrées à l'intérieur du dépôt. Barbulescu, Detrey, Estibals et Zimmermann ont publié ce même 13 en 2012, et rien ici ne les dépasse ; ce qui a changé, c'est que la ligne ne repose plus sur le fait qu'ils l'aient rapporté. Sources : <code>methods/bilinear_rank/greedy_heuristic/results.json</code>, <code>methods/bilinear_rank/exhaustive/what-it-decides.md</code>, <code>methods/bilinear_rank/branch_and_bound/what-it-reaches.md</code>."
       },
       {
         "type": "figure",
@@ -220,7 +220,7 @@
           ],
           "note": "nœuds, multiplication de polynômes F2 5x5, échelle log"
         },
-        "caption": "Les deux moitiés qui referment l'application, et elles sont loin de coûter la même chose. La réfutation est le plancher, l'exhibition est le plafond, et aucune des deux n'est la réponse à elle seule. Sources : <code>descent_search/what-the-exact-search-decides.md</code> et <code>incumbent_search/what-it-reaches.md</code>."
+        "caption": "Les deux moitiés qui referment l'application, et elles sont loin de coûter la même chose. La réfutation est le plancher, l'exhibition est le plafond, et aucune des deux n'est la réponse à elle seule. Sources : <code>methods/bilinear_rank/exhaustive/what-it-decides.md</code> et <code>methods/bilinear_rank/branch_and_bound/what-it-reaches.md</code>."
       },
       {
         "type": "heading",
@@ -300,7 +300,7 @@
             "desc": "C++20 sur Givaro, treize outils, licence MIT. Une suite de tests qui assertit chaque décompte publié, en deux minutes environ."
           },
           {
-            "href": "https://github.com/Tewf/tensor-rank-toolkit/blob/main/article/bilinear-rank.pdf",
+            "href": "https://github.com/Tewf/tensor-rank-toolkit/blob/main/writeup/article/bilinear-rank.pdf",
             "tag": "PDF",
             "title": "L'écrit",
             "desc": "Définitions, théorèmes et preuves : la première étape de la descente exacte par Rado-Edmonds, la descente correcte et terminante, le quotient par les orbites invariant."

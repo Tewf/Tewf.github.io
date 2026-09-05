@@ -33,7 +33,7 @@
       },
       {
         "type": "prose",
-        "html": "<strong>The descent&rsquo;s expensive step is priced badly, and that is the finding the internship left behind.</strong> Step 3 scans the full pool of rank-one maps. Across the four polynomial fixtures it improved the answer in <em>two</em> of four cases, by one product each, and cost between 58 and 184 times what the first two steps cost together. Any continuation that only makes step 3 faster optimises the part that mostly does not pay. Source: <code>fixtures/README.md</code>."
+        "html": "<strong>The descent&rsquo;s expensive step is priced badly, and that is the finding the internship left behind.</strong> Step 3 scans the full pool of rank-one maps. Across the four polynomial fixtures it improved the answer in <em>two</em> of four cases, by one product each, and cost between 58 and 184 times what the first two steps cost together. Any continuation that only makes step 3 faster optimises the part that mostly does not pay. Source: <code>evidence/fixtures/README.md</code>."
       },
       {
         "type": "figure",
@@ -63,7 +63,7 @@
           ],
           "unit": " multiplications"
         },
-        "caption": "What the descent alone reaches on the four polynomial fixtures, naive count against result. Source: <code>fixtures/README.md</code> and <code>descent_search/results.json</code>, produced by <code>minimise-rank</code>."
+        "caption": "What the descent alone reaches on the four polynomial fixtures, naive count against result. Source: <code>evidence/fixtures/README.md</code> and <code>methods/bilinear_rank/greedy_heuristic/results.json</code>, produced by <code>minimise-rank</code>."
       },
       {
         "type": "heading",
@@ -87,11 +87,11 @@
       },
       {
         "type": "prose",
-        "html": "Strassen&rsquo;s seven products and Winograd&rsquo;s proof that six are impossible, neither assumed and both recomputed from the tensor, in 0.55 s in all. GF(16) is the expensive one, 38.8 minutes for the refutation alone; F3 3&times;6&rsquo;s refutation of nine takes 7.65 s. <strong>The 13 and the 10 are the values Barbulescu, Detrey, Estibals and Zimmermann published in 2012</strong>, so nothing here beats them; what changed is that both halves are now proved inside the repository instead of half of each being cited. Sources: <code>famous_tensors/decided-exactly.md</code>, <code>what-it-computes.md</code>, <code>incumbent_search/what-it-reaches.md</code>, <code>state-of-the-art/what-is-missing.md</code>."
+        "html": "Strassen&rsquo;s seven products and Winograd&rsquo;s proof that six are impossible, neither assumed and both recomputed from the tensor, in 0.55 s in all. GF(16) is the expensive one, 38.8 minutes for the refutation alone; F3 3&times;6&rsquo;s refutation of nine takes 7.65 s. <strong>The 13 and the 10 are the values Barbulescu, Detrey, Estibals and Zimmermann published in 2012</strong>, so nothing here beats them; what changed is that both halves are now proved inside the repository instead of half of each being cited. Sources: <code>evidence/benchmark_tensors/decided-exactly.md</code>, <code>what-it-computes.md</code>, <code>methods/bilinear_rank/branch_and_bound/what-it-reaches.md</code>, <code>writeup/the-research-front/what-is-missing.md</code>."
       },
       {
         "type": "prose",
-        "html": "One case shows what the extra levels are for. Length-7 cyclic convolution over F2 sits at 15 after the descent, and its step-3 shortlist is <strong>0 of 16 129</strong>: not one rank-one map strictly improves it, so a first-improvement greedy has nowhere to step. Cutting the same tree at the incumbent instead of at a target reaches <strong>13 in 22 nodes</strong>, which is the published rank. Source: <code>incumbent_search/what-it-reaches.md</code>."
+        "html": "One case shows what the extra levels are for. Length-7 cyclic convolution over F2 sits at 15 after the descent, and its step-3 shortlist is <strong>0 of 16 129</strong>: not one rank-one map strictly improves it, so a first-improvement greedy has nowhere to step. Cutting the same tree at the incumbent instead of at a target reaches <strong>13 in 22 nodes</strong>, which is the published rank. Source: <code>methods/bilinear_rank/branch_and_bound/what-it-reaches.md</code>."
       },
       {
         "type": "heading",
@@ -99,7 +99,7 @@
       },
       {
         "type": "prose",
-        "html": "&ldquo;State of the art&rdquo; is only earned against somebody else&rsquo;s code on the same question, so the baseline is <a href=\"https://github.com/coolcomputery/tensor-cpd-search\"><code>yang2025</code>&rsquo;s own public implementation</a>, cloned outside the tree and run on this machine. Same question, one core, 2&times;2 matrix multiplication over GF(2): refuting six products costs their Java <strong>0.954 s</strong> and their Python <strong>30.45 s</strong>, against <strong>0.0362 s</strong> here, and <strong>0.0013 s</strong> with the orbit quotient. The whole sweep is 1.385 s against 0.0554 s. Source: <code>state-of-the-art/comparing-against-the-baseline.md</code>."
+        "html": "&ldquo;State of the art&rdquo; is only earned against somebody else&rsquo;s code on the same question, so the baseline is <a href=\"https://github.com/coolcomputery/tensor-cpd-search\"><code>yang2025</code>&rsquo;s own public implementation</a>, cloned outside the tree and run on this machine. Same question, one core, 2&times;2 matrix multiplication over GF(2): refuting six products costs their Java <strong>0.954 s</strong> and their Python <strong>30.45 s</strong>, against <strong>0.0362 s</strong> here, and <strong>0.0013 s</strong> with the orbit quotient. The whole sweep is 1.385 s against 0.0554 s. Source: <code>writeup/the-research-front/comparing-against-the-baseline.md</code>."
       },
       {
         "type": "prose",
@@ -129,7 +129,7 @@
           ],
           "note": "nodes to refute six products for 2x2 matmul over GF(2), log scale"
         },
-        "caption": "Nodes visited refuting six products for 2&times;2 matrix multiplication. The first two are the same algorithm written twice, in two languages; the third is a different algorithm. Source: <code>state-of-the-art/comparing-against-the-baseline.md</code>."
+        "caption": "Nodes visited refuting six products for 2&times;2 matrix multiplication. The first two are the same algorithm written twice, in two languages; the third is a different algorithm. Source: <code>writeup/the-research-front/comparing-against-the-baseline.md</code>."
       },
       {
         "type": "prose",
@@ -141,11 +141,11 @@
       },
       {
         "type": "prose",
-        "html": "Two published values are matched and two are not. <code>gf32_multiplication</code> reaches <strong>14</strong> against a published <code>mu_2(5) = 13</code>, and <code>gf64_multiplication</code> reaches <strong>20</strong> against <code>mu_2(6) = 15</code>. On 3&times;3&times;3 matrix multiplication the plateau walk reaches 24 where Laderman published 23 in 1976, and the exhaustive search does not reach that shape at all: its refutation is projected at about ten hours and has not been run. Sources: <code>fixtures/published-targets.md</code>, <code>famous_tensors/README.md</code>."
+        "html": "Three published values are now met and one is not. <code>gf32_multiplication</code> is taken to <strong>13</strong>, meeting <code>mu_2(5) = 13</code> in 1 873 nodes, and <code>gf64_multiplication</code> to <strong>19</strong> against <code>mu_2(6) = 15</code>, both by the branch and bound cutting the same tree at the incumbent, after the descent had stopped at 16 and 20. On 3&times;3&times;3 matrix multiplication the plateau walk reaches 24 where Laderman published 23 in 1976, and the exhaustive search does not reach that shape at all: its refutation is projected at about ten hours and has not been run. Sources: <code>evidence/fixtures/published-targets.md</code>, <code>evidence/benchmark_tensors/README.md</code>."
       },
       {
         "type": "prose",
-        "html": "The one genuinely open map here is F2 4&times;7, bracketed at 15 &le; rank &le; 16: the lower bound is the literature&rsquo;s, the upper one is this repository&rsquo;s, and neither side has closed it. Source: <code>state-of-the-art/where-we-stand.md</code>."
+        "html": "The one genuinely open map here is F2 4&times;7, bracketed at 15 &le; rank &le; 16: the lower bound is the literature&rsquo;s, the upper one is this repository&rsquo;s, and neither side has closed it. Source: <code>writeup/the-research-front/where-we-stand.md</code>."
       },
       {
         "type": "heading",
@@ -153,7 +153,7 @@
       },
       {
         "type": "prose",
-        "html": "<code>yang2025</code> prunes by rank sums and by rref; <code>covanov2019</code>&rsquo;s quotient removes whole orbits. <strong>They are different mechanisms, and nothing shows they cannot be combined.</strong> No paper found publishes that combination, and neither does this repository: it is an open direction rather than a result, and it is the one this work would take next. Source: <code>state-of-the-art/comparing-against-the-baseline.md</code>."
+        "html": "<code>yang2025</code> prunes by rank sums and by rref; <code>covanov2019</code>&rsquo;s quotient removes whole orbits. <strong>They are different mechanisms, and nothing shows they cannot be combined.</strong> No paper found publishes that combination, and neither does this repository: it is an open direction rather than a result, and it is the one this work would take next. Source: <code>writeup/the-research-front/comparing-against-the-baseline.md</code>."
       },
       {
         "type": "caveat",
@@ -217,7 +217,7 @@
       },
       {
         "type": "prose",
-        "html": "<strong>L'étape coûteuse de la descente est mal tarifée, et c'est le résultat que le stage a laissé derrière lui.</strong> L'étape 3 balaie le vivier complet des applications de rang un. Sur les quatre applications polynomiales, elle a amélioré la réponse dans <em>deux</em> cas sur quatre, d'un produit chacun, pour un coût compris entre 58 et 184 fois celui des deux premières étapes réunies. Toute suite qui ne ferait qu'accélérer l'étape 3 optimiserait la partie qui, le plus souvent, ne rapporte rien. Source : <code>fixtures/README.md</code>."
+        "html": "<strong>L'étape coûteuse de la descente est mal tarifée, et c'est le résultat que le stage a laissé derrière lui.</strong> L'étape 3 balaie le vivier complet des applications de rang un. Sur les quatre applications polynomiales, elle a amélioré la réponse dans <em>deux</em> cas sur quatre, d'un produit chacun, pour un coût compris entre 58 et 184 fois celui des deux premières étapes réunies. Toute suite qui ne ferait qu'accélérer l'étape 3 optimiserait la partie qui, le plus souvent, ne rapporte rien. Source : <code>evidence/fixtures/README.md</code>."
       },
       {
         "type": "figure",
@@ -247,7 +247,7 @@
           ],
           "unit": " multiplications"
         },
-        "caption": "Ce que la descente seule atteint sur les quatre applications polynomiales, décompte naïf contre résultat. Source : <code>fixtures/README.md</code> et <code>descent_search/results.json</code>, produits par <code>minimise-rank</code>."
+        "caption": "Ce que la descente seule atteint sur les quatre applications polynomiales, décompte naïf contre résultat. Source : <code>evidence/fixtures/README.md</code> et <code>methods/bilinear_rank/greedy_heuristic/results.json</code>, produits par <code>minimise-rank</code>."
       },
       {
         "type": "heading",
@@ -271,11 +271,11 @@
       },
       {
         "type": "prose",
-        "html": "Les sept produits de Strassen et la preuve de Winograd que six sont impossibles, ni l'un ni l'autre supposés, tous deux recalculés depuis le tenseur, en 0,55 s au total. GF(16) est le cas coûteux, 38,8 minutes pour la seule réfutation ; celle de neuf pour F3 3&times;6 prend 7,65 s. <strong>Le 13 et le 10 sont les valeurs publiées par Barbulescu, Detrey, Estibals et Zimmermann en 2012</strong> : rien ici ne les dépasse. Ce qui a changé, c'est que les deux moitiés sont désormais démontrées à l'intérieur du dépôt, au lieu que la moitié de chacune soit citée. Sources : <code>famous_tensors/decided-exactly.md</code>, <code>what-it-computes.md</code>, <code>incumbent_search/what-it-reaches.md</code>, <code>state-of-the-art/what-is-missing.md</code>."
+        "html": "Les sept produits de Strassen et la preuve de Winograd que six sont impossibles, ni l'un ni l'autre supposés, tous deux recalculés depuis le tenseur, en 0,55 s au total. GF(16) est le cas coûteux, 38,8 minutes pour la seule réfutation ; celle de neuf pour F3 3&times;6 prend 7,65 s. <strong>Le 13 et le 10 sont les valeurs publiées par Barbulescu, Detrey, Estibals et Zimmermann en 2012</strong> : rien ici ne les dépasse. Ce qui a changé, c'est que les deux moitiés sont désormais démontrées à l'intérieur du dépôt, au lieu que la moitié de chacune soit citée. Sources : <code>evidence/benchmark_tensors/decided-exactly.md</code>, <code>what-it-computes.md</code>, <code>methods/bilinear_rank/branch_and_bound/what-it-reaches.md</code>, <code>writeup/the-research-front/what-is-missing.md</code>."
       },
       {
         "type": "prose",
-        "html": "Un cas montre à quoi servent les niveaux supplémentaires. La convolution cyclique de longueur 7 sur F2 reste à 15 après la descente, et la liste courte de son étape 3 est de <strong>0 sur 16 129</strong> : pas une seule application de rang un ne l'améliore strictement, si bien qu'un glouton à première amélioration n'a nulle part où aller. Couper le même arbre au meilleur candidat courant plutôt qu'à une cible atteint <strong>13 en 22 nœuds</strong>, ce qui est le rang publié. Source : <code>incumbent_search/what-it-reaches.md</code>."
+        "html": "Un cas montre à quoi servent les niveaux supplémentaires. La convolution cyclique de longueur 7 sur F2 reste à 15 après la descente, et la liste courte de son étape 3 est de <strong>0 sur 16 129</strong> : pas une seule application de rang un ne l'améliore strictement, si bien qu'un glouton à première amélioration n'a nulle part où aller. Couper le même arbre au meilleur candidat courant plutôt qu'à une cible atteint <strong>13 en 22 nœuds</strong>, ce qui est le rang publié. Source : <code>methods/bilinear_rank/branch_and_bound/what-it-reaches.md</code>."
       },
       {
         "type": "heading",
@@ -283,7 +283,7 @@
       },
       {
         "type": "prose",
-        "html": "L'« état de l'art » ne se gagne que contre le code de quelqu'un d'autre sur la même question : la référence est donc <a href=\"https://github.com/coolcomputery/tensor-cpd-search\">l'implémentation publique de <code>yang2025</code></a>, clonée hors de l'arborescence et exécutée sur cette machine. Même question, un seul cœur, multiplication de matrices 2&times;2 sur GF(2) : réfuter six produits coûte <strong>0,954 s</strong> à leur Java et <strong>30,45 s</strong> à leur Python, contre <strong>0,0362 s</strong> ici, et <strong>0,0013 s</strong> avec le quotient par les orbites. Le balayage complet est de 1,385 s contre 0,0554 s. Source : <code>state-of-the-art/comparing-against-the-baseline.md</code>."
+        "html": "L'« état de l'art » ne se gagne que contre le code de quelqu'un d'autre sur la même question : la référence est donc <a href=\"https://github.com/coolcomputery/tensor-cpd-search\">l'implémentation publique de <code>yang2025</code></a>, clonée hors de l'arborescence et exécutée sur cette machine. Même question, un seul cœur, multiplication de matrices 2&times;2 sur GF(2) : réfuter six produits coûte <strong>0,954 s</strong> à leur Java et <strong>30,45 s</strong> à leur Python, contre <strong>0,0362 s</strong> ici, et <strong>0,0013 s</strong> avec le quotient par les orbites. Le balayage complet est de 1,385 s contre 0,0554 s. Source : <code>writeup/the-research-front/comparing-against-the-baseline.md</code>."
       },
       {
         "type": "prose",
@@ -313,7 +313,7 @@
           ],
           "note": "nœuds pour réfuter six produits, matmul 2x2 sur GF(2), échelle log"
         },
-        "caption": "Nœuds visités pour réfuter six produits pour la multiplication de matrices 2&times;2. Les deux premiers sont le même algorithme écrit deux fois, dans deux langages ; le troisième est un algorithme différent. Source : <code>state-of-the-art/comparing-against-the-baseline.md</code>."
+        "caption": "Nœuds visités pour réfuter six produits pour la multiplication de matrices 2&times;2. Les deux premiers sont le même algorithme écrit deux fois, dans deux langages ; le troisième est un algorithme différent. Source : <code>writeup/the-research-front/comparing-against-the-baseline.md</code>."
       },
       {
         "type": "prose",
@@ -325,11 +325,11 @@
       },
       {
         "type": "prose",
-        "html": "Deux valeurs publiées sont égalées, deux ne le sont pas. <code>gf32_multiplication</code> atteint <strong>14</strong> face à un <code>mu_2(5) = 13</code> publié, et <code>gf64_multiplication</code> atteint <strong>20</strong> face à <code>mu_2(6) = 15</code>. Sur la multiplication de matrices 3&times;3&times;3, la marche sur plateau atteint 24 là où Laderman a publié 23 en 1976, et la recherche exhaustive n'atteint pas cette taille du tout : sa réfutation est projetée à une dizaine d'heures et n'a pas été lancée. Sources : <code>fixtures/published-targets.md</code>, <code>famous_tensors/README.md</code>."
+        "html": "Trois valeurs publiées sont désormais égalées, une ne l'est pas. <code>gf32_multiplication</code> est amené à <strong>13</strong>, égalant <code>mu_2(5) = 13</code> en 1 873 nœuds, et <code>gf64_multiplication</code> à <strong>19</strong> face à <code>mu_2(6) = 15</code>, tous deux par la séparation et évaluation qui élague le même arbre au titulaire, là où la descente s'était arrêtée à 16 et 20. Sur la multiplication de matrices 3&times;3&times;3, la marche sur plateau atteint 24 là où Laderman a publié 23 en 1976, et la recherche exhaustive n'atteint pas cette taille du tout : sa réfutation est projetée à une dizaine d'heures et n'a pas été lancée. Sources : <code>evidence/fixtures/published-targets.md</code>, <code>evidence/benchmark_tensors/README.md</code>."
       },
       {
         "type": "prose",
-        "html": "La seule application véritablement ouverte ici est F2 4&times;7, encadrée par 15 &le; rang &le; 16 : la borne inférieure est celle de la littérature, la borne supérieure est celle de ce dépôt, et aucun des deux côtés ne l'a refermée. Source : <code>state-of-the-art/where-we-stand.md</code>."
+        "html": "La seule application véritablement ouverte ici est F2 4&times;7, encadrée par 15 &le; rang &le; 16 : la borne inférieure est celle de la littérature, la borne supérieure est celle de ce dépôt, et aucun des deux côtés ne l'a refermée. Source : <code>writeup/the-research-front/where-we-stand.md</code>."
       },
       {
         "type": "heading",
@@ -337,7 +337,7 @@
       },
       {
         "type": "prose",
-        "html": "<code>yang2025</code> élague par sommes de rangs et par rref ; le quotient de <code>covanov2019</code> retire des orbites entières. <strong>Ce sont des mécanismes différents, et rien ne montre qu'ils ne peuvent pas être combinés.</strong> Aucun article trouvé ne publie cette combinaison, et ce dépôt non plus : c'est une direction ouverte et non un résultat, et c'est celle que ce travail prendrait ensuite. Source : <code>state-of-the-art/comparing-against-the-baseline.md</code>."
+        "html": "<code>yang2025</code> élague par sommes de rangs et par rref ; le quotient de <code>covanov2019</code> retire des orbites entières. <strong>Ce sont des mécanismes différents, et rien ne montre qu'ils ne peuvent pas être combinés.</strong> Aucun article trouvé ne publie cette combinaison, et ce dépôt non plus : c'est une direction ouverte et non un résultat, et c'est celle que ce travail prendrait ensuite. Source : <code>writeup/the-research-front/comparing-against-the-baseline.md</code>."
       },
       {
         "type": "caveat",
