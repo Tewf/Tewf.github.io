@@ -21,12 +21,12 @@ const attr = (s) => String(s)
    information the audience needs, so they are the first sentence underneath
    rather than a label announcing the name. */
 const hero = (b, ctx) => `
-  <section class="hero${b.lines ? ' home' : ''}">
+  <section class="hero${b.lines ? ' home' : ''}" id="opening">
     <div class="hero-id">
     ${b.lines
       ? `<h1 class="stacked">${b.lines.map((line, i) =>
           `<span class="line${i ? ' dim' : ''}">${line}</span>`).join('')}</h1>`
-      : `<h1>${b.title}</h1>`}
+      : `<h1${ctx.slug ? vtName(ctx.slug) : ''}>${b.title}</h1>`}
     <p class="lede">${b.lede}</p>
     ${b.actions ? `<p class="actions">${b.actions.map((a, i) =>
       `<a class="btn${i ? '' : ' primary'}" href="${attr(resolve(a.href, ctx.base))}">${a.label}</a>`).join('')}</p>` : ''}
@@ -57,6 +57,14 @@ const byRank = (one, other) =>
   (one.still ? 0 : 1) - (other.still ? 0 : 1) || (one.lead ?? Infinity) - (other.lead ?? Infinity);
 const asset = (s) => (s.startsWith('http') ? s : '/site/' + s);
 
+/* The name a row's title shares with the title of the page it opens, so a
+   browser that supports cross-document view transitions moves the one into the
+   other on navigation. It is the last path segment, which both sides know. */
+const vtName = (path) => {
+  const slug = String(path).split('/').filter(Boolean).pop();
+  return slug ? ` style="view-transition-name: t-${attr(slug)}"` : '';
+};
+
 const index = (b, ctx) => `
   <section class="index" aria-labelledby="index-h">
     <h2 id="index-h">${b.title}</h2>
@@ -68,7 +76,7 @@ const index = (b, ctx) => `
       <li class="row">
         <a href="${attr(resolve(p.href, ctx.base))}">
           <span class="r-name">
-            <span class="r-title">${p.title}</span>
+            <span class="r-title"${vtName(p.href)}>${p.title}</span>
             <span class="r-line">${p.line}</span>
           </span>
           ${measured ? `<span class="r-result">${text(measured.result, ctx.lang)}</span>` : '<span class="r-result"></span>'}

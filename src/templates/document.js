@@ -48,6 +48,7 @@ ${hreflang}
 <link rel="icon" href="/site/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/site/tokens.css">
 <link rel="stylesheet" href="/src/styles/style.css">
+<link rel="expect" href="#opening" blocking="render">
 </head>
 <body>
 <!--

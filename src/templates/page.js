@@ -44,7 +44,7 @@ export function renderPage ({ site, pages, page, lang }) {
 
   const body = [
     header(site, pages, page, lang, base, alternate),
-    `<main class="wrap">\n${renderBlocks(content.blocks, { base, lang })}\n</main>`,
+    `<main class="wrap">\n${renderBlocks(content.blocks, { base, lang, slug: page.path })}\n</main>`,
     footer(site, lang),
   ].join('\n');
 
