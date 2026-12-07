@@ -34,6 +34,11 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
 
+      - name: Refresh the open-source contributions from GitHub
+        run: node tools/contributions.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
       # `prebuild` runs tools/check-tokens.mjs, which fails if a custom property
       # the sibling project sites depend on has disappeared from tokens.css.
       - run: pnpm run build

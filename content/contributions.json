@@ -1,0 +1,9 @@
+[
+  {
+    "repo": "ZIB-IOL/FrankWolfe.jl",
+    "title": "Decide active-set membership from the minimum the step already holds",
+    "url": "https://github.com/ZIB-IOL/FrankWolfe.jl/pull/649",
+    "state": "merged",
+    "date": "2026-09-02"
+  }
+]
