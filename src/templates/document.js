@@ -51,21 +51,18 @@ ${hreflang}
 </head>
 <body>
 <!--
-THESIS: A board of what the work actually looks like. It refuses the pitch line
-and the table of figures: the artifacts are the argument, so pictures lead and
-prose gets out of the way.
-OWN-WORLD: Light ground under one soft iridescent field, which is the only
-colour the site owns; white pins, hairline borders, pill chrome, and monospace
-reserved for labels and paths. The name is Archivo widened and heavy. Ten of the
-twelve pins are figures on white, and the white surface exists to host them.
-STORY: A visitor sees a dozen real things running, recognises the range, opens
-the one that interests them, and finds the numbers on the project's own page.
-FIRST VIEWPORT: A translucent pane on the field: mono course label, the name
-across two lines at display scale, one sentence, two pill actions. Immediately
-beneath, the board of twelve pins, the animated ones first.
-FORM: Pinterest board in the light reference's world, both pinned by the brief
-over the dealt hand; seed key eca17f8c.
-FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, and DESIGN.md
+THESIS: An index of real work, read in one pass. The name and one sentence say
+who this is; then each row is a piece of work with its result, and a picture of
+it appears beside the row the eye is on.
+OWN-WORLD: Squared paper fading out from the top left, ink type, hairlines.
+The one colour is a dark gold (--result, 5.3:1 on the ground), kept for
+measured results and nothing else. The name is Archivo widened, the surname a
+lighter weight; monospace is reserved for paths and dates.
+STORY: A visitor reads the name and the line, scans the rows, sees a result in
+gold, opens the one that interests them, and finds the method on its own page.
+FIRST VIEWPORT: Name across two lines at display scale, one sentence, two
+actions, and a Now panel with what is being looked for and the links.
+FINISH: DESIGN.md describes this world; a change to it updates DESIGN.md.
 -->
 ${body}
 <script type="module" src="/src/main.js"></script>

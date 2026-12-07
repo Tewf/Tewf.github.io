@@ -1,6 +1,6 @@
 ---
 name: tewf.github.io
-description: A board of real artifacts on a light ground under one soft iridescent field.
+description: An index of real work on squared paper, with one dark gold kept for measured results.
 colors:
   paper: "#F7F7F9"
   surface: "#FFFFFF"
@@ -10,6 +10,8 @@ colors:
   dim: "#55575F"
   muted: "#6A6D77"
   line: "#1010141F"
+  grid: "#10101410"
+  result: "#8A5F00"
   correction: "#B23A1B"
   field-violet: "#CFC0FF"
   field-mint: "#BFEFDC"
@@ -20,17 +22,32 @@ colors:
 typography:
   display:
     fontFamily: "Archivo Variable, Archivo Metric, system-ui, sans-serif"
-    fontSize: "clamp(3.2rem, 13vw, 10rem)"
+    fontSize: "clamp(3.2rem, 9vw, 8.5rem)"
     fontWeight: 800
-    lineHeight: 0.88
-    letterSpacing: "-0.05em"
+    lineHeight: 0.86
+    letterSpacing: "-0.055em"
     fontVariation: "'wdth' 118"
   headline:
     fontFamily: "Archivo Variable, Archivo Metric, system-ui, sans-serif"
-    fontSize: "clamp(2rem, 4.5vw, 3.2rem)"
-    fontWeight: 600
+    fontSize: "clamp(2.2rem, 5vw, 4rem)"
+    fontWeight: 750
     lineHeight: 1.05
     letterSpacing: "-0.04em"
+    fontVariation: "'wdth' 112"
+  section:
+    fontFamily: "Archivo Variable, Archivo Metric, system-ui, sans-serif"
+    fontSize: "clamp(1.6rem, 3.2vw, 2.6rem)"
+    fontWeight: 750
+    lineHeight: 1.05
+    letterSpacing: "-0.04em"
+    fontVariation: "'wdth' 112"
+  row-title:
+    fontFamily: "Archivo Variable, Archivo Metric, system-ui, sans-serif"
+    fontSize: "clamp(1.35rem, 2.3vw, 2.05rem)"
+    fontWeight: 720
+    lineHeight: 1.05
+    letterSpacing: "-0.035em"
+    fontVariation: "'wdth' 110"
   title:
     fontFamily: "Archivo Variable, Archivo Metric, system-ui, sans-serif"
     fontSize: "clamp(1.1rem, 1.7vw, 1.35rem)"
@@ -45,36 +62,33 @@ typography:
     letterSpacing: "normal"
   lede:
     fontFamily: "Archivo Variable, Archivo Metric, system-ui, sans-serif"
-    fontSize: "clamp(1rem, 1.2vw, 1.1rem)"
+    fontSize: "clamp(1.02rem, 1.3vw, 1.18rem)"
     fontWeight: 400
     lineHeight: 1.55
     letterSpacing: "normal"
   label:
     fontFamily: "JetBrains Mono Variable, ui-monospace, SF Mono, Menlo, Consolas, monospace"
-    fontSize: "0.72rem"
+    fontSize: "0.76rem"
     fontWeight: 400
     lineHeight: 1.5
     letterSpacing: "normal"
   figure:
     fontFamily: "JetBrains Mono Variable, ui-monospace, SF Mono, Menlo, Consolas, monospace"
-    fontSize: "0.92em"
+    fontSize: "0.8rem"
     fontWeight: 400
-    lineHeight: 1.55
+    lineHeight: 1.5
     fontFeature: "tabular-nums lining"
 rounded:
   r: "20px"
   r-sm: "12px"
   pill: "999px"
 spacing:
-  gutter: "clamp(12px, 1.4vw, 20px)"
-  card-gap: "clamp(10px, 1.2vw, 16px)"
   page-inline: "clamp(18px, 3.5vw, 40px)"
+  row-block: "clamp(1.1rem, 2vw, 1.6rem)"
+  section-top: "clamp(2.6rem, 5vw, 4rem)"
+  gutter: "clamp(12px, 1.4vw, 20px)"
+  grid-cell: "28px"
 components:
-  hero-pane:
-    backgroundColor: "color-mix(in srgb, #FFFFFF 44%, transparent)"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.r}"
-    padding: "clamp(2.4rem, 6vw, 4.5rem) clamp(1.4rem, 4vw, 3rem) clamp(2rem, 4vw, 3rem)"
   button-primary:
     backgroundColor: "{colors.ink}"
     textColor: "{colors.paper}"
@@ -90,6 +104,17 @@ components:
     textColor: "{colors.ink}"
     rounded: "{rounded.pill}"
     padding: "0.72rem 1.4rem"
+  now-link:
+    backgroundColor: "color-mix(in srgb, #FFFFFF 70%, transparent)"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.pill}"
+    padding: "0.45rem 0.95rem"
+  index-row:
+    textColor: "{colors.ink}"
+    padding: "clamp(1.1rem, 2vw, 1.6rem) 0"
+  row-picture:
+    backgroundColor: "{colors.surface}"
+    rounded: "{rounded.r}"
   pin:
     backgroundColor: "{colors.surface}"
     textColor: "{colors.ink}"
@@ -119,428 +144,315 @@ components:
 
 # Design System: tewf.github.io
 
+Format: the DESIGN.md spec (frontmatter tokens, then the eight canonical sections). Rewritten 2026-12-07 from
+`src/styles/style.css` and `public/site/tokens.css` after the redesign replaced the iridescent board; the earlier
+version is in git history.
+
 ## Overview
 
-**Creative North Star: "The Evidence Board"**
+**Creative North Star: "The Lab Notebook Index"**
 
-Twelve real captures are pinned to a light wall under a single soft light. The
-site owns exactly one piece of colour, an iridescent field fixed behind the page,
-and it spends it entirely on the first viewport before fading out above the work.
-Everything below that is white, ink and hairlines, because ten of the twelve pins
-are figures rendered on white by four repositories this site does not build. A
-surface that matches them is what stops the page fighting its own content.
+The page is the corner of a squared notebook page. A fine 28px grid fades out
+from the top left, the name is written large across it, and below it sits an
+index of the work, one row per piece. Each row gives the title, one line of what it is, the
+result in gold, and where and when. A picture of the work appears beside whichever
+row the eye is on. A board of real captures and charts closes the page for the
+reader who wants to look rather than read.
 
-The density is Pinterest, not portfolio: a four-column masonry board of unequal
-tiles begins immediately under the opening pane, with no section heading, no
-teaser copy and no table of contents between the name and the work. Chrome is
-deliberately thin, a 58px sticky bar and a mono footer, and it recedes rather
-than frames. The name is the only display-scale element on the site, set in
-Archivo at up to 10rem, widened on its `wdth` axis and stacked one word per line.
-Monospace appears only where the content is machine truth: captions, paths, table
-headers, chart labels and figures.
+The site owns one colour, a dark gold, and spends it only on measured results. Everything
+else is ink, white and hairlines, because most pictures are figures rendered on
+white by repositories this site does not build, and a surface that matches them
+stops the page fighting its own content. Monospace appears only where the content
+is machine truth: results, paths, dates, captions, table headers.
 
-The confirmed rejections are structural. Nothing sits above a heading, so there
-are no kickers or eyebrow labels anywhere in the build. There is no dark scheme,
-by decision rather than omission. And no component is allowed to be colourful on
-its own account: an accent hue exists for exactly one purpose, marking a published
-correction.
+The confirmed rejections: nothing sits above a heading (no kicker, no eyebrow),
+and there is no dark scheme. No component carries a colour except a result (gold)
+and a published correction (rust). No surface floats in a translucent pane over a
+decorative field.
 
 **Key Characteristics:**
 
-- One iridescent field, masked out before the board; every component is white, ink and hairline.
-- A four-column masonry board of real artifacts, animated pins sorted to the front.
-- Hairlines and translucency instead of shadows, with a two-step shadow reserved for one component.
-- Archivo at two axes: one family carries both the display name and the body text.
-- Monospace strictly for labels, paths, captions and figures, never for prose.
-- Light only, permanently, with a stated precondition for reconsidering it.
+- Squared paper behind the opening only, masked out before the work.
+- An index of rows, two thirds of the width, with the pointed row's picture in the last third.
+- One accent, dark gold, for measured results and nothing else.
+- Archivo on two axes carries the name, headings and body; JetBrains Mono carries evidence.
+- Hairlines separate; shadows belong to things that lift or float (pins, the row picture).
+- Light only, by decision, with a stated condition for reconsidering it.
 
 ## Colors
 
-A near-white ground and near-black ink, with all chromatic energy pooled into four
-low-saturation stops that live behind the page rather than on it.
+A near-white ground and near-black ink, a faint ink grid behind the opening, and
+one dark gold.
 
 ### Primary
 
-- **Signal Ink** (`#101014`): the near-black that carries all body text, headings,
-  the primary button fill, chart bars, the selection highlight and the focus ring.
-  It is the only fill a component is allowed to be, other than white.
+- **Signal Ink** (`#101014`): all body text, headings, the primary button fill,
+  the current navigation underline, the emphasised chart bar, the selection
+  highlight and the focus ring.
 
 ### Secondary
 
-- **Field Violet** (`#CFC0FF`), **Field Peach** (`#FFD9C4`), **Field Blue**
-  (`#C6DCFF`), **Field Mint** (`#BFEFDC`): four radial stops composited into one
-  fixed layer behind the whole page, blurred 36px and saturated 1.12. They are
-  strongest at the top where the name sits and are masked to transparent by 96%
-  of a 128vh band, so they never reach the board. These four are the entire
-  chromatic budget of the site.
+- **Result Gold** (`#8A5F00`, `--result`, declared in the site stylesheet): the
+  text of a measured result in an index row and on a board pin. It is the shared
+  `--gold` (`#9A6B00`) darkened until it holds as text: 5.28:1 on the ground and
+  5.65:1 on white (computed with the WCAG formula), where `--gold` gives 4.4:1 on
+  the ground and fails.
 
 ### Tertiary
 
-- **Correction Rust** (`#B23A1B`): the one non-field hue permitted on a component,
-  used only on the heading of a published-correction panel. Its rarity is the
-  point: it marks the site admitting something, and nothing else.
+- **Correction Rust** (`#B23A1B`): the heading of a published-correction panel and
+  nothing else (5.98:1 on white).
 
 ### Neutral
 
-- **Page Ground** (`#F7F7F9`): the body ground, a hair cooler and darker than the
-  pins so that white components separate from it without a border doing the work.
-- **Component White** (`#FFFFFF`): every pin, card, panel and caveat. It exists to
-  host figures rendered on white.
-- **Contained Ground** (`#FFFFFF`): the ground behind a `object-fit: contain`
-  figure in the preview shelf, distinct in role from component white even though
-  it resolves to the same value.
-- **Loading Ground** (`#EFEFF3`): the placeholder behind a pin image before it
-  paints, and the only grey a picture is ever seen against.
-- **Secondary Ink** (`#55575F`): lede sentences, card descriptions, caveat prose,
-  and the border colour a hovered outline control steps up to.
-- **Label Grey** (`#6A6D77`): pin captions, chart labels, table headers, meta
-  lines and the footer. It clears 4.5:1 on both white and the ground (5.2:1 and
-  4.9:1), which is the reason it is this light and no lighter.
-- **Hairline** (`#1010141F`): a 12%-alpha ink used for every border, divider and
-  table rule on the site.
+- **Page Ground** (`#F7F7F9`): the body ground.
+- **Grid Ink** (`#10101410`): the 1px lines of the squared paper, ink at about 6%.
+- **Component White** (`#FFFFFF`): pins, cards, panels, the row picture's frame.
+- **Loading Ground** (`#EFEFF3`): the placeholder behind a pin image before it paints.
+- **Secondary Ink** (`#55575F`): the line under a row title, inactive navigation,
+  card descriptions, caveat prose, the Now panel's sentences (6.73:1 on the ground).
+- **Label Grey** (`#6A6D77`): where and when in a row, pin captions, chart labels,
+  table headers, the footer note (4.83:1 on the ground).
+- **Hairline** (`#1010141F`): every border, divider, row rule and table rule.
 
-### Legacy contract colours
+### Contract colours this site does not use
 
-- **Legacy Teal** (`#3B2BFF`) and **Legacy Gold** (`#9A6B00`): defined in the
-  shared token file and pinned by `site/tokens.lock.json` because four sibling
-  project sites on this origin speak that vocabulary. No selector in this site
-  uses either. They are a compatibility surface, not part of this palette, and
-  new work here must not reach for them.
+- **Field Violet, Mint, Peach, Blue** (`#CFC0FF`, `#BFEFDC`, `#FFD9C4`,
+  `#C6DCFF`), **Legacy Teal** (`#3B2BFF`) and **Legacy Gold** (`#9A6B00`). They
+  are defined in the shared `public/site/tokens.css` and pinned by
+  `site/tokens.lock.json`, because sibling project sites on this origin link that file. No selector in this
+  site reads them; `--result` is derived from `--gold` but declared locally.
 
 ### Named Rules
 
-**The Field-Only Colour Rule.** Colour lives in the fixed field behind the page
-and nowhere else. The field is masked to transparent before the board begins, so
-no pin is ever read against a gradient. Components are white, ink and hairline;
-if a surface needs to feel coloured, it becomes translucent and lets the field
-through instead of tinting itself.
+**The Gold Means Measured Rule.** Result Gold sets a number the work produced and
+nothing else. It is never a link colour, a hover, a heading, a button or a
+decoration. A row or pin without an honest number shows no gold at all.
 
 **The Correction Rule.** Correction Rust marks a published correction and nothing
-else. It never becomes a link colour, a hover state, a brand accent or a chart
-series.
+else.
 
-**The No Dark Scheme Rule.** There is deliberately no dark scheme, and
-`color-scheme: light` is declared so the browser cannot theme form controls and
-scrollbars for a page the site never renders. Ten of the twelve board figures are
+**The No Dark Scheme Rule.** `color-scheme: light` is declared. Most pictures are
 rendered on white by repositories this site does not build; inverting around them
-produces twelve white slabs on black, which is the exact failure the light world
-was chosen to avoid. A dark scheme becomes possible the day those figures are
-re-rendered on dark grounds, and not before.
+gives white slabs on black. A dark scheme becomes possible the day those figures
+are re-rendered on dark grounds.
 
-**The Shared Names Rule.** `public/site/tokens.css` is served unhashed at a stable
-URL and linked across the origin by sibling sites. Its custom-property names are
-an additive-only contract pinned in `site/tokens.lock.json`: values may change
-freely and names may be added, but removing or renaming one has to happen in the
-same commit as the lock file. The file holds custom properties only; anything with
-a selector belongs in a site stylesheet where the bundler can hash it.
+**The Shared Names Rule.** `public/site/tokens.css` is served unhashed and linked by
+sibling sites. Its names are an additive-only contract checked against
+`site/tokens.lock.json` on every build: values may change, names may be added,
+removal or renaming lands in the same commit as the lock file. It holds custom
+properties only. A colour only this site needs, like `--result`, is declared in
+`src/styles/style.css`.
 
 ## Typography
 
 **Display Font:** Archivo Variable (with `Archivo Metric`, then system-ui)
-**Body Font:** Archivo Variable (the same stack; the roles differ by axis, not family)
+**Body Font:** Archivo Variable (same stack; roles differ by weight and `wdth`)
 **Label/Mono Font:** JetBrains Mono Variable (with ui-monospace, SF Mono, Menlo, Consolas)
 
-**Character:** One widened grotesque doing two jobs, heavy and uppercase at
-display scale and quiet at reading scale, against a monospace that appears only
-when the text is a path, a label or a number. The pairing reads as a lab notebook
-rather than a brochure: nothing is set in a display face whose only job is to look
-technical.
+**Character:** one widened grotesque, heavy at display scale and quiet at reading
+scale, against a monospace that appears only for numbers, paths and dates. A lab
+notebook rather than a brochure.
 
 ### Hierarchy
 
-- **Display** (800, `clamp(3.2rem, 13vw, 10rem)`, line-height 0.88, `wdth` 118,
-  uppercase, -0.05em): the name on the home page only, stacked one word per line.
-  The second line steps down to weight 500 and `wdth` 112 rather than to a grey,
-  because a mid-grey word on white reads as disabled while a lighter cut of the
-  same ink reads as deliberate and keeps both lines at full contrast.
-- **Headline** (600, `clamp(2rem, 4.5vw, 3.2rem)`, line-height 1.05, -0.04em):
-  the page title on every page except the home page.
-- **Title** (600, `clamp(1.1rem, 1.7vw, 1.35rem)`, line-height 1.05, -0.04em):
-  section headings, set with 3.5rem of space above and 1rem below so a section
-  break is carried by space rather than by a rule.
-- **Body** (400, 16px, line-height 1.55): prose, capped at a 68ch measure.
-- **Lede** (400, `clamp(1rem, 1.2vw, 1.1rem)`, Secondary Ink): the one sentence
-  under a title, capped at a tighter 56ch. On the home page it opens with the
-  affiliation, because the course and the university are information the reader
-  needs rather than a label announcing the name.
-- **Label** (400, 0.72rem to 0.78rem, monospace, Label Grey): pin captions,
-  breadcrumbs, card tags, meta lines, chart text and the footer. Table headers use
-  the same role at weight 500.
-- **Figure** (monospace, 0.92em, `tabular-nums lining`): any number that will be
-  compared against another number, in prose or in a right-aligned table column.
+- **Display** (800, `clamp(3.2rem, 9vw, 8.5rem)`, line-height 0.86, `wdth` 118,
+  -0.055em, in its own case): the name on the home page, one word per line. The
+  surname steps down to weight 350 and `wdth` 112 rather than to a grey, so both
+  lines keep full contrast.
+- **Headline** (750, `clamp(2.2rem, 5vw, 4rem)`, `wdth` 112): the page title on
+  every other page.
+- **Section** (750, `clamp(1.6rem, 3.2vw, 2.6rem)`, `wdth` 112): the home page's
+  section headings (the index, open source, the board) and the footer's "Write to me".
+- **Row title** (720, `clamp(1.35rem, 2.3vw, 2.05rem)`, `wdth` 110, -0.035em): the
+  title of an index row.
+- **Title** (600, `clamp(1.1rem, 1.7vw, 1.35rem)`): section headings on reading pages.
+- **Body** (400, 16px, line-height 1.55): prose at a 68ch measure.
+- **Lede** (400, `clamp(1.02rem, 1.3vw, 1.18rem)`): the sentence under a title, in
+  Secondary Ink; on the home page in Signal Ink, because it is who this is.
+- **Label** (400, 0.72rem to 0.8rem, monospace, Label Grey): where and when,
+  captions, the repository of a contribution, meta lines, the footer note.
+- **Figure** (monospace, `tabular-nums lining`): every number meant to be compared;
+  in gold when it is a result.
 
 ### Named Rules
 
-**The Mono-Is-For-Evidence Rule.** Monospace marks machine truth: a path, a file
-name, a label, a caption, a figure, a table header. It never sets prose, a
-heading, a button or a lede. If a monospace run is a sentence the reader is meant
-to read for meaning, it is in the wrong face.
+**The Mono-Is-For-Evidence Rule.** Monospace marks machine truth: a result, a
+path, a date, a caption, a table header. Never prose, a heading, a button or a lede.
 
-**The One Family, Two Axes Rule.** Display and body are the same Archivo stack.
-Hierarchy comes from weight, the `wdth` axis and scale, never from introducing a
-second sans. A new display face is a change to the world, not a styling choice.
+**The One Family, Two Axes Rule.** Hierarchy comes from Archivo's weight and `wdth`
+axes and from scale, never from a second sans.
 
-**The Metric Fallback Rule.** The name is set at up to 160px, so the swap from a
-fallback face is the most visible moment on a cold cache. `Archivo Metric` is a
-local-only `@font-face` (Arial, Helvetica Neue, Liberation Sans) with
-`size-adjust: 97%`, `ascent-override: 90%` and `descent-override: 22%`, so the
-first paint is the same size and shape as the loaded face. Any new face that
-carries the name inherits this obligation.
+**The Metric Fallback Rule.** The name is set at up to 136px, so the swap from a
+fallback face is visible on a cold cache. `Archivo Metric` is a local-only
+`@font-face` matched to Archivo's metrics. The first paint has the same size and
+shape. Any face that carries the name inherits this.
 
-**The Nothing Above A Heading Rule.** No kicker, eyebrow, or category label sits
-above a heading anywhere on the site. Information that wants that position goes
-into the first sentence beneath the name instead. This is a divergence from the
-build's own FIRST VIEWPORT line, which specified a mono course label above the
-name; the label was deleted in the finish review and the affiliation now opens the
-lede. There is no `.chip` rule in the stylesheet and no chip in the markup: the
-code is the record.
+**The Nothing Above A Heading Rule.** No kicker, eyebrow or category label above a
+heading, on the site or in the share image (`tools/og.html`). The course and the
+university open the sentence under the name.
 
 ## Layout
 
-A single centred column, `max-width: 1440px`, with fluid inline padding
-(`clamp(18px, 3.5vw, 40px)`). Vertical rhythm is carried by the type scale's own
-margins rather than by a spacing scale; the reused spatial values are the board
-gutter (`clamp(12px, 1.4vw, 20px)`, used both as column gap and as the gap between
-stacked pins), the card grid gap (`clamp(10px, 1.2vw, 16px)`) and the page inline
-padding.
+A centred column, `max-width: 1440px`, fluid inline padding
+`clamp(18px, 3.5vw, 40px)`. Reading pages cap every direct child of `main` at 920px;
+the home page's opening, index, open-source list and board use the full width.
 
-The board is a CSS multi-column masonry (`columns: 4`) rather than a grid, so pins
-keep their native aspect ratios and the column heights fall where they fall. It
-steps down at four widths: four columns above 1180px, three to 1180px, two to
-820px, one to 460px. The preview shelf reflows from a single row to a two-column
-grid at 640px, and drops its sticky positioning entirely where there is no hover
-(`@media (hover: none)`).
+The home opening is a two-column grid (8fr and 4fr): the name, lede and two actions
+on the left, the Now panel on the right, bottom-aligned, closed by a hairline. It
+stacks under 900px. The squared paper is `body::before`: two 1px linear gradients
+on a 28px cell, `height: min(100vh, 980px)`, masked by a radial gradient centred at
+18% 10% that is opaque to 35% and gone by 78%.
 
-Cards use an auto-filling grid with a 280px minimum track. Prose is capped at 68ch
-and lede text at 56ch. The header is sticky at the top with a 58px minimum height;
-the preview panel on project pages is sticky 70px below it, clearing the header.
+The index list takes two thirds of the width. Each row is a three-column grid
+(title and line, result, where and when). The pointed row's picture is absolutely
+positioned in the last third, level with its row; with nothing pointed at, the
+first row's picture stands in. Under 980px, or without hover, every row carries
+its own 88px picture and the list takes the full width. The open-source list
+follows the same two-thirds rule.
+
+The board is CSS multi-column masonry: four columns, three under 1180px, two under
+820px, one under 460px.
 
 ### Named Rules
 
-**The Work Starts Immediately Rule.** The board begins directly under the opening
-pane, with no section heading and no intervening copy. Nothing may be inserted
-between the first viewport and the first artifact.
+**The Paper Stops Before The Work Rule.** The grid is behind the opening only. No
+row, pin or picture is read against it.
 
-**The Motion-First Fill Rule.** Pins are flattened across all projects and sorted
-so that animated ones lead, rather than being grouped by project. A column-filled
-masonry lays out column by column, so grouping by project buries three of the four
-loops at the bottom of a column the first screen never reaches.
-
-*Known trade-off:* the flat motion-first sort under a four-column fill puts the
-three heaviest images in column one, so the board reads left-loud. This was
-weighed and accepted in the finish review; leading with motion won over even
-visual weight.
+**The Index Before The Board Rule.** The rows come first because they carry the
+claim and the number; the board follows for the reader who wants pictures.
 
 ## Elevation & Depth
 
-The system is essentially flat and separates surfaces with a 1px hairline
-(`#1010141F`) plus translucency. Three surfaces are translucent over the field and
-use `backdrop-filter: blur()` to stay legible: the hero pane (44% white, blur 22px,
-saturate 1.2), the sticky header (70% ground, blur 18px) and the secondary button
-(75% white). Depth here is atmospheric, not cast.
-
-Exactly one component carries a shadow, and it is the one component the visitor is
-meant to want to touch.
+Flat by default, separated by 1px hairlines. Shadows belong only to things that
+lift or float above the page.
 
 ### Shadow Vocabulary
 
-- **Pin rest** (`box-shadow: 0 1px 2px #1010140A, 0 10px 26px -18px #10101433`):
-  a contact shadow plus a wide, heavily negative-spread ambient. Applies only to a
-  board pin at rest.
-- **Pin lift** (`box-shadow: 0 2px 6px #1010140F, 0 26px 50px -24px #1010143D`):
-  the same two layers grown, paired with a 6px rise, on hover and focus-visible.
+- **Pin rest** (`0 1px 2px #1010140A, 0 10px 26px -18px #10101433`): a board pin at rest.
+- **Pin lift** (`0 2px 6px #1010140F, 0 26px 50px -24px #1010143D`): the same on
+  hover and focus-visible, with a 6px rise.
+- **Row picture** (`0 1px 2px #1010140A, 0 24px 50px -30px #10101440`): the picture
+  floating beside the pointed index row.
+
+One translucent surface remains: the sticky header (70% ground, 18px backdrop blur).
 
 ### Named Rules
 
-**The Hairline-First Rule.** A new surface separates itself with a 1px hairline
-and, if it sits over the field, with translucency. It does not reach for a shadow.
-Shadows on this site are a property of the board pin, not a global elevation
-scale.
+**The Hairline-First Rule.** A new surface separates itself with a 1px hairline. A
+shadow needs a reason: the thing lifts, or floats above other content.
 
-**The Lift Ladder Rule.** Rise on hover scales with the size of the thing lifted:
-a button rises 2px, a card 4px, a pin 6px. All three use the same
-`cubic-bezier(.16, 1, .3, 1)` ease over 0.28s to 0.34s. A larger lift on a smaller
-element reads as a glitch.
+**The Lift Ladder Rule.** Movement scales with the element: a button rises 2px, a
+card 4px, a pin 6px, a row title slides 10px right. All on
+`cubic-bezier(.16, 1, .3, 1)`, 0.28s to 0.45s.
 
 ## Shapes
 
-Two radii and a pill. Panels, pins, cards, the hero pane and the caveat all use a
-large soft 20px corner; contained figures inside the preview shelf and the focus
-ring use 12px; anything you can act on that is not a card is fully rounded
-(`999px`), which covers the two hero actions and the repository chip in the header.
-Scrollbar thumbs are fully rounded with a 3px ground-coloured border so they read
-as floating in the track.
-
-Borders are always a single hairline, never a heavier stroke, and never a colour
-other than the hairline token except when a hovered outline control steps its
-border up to Secondary Ink. Nothing is clipped to a non-rectangular silhouette;
-the only masking in the system is the linear gradient that fades the field out
-above the board.
-
-### Named Rules
-
-**The Two Radii and a Pill Rule.** 20px for surfaces, 12px for figures nested
-inside a surface, 999px for actions. A new radius value is a new shape language
-and needs a reason.
+Two radii and a pill. Surfaces take 20px (pins, cards, panels, the row picture).
+Figures nested inside a surface take 12px, as does the row picture on small
+screens. Anything you act on that is not a row or a card takes 999px (buttons, the
+Now links, the repository chip). Borders are single hairlines. The index rows have no corners
+at all: they are ruled lines, like a notebook.
 
 ## Components
 
 ### Buttons
 
-- **Shape:** fully rounded pill (`999px`), 0.72rem by 1.4rem of padding, 0.92rem
-  at weight 550.
-- **Primary:** ink fill, ground-coloured text, ink border. One per viewport.
-- **Secondary:** translucent white (75%) over the field with a hairline border and
-  ink text.
-- **Hover / Focus:** both rise 2px over 0.28s on `cubic-bezier(.16, 1, .3, 1)`.
-  The secondary additionally goes fully opaque white and steps its border up to
-  Secondary Ink. The primary's fill does not change; the rise is the whole
-  feedback.
-
-### Cards
-
-- **Corner Style:** 20px.
-- **Background:** component white on the page ground.
-- **Shadow Strategy:** none. A hairline border does the separation.
-- **Border:** 1px hairline, stepping to Secondary Ink on hover.
-- **Internal Padding:** 1.1rem by 1.2rem.
-- **Contents:** a monospace tag in Label Grey, a title at weight 620 with -0.02em
-  tracking, and a description in Secondary Ink at 0.91rem. Cards rise 4px on hover
-  and can drive the preview panel through a `data-preview` key.
+- **Shape:** pill, 0.72rem by 1.4rem, 0.92rem at weight 550.
+- **Primary:** ink fill, ground text. One per viewport.
+- **Secondary:** 75% white with a hairline border.
+- **Hover / Focus:** both rise 2px; the secondary turns opaque white and steps its
+  border to Secondary Ink.
 
 ### Navigation
 
-- **Style:** sticky top bar, 70% translucent page ground with an 18px backdrop
-  blur and a hairline bottom border, 58px minimum height, wrapping on narrow
-  widths.
-- **Typography:** the wordmark at weight 700, `wdth` 110, -0.03em. Breadcrumbs,
-  language links and the repository link are monospace at 0.78rem in Label Grey.
-- **States:** breadcrumb and language links go from Label Grey to ink on hover;
-  the repository link is a pill with a hairline border that steps to Secondary Ink
-  and fills with white.
-- **Footer:** entirely monospace at 0.84rem in Label Grey above a hairline top
-  border, because it carries a source link rather than prose.
+- **Header:** sticky, 58px, 70% translucent ground with an 18px blur and a hairline
+  bottom. The name (700, `wdth` 110), then Research, Work, Contact at 0.92rem in
+  Secondary Ink, then the language link and the GitHub chip in monospace.
+- **Current page:** ink, with a 1.5px inset ink underline.
+- **Phone (under 640px):** two lines, the name and the language, then the three
+  sections; the GitHub chip hides because the opening and footer carry it.
+- **Footer:** a hairline, "Write to me" at Section size, the e-mail, LinkedIn and
+  GitHub as plain underlined links, and a monospace note in Label Grey.
 
-### Board Pin (signature)
+### Now Panel
 
-The site's defining component: a white card in a masonry column whose entire top
-is a real artifact from a real project, with a two-line face underneath.
+It sits beside the name on the home page. A small heading (1rem, 650) tops two
+sentences in Secondary Ink: what he studies, and the internship topics he is
+looking for. Three pill links follow (e-mail, LinkedIn, GitHub), 70% white with a
+hairline.
 
-- **Structure:** the whole pin is one link. Image at full bleed on a Loading
-  Ground placeholder, then a face with a 0.9rem weight-550 description and a
-  0.72rem monospace project name in Label Grey.
-- **Shape and colour:** 20px radius with `overflow: hidden`, white, hairline
-  border, the two-step pin shadow.
-- **States:** rises 6px into the pin-lift shadow on hover and focus-visible,
-  gated behind both `(hover: hover)` and `prefers-reduced-motion: no-preference`.
-- **Loading:** the first four pins are `loading="eager"`, the rest lazy; all are
-  `decoding="async"`.
+### Index Row (signature)
+
+The site's defining component. A ruled row that is one link.
+
+- **Content:** row title; one line in Secondary Ink at 0.93rem, 48ch; the result in
+  Result Gold, monospace 0.8rem; where and when right-aligned in Label Grey.
+- **Picture:** 4:3, `object-fit: contain` on white, hairline, 20px radius, the
+  row-picture shadow. It fades and rises in over 0.3s to 0.45s.
+- **States:** on hover or focus-within the row's picture shows, its title slides
+  10px right, and every other row dims to 42% opacity.
+- **Order:** rows sort moving pictures first, then by lead.
+
+### Open-Source List
+
+Pull requests to other people's projects, refreshed from GitHub at each deploy by
+`tools/contributions.mjs`. Ruled rows like the index: repository in monospace,
+title at weight 600 (underlined on hover), state and date in Label Grey.
+
+### Board Pin
+
+A white card in a masonry column whose top is a real artifact.
+
+- **Face:** a 0.9rem weight-550 description, the result in gold monospace where
+  there is one, and the project in Label Grey monospace.
+- **States:** rises 6px into pin lift on hover and focus-visible, only under
+  `(hover: hover)` and `prefers-reduced-motion: no-preference`.
 
 **The Stills-First Rule.** The markup ships the still and carries the animation in
-`data-motion`; the entry script swaps the source only when
-`prefers-reduced-motion: no-preference` matches. Shipping it the other way meant
-an animated WebP that kept looping under `prefers-reduced-motion: reduce`, because
-no CSS rule stops an animated image playing. Two consequences are accepted
-honestly: with JavaScript off the board is twelve stills rather than twelve moving
-things, and each of the four motion pins fetches twice, the still and then the
-animation.
+`data-motion`; the entry script swaps it only when reduced motion is not
+requested, because no CSS rule stops an animated image looping.
 
-**The Alt-Empty Pin Rule.** A pin image carries `alt=""` because the description
-it would announce is the visible caption immediately below it, inside the same
-link. Repeating it would make a screen reader say the whole pin twice. This rule
-holds only while the caption lives inside the link; a decorative-only pin without
-a caption would need real alt text.
+**The Alt-Empty Pin Rule.** A pin image has `alt=""` because its description is the
+visible caption inside the same link.
 
-### Preview Panel
+### Preview Panel, Cards, Caveat, Charts (project pages)
 
-A sticky panel above a list of project cards that fills with what is actually
-inside whatever the pointer or keyboard focus is on.
+- **Preview panel:** white, hairline, 20px, sticky 70px from the top; images in
+  equal columns, `object-fit: contain`, at 50% opacity and half saturation at rest.
+- **Cards:** white, hairline, 20px, 1.1rem by 1.2rem; a monospace tag, a 620-weight
+  title, a Secondary Ink description; rise 4px on hover.
+- **Caveat:** white, hairline, 20px; a heading in Correction Rust over Secondary Ink prose.
+- **Charts:** hand-drawn inline SVG, monospace 11px labels in Label Grey; the
+  emphasised bar in ink, the other in Label Grey; gridlines are the hairline.
 
-- **Style:** white, hairline border, 20px radius, 0.85rem padding, sticky 70px
-  from the top, with a 152px minimum frame.
-- **Shelf:** images in equal auto-flow columns, `object-fit: contain` on a
-  Contained Ground with a 12px radius, a hairline border and 4px of padding.
-  Contain, not cover: most of these are charts, and cropping one turns a result
-  into wallpaper.
-- **States:** at rest the shelf is at 50% opacity and half saturation with the
-  caption at 75%, so the resting montage reads as a placeholder; on hover or focus
-  it goes to full strength. A `head` variant, used as a project's own header, is
-  static and always at full strength.
-- **Motion:** the shelf enters with a 0.3s fade and 4px rise.
-- **Input:** focus does everything hover does, so a keyboard reaches the same
-  previews. Where there is no hover, the panel un-sticks and the cards behave as
-  ordinary links.
+### Share Image
 
-### Caveat
-
-The published-correction panel, and the only component that carries a hue.
-
-- **Style:** white, hairline border, 20px radius, 1rem by 1.15rem padding, capped
-  at the 68ch measure.
-- **Typography:** a 0.97rem heading in Correction Rust over 0.94rem prose in
-  Secondary Ink.
-
-### Charts
-
-Hand-drawn inline SVG, no library and no CDN, with all colours inherited from the
-custom properties so a chart cannot drift from the page.
-
-- **Text:** monospace at 11px in Label Grey; a highlighted value switches to ink.
-- **Bars:** ink for the primary series, Label Grey for the secondary; gridlines
-  are the hairline token at 1px.
-- **Behaviour:** `preserveAspectRatio` with `overflow: visible`, full-width and
-  auto-height, so a chart scales with its column instead of scrolling.
-
-### Browser-Owned Surfaces
-
-The system explicitly themes what a browser would otherwise style itself:
-selection is ink on ground (inverted), the focus ring is a 2px ink outline offset
-3px with a 12px radius, scrollbars are thin with a hairline thumb on a transparent
-track that steps to Label Grey on hover, and the caret is ink. Smooth scrolling is
-declared and then revoked under reduced motion.
+`public/og.png`, 2400 by 1260, rendered from `tools/og.html` by `node tools/og.mjs`
+(headless Chrome). Same world: squared paper, the name, one sentence, the domain
+in monospace. Re-render it when the opening changes.
 
 ## Do's and Don'ts
 
 ### Do:
 
-- **Do** put every new surface on white (`#FFFFFF`) with a 1px hairline
-  (`#1010141F`) and a 20px radius, on the `#F7F7F9` ground.
-- **Do** let a surface that sits over the field be translucent with a backdrop
-  blur rather than tinted, so the field shows through instead of being covered.
-- **Do** reserve monospace for labels, paths, captions, table headers and figures,
-  and set every number that will be compared with `tabular-nums lining`.
-- **Do** scale hover rise with element size: 2px for a button, 4px for a card, 6px
-  for a pin, all on `cubic-bezier(.16, 1, .3, 1)`.
-- **Do** gate motion behind both `(hover: hover)` and
-  `prefers-reduced-motion: no-preference`, and handle animated image formats in
-  JavaScript, because no CSS rule stops an animated image looping.
-- **Do** give focus everything hover has: `:focus-visible` shares every hover rule
-  on the pin, and focus drives the preview panel exactly as the pointer does.
-- **Do** add token names to `public/site/tokens.css` freely, and change values
-  freely, but treat removal or renaming as a contract break that must land in the
-  same commit as `site/tokens.lock.json`.
-- **Do** keep the shared token file selector-free; anything with a selector belongs
-  in a site stylesheet the bundler can hash.
+- **Do** set a measured result in Result Gold (`#8A5F00`), monospace, lining figures.
+- **Do** separate surfaces with a 1px hairline (`#1010141F`) on white or on the ground.
+- **Do** keep the squared paper behind the opening only.
+- **Do** give focus everything hover has: a focused row shows its picture as a pointed one does.
+- **Do** scale motion with the element (2px, 4px, 6px, 10px) and gate it behind
+  `prefers-reduced-motion: no-preference`.
+- **Do** keep the page readable without JavaScript: every row, picture and result is in the HTML.
+- **Do** add token names to the shared file freely, and update the lock file in the
+  same commit as any removal or rename.
 
 ### Don't:
 
-- **Don't** put a kicker, eyebrow, or category label above a heading. Put that
-  information in the first sentence beneath it.
-- **Don't** add a dark scheme until the board's figures are re-rendered on dark
-  grounds. Inverting the page around figures drawn on white is the failure this
-  world was chosen to avoid.
-- **Don't** give a component a colour of its own. Colour is the field's, and the
-  field stops above the board.
-- **Don't** use Correction Rust (`#B23A1B`) for anything but a published
-  correction, and never as a link, hover, brand or chart colour.
-- **Don't** reach for `--teal` or `--gold`; they exist only so four sibling
-  project sites can migrate one at a time.
-- **Don't** add a shadow to a new component. Hairline plus translucency is the
-  depth model; the two-step shadow belongs to the board pin.
-- **Don't** introduce a second sans-serif or a display-only face. Hierarchy comes
-  from Archivo's weight and `wdth` axes.
+- **Don't** use gold for anything but a result: not links, hovers, headings or decoration.
+- **Don't** put a kicker, eyebrow or category label above a heading.
+- **Don't** bring back a coloured field, a gradient wash or a translucent pane over decoration.
+- **Don't** add a dark scheme while the figures are rendered on white.
+- **Don't** crop a figure to fill a frame; charts are contained, never covered.
+- **Don't** introduce a second sans or a display-only face.
 - **Don't** set prose, headings, buttons or ledes in monospace.
-- **Don't** crop a figure to fill a frame. Charts are contained on their own
-  ground, never covered, because cropping a result turns it into wallpaper.
-- **Don't** load anything from a CDN or let third-party code run in the browser;
-  charts are hand-drawn SVG and every dependency is bundled from source.
+- **Don't** load anything from a CDN or run third-party code in the browser.
