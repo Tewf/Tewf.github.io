@@ -71,7 +71,7 @@
       },
       {
         "type": "prose",
-        "html": "The internship had a second strand as well, sparsifying the operators, and both strands are carried on by later and independent work. <code>tensor-rank-toolkit</code> has a page of its own: <a href=\"research/tensor-rank-toolkit/\">the two costs a fast algorithm pays, the sparsification strand taken to a proved minimum, and the console that runs both halves in a browser</a>. What follows here is what that continuation settled about the maps this internship started from."
+        "html": "The internship had a second strand as well, sparsifying the operators, and both strands are carried on by later and independent work. <code>tensor-rank-toolkit</code> has a page of its own: <a href=\"research/tensor-rank-toolkit/\">the two costs of a multiplication algorithm, the sparsification strand taken to a proved minimum, and the console that runs both halves in a browser</a>. What follows here is what that continuation settled about the maps this internship started from."
       },
       {
         "type": "heading",
@@ -141,7 +141,7 @@
       },
       {
         "type": "prose",
-        "html": "Three published values are now met and one is not. <code>gf32_multiplication</code> is taken to <strong>13</strong>, meeting <code>mu_2(5) = 13</code> in 1 873 nodes, and <code>gf64_multiplication</code> to <strong>19</strong> against <code>mu_2(6) = 15</code>, both by the branch and bound cutting the same tree at the incumbent, after the descent had stopped at 16 and 20. On 3&times;3&times;3 matrix multiplication the plateau walk reaches 24 where Laderman published 23 in 1976, and the exhaustive search does not reach that shape at all: its refutation is projected at about ten hours and has not been run. Sources: <code>evidence/fixtures/published-targets.md</code>, <code>evidence/benchmark_tensors/README.md</code>."
+        "html": "Here one published value is met and two are not. <code>gf32_multiplication</code> is taken to <strong>13</strong>, meeting <code>mu_2(5) = 13</code> in 1 873 nodes, and <code>gf64_multiplication</code> to <strong>19</strong> against <code>mu_2(6) = 15</code>, both by the branch and bound cutting the same tree at the incumbent, after the descent had stopped at 16 and 20. On 3&times;3&times;3 matrix multiplication the plateau walk reaches 24 where Laderman published 23 in 1976, and the exhaustive search does not reach that shape at all: its refutation is projected at about ten hours and has not been run. Sources: <code>evidence/fixtures/published-targets.md</code>, <code>evidence/benchmark_tensors/README.md</code>."
       },
       {
         "type": "prose",
@@ -172,7 +172,7 @@
             "preview": "toolkit",
             "tag": "The continuation",
             "title": "tensor-rank-toolkit",
-            "desc": "Its own page: the two costs a fast algorithm pays, both settled exactly, and where to read the source, the tests and the write-up."
+            "desc": "Its own page: the two costs of a multiplication algorithm, both settled exactly, and where to read the source, the tests and the write-up."
           },
           {
             "href": "https://tewf.github.io/bilinear-tensor-optimization/",
@@ -187,12 +187,12 @@
   "fr": {
     "short": "Rang bilinéaire",
     "title": "Rang des applications bilinéaires",
-    "description": "Un stage au LJK sur le rang des applications bilinéaires, encadré par Jean-Guillaume Dumas : une descente gloutonne qui fait passer la multiplication de polynômes 5x5 sur GF(2) de 25 multiplications à 14, le constat que son étape coûteuse ne rapporte presque rien, et ce que la suite indépendante a tranché depuis.",
+    "description": "Un stage au LJK sur le rang des applications bilinéaires, encadré par Jean-Guillaume Dumas : une descente gloutonne qui fait passer la multiplication de deux polynômes à 5 coefficients sur GF(2) de 25 multiplications à 14, le constat que son étape coûteuse ne rapporte presque rien, et ce que la suite indépendante a tranché depuis.",
     "blocks": [
       {
         "type": "hero",
         "title": "Combien de multiplications un produit exige-t-il ?",
-        "lede": "Le rang d'une application bilinéaire est le nombre de multiplications nécessaires pour la calculer. Strassen effectuant la multiplication de matrices 2&times;2 en sept au lieu de huit est à l'origine de la multiplication rapide de matrices, et trouver de telles décompositions dans le cas général reste ouvert. Cela a commencé par une heuristique qui proposait des décompositions ; elle les démontre désormais, sur les applications assez petites pour être tranchées."
+        "lede": "Le rang d'une application bilinéaire est le nombre de multiplications nécessaires pour la calculer. La multiplication rapide de matrices est née de Strassen, qui multiplie deux matrices 2&times;2 en sept multiplications au lieu de huit, et trouver de telles décompositions reste un problème ouvert dans le cas général. Ce travail a commencé par une heuristique qui proposait des décompositions ; il les démontre désormais, sur les applications assez petites pour être tranchées."
       },
       {
         "type": "preview",
@@ -213,11 +213,11 @@
       },
       {
         "type": "prose",
-        "html": "Elle a été refaite en C++ sur <a href=\"https://casys.gricad-pages.univ-grenoble-alpes.fr/givaro/\">Givaro</a>, la bibliothèque d'arithmétique exacte issue du même laboratoire. Rien n'y est jamais un flottant, de sorte qu'un rang rapporté est un fait portant sur l'application et non un artefact d'arrondi, et chaque décomposition est reconstruite et remultipliée contre l'application avant d'être affichée."
+        "html": "Elle a été refaite en C++ sur <a href=\"https://casys.gricad-pages.univ-grenoble-alpes.fr/givaro/\">Givaro</a>, la bibliothèque d'arithmétique exacte issue du même laboratoire. Rien n'y est jamais un flottant, de sorte qu'un rang rapporté est un fait portant sur l'application et non un artefact d'arrondi, et chaque décomposition est reconstruite puis confrontée à l'application avant d'être affichée."
       },
       {
         "type": "prose",
-        "html": "<strong>L'étape coûteuse de la descente est mal tarifée, et c'est le résultat que le stage a laissé derrière lui.</strong> L'étape 3 balaie le vivier complet des applications de rang un. Sur les quatre applications polynomiales, elle a amélioré la réponse dans <em>deux</em> cas sur quatre, d'un produit chacun, pour un coût compris entre 58 et 184 fois celui des deux premières étapes réunies. Toute suite qui ne ferait qu'accélérer l'étape 3 optimiserait la partie qui, le plus souvent, ne rapporte rien. Source : <code>evidence/fixtures/README.md</code>."
+        "html": "<strong>L'étape coûteuse de la descente coûte bien plus qu'elle ne rapporte, et c'est le résultat que le stage a laissé derrière lui.</strong> L'étape 3 balaie l'ensemble complet des applications de rang un. Sur les quatre applications polynomiales, elle a amélioré la réponse dans <em>deux</em> cas sur quatre, d'un produit chacun, pour un coût compris entre 58 et 184 fois celui des deux premières étapes réunies. Tout travail ultérieur qui se contenterait d'accélérer l'étape 3 optimiserait la partie qui, le plus souvent, ne rapporte rien. Source : <code>evidence/fixtures/README.md</code>."
       },
       {
         "type": "figure",
@@ -247,7 +247,7 @@
           ],
           "unit": " multiplications"
         },
-        "caption": "Ce que la descente seule atteint sur les quatre applications polynomiales, décompte naïf contre résultat. Source : <code>evidence/fixtures/README.md</code> et <code>methods/bilinear_rank/greedy_heuristic/results.json</code>, produits par <code>minimise-rank</code>."
+        "caption": "Ce que la descente seule atteint sur les quatre applications polynomiales, décompte naïf face au résultat. Source : <code>evidence/fixtures/README.md</code> et <code>methods/bilinear_rank/greedy_heuristic/results.json</code>, produits par <code>minimise-rank</code>."
       },
       {
         "type": "heading",
@@ -255,7 +255,7 @@
       },
       {
         "type": "prose",
-        "html": "Le stage avait aussi un second volet, rendre creux les opérateurs, et les deux volets sont poursuivis par un travail ultérieur et indépendant. <code>tensor-rank-toolkit</code> a sa propre page : <a href=\"research/tensor-rank-toolkit/\">les deux coûts que paie un algorithme rapide, le volet de sparsification mené jusqu'à un minimum démontré, et la console qui enchaîne les deux moitiés dans un navigateur</a>. Ce qui suit ici est ce que cette suite a tranché sur les applications dont ce stage était parti."
+        "html": "Le stage avait aussi un second volet, rendre creux les opérateurs, et les deux volets sont poursuivis par un travail ultérieur et indépendant. <code>tensor-rank-toolkit</code> a sa propre page : <a href=\"research/tensor-rank-toolkit/\">les deux coûts d'un algorithme de multiplication, le volet de sparsification mené jusqu'à un minimum démontré, et la console qui enchaîne les deux moitiés dans un navigateur</a>. Ce qui suit ici est ce que cette suite a tranché sur les applications dont ce stage était parti."
       },
       {
         "type": "heading",
@@ -263,7 +263,7 @@
       },
       {
         "type": "prose",
-        "html": "Une heuristique propose et ne démontre jamais : une décomposition est un témoin, et seule une réfutation fixe un rang. La recherche exhaustive, elle, réfute. Quatre applications sont désormais tranchées entièrement, en arithmétique exacte, chaque réponse étant reconstruite et remultipliée contre l'application qu'elle prétend calculer."
+        "html": "Une heuristique propose et ne démontre jamais : une décomposition est un témoin, et seule une réfutation fixe un rang. La recherche exhaustive, elle, réfute. Quatre applications sont désormais tranchées entièrement, en arithmétique exacte, chaque réponse étant reconstruite puis confrontée à l'application qu'elle prétend calculer."
       },
       {
         "type": "html",
@@ -271,11 +271,11 @@
       },
       {
         "type": "prose",
-        "html": "Les sept produits de Strassen et la preuve de Winograd que six sont impossibles, ni l'un ni l'autre supposés, tous deux recalculés depuis le tenseur, en 0,55 s au total. GF(16) est le cas coûteux, 38,8 minutes pour la seule réfutation ; celle de neuf pour F3 3&times;6 prend 7,65 s. <strong>Le 13 et le 10 sont les valeurs publiées par Barbulescu, Detrey, Estibals et Zimmermann en 2012</strong> : rien ici ne les dépasse. Ce qui a changé, c'est que les deux moitiés sont désormais démontrées à l'intérieur du dépôt, au lieu que la moitié de chacune soit citée. Sources : <code>evidence/benchmark_tensors/decided-exactly.md</code>, <code>what-it-computes.md</code>, <code>methods/bilinear_rank/branch_and_bound/what-it-reaches.md</code>, <code>writeup/the-research-front/what-is-missing.md</code>."
+        "html": "Les sept produits de Strassen et la preuve de Winograd que six sont impossibles, ni l'un ni l'autre supposés, tous deux recalculés depuis le tenseur, en 0,55 s au total. GF(16) est le cas coûteux, 38,8 minutes pour la seule réfutation ; celle de neuf pour F3 3&times;6 prend 7,65 s. <strong>Le 13 et le 10 sont les valeurs publiées par Barbulescu, Detrey, Estibals et Zimmermann en 2012</strong> : rien ici ne les dépasse. Ce qui a changé, c'est que les deux moitiés sont désormais démontrées à l'intérieur du dépôt, alors qu'auparavant une moitié de chacune était seulement citée. Sources : <code>evidence/benchmark_tensors/decided-exactly.md</code>, <code>what-it-computes.md</code>, <code>methods/bilinear_rank/branch_and_bound/what-it-reaches.md</code>, <code>writeup/the-research-front/what-is-missing.md</code>."
       },
       {
         "type": "prose",
-        "html": "Un cas montre à quoi servent les niveaux supplémentaires. La convolution cyclique de longueur 7 sur F2 reste à 15 après la descente, et la liste courte de son étape 3 est de <strong>0 sur 16 129</strong> : pas une seule application de rang un ne l'améliore strictement, si bien qu'un glouton à première amélioration n'a nulle part où aller. Couper le même arbre au meilleur candidat courant plutôt qu'à une cible atteint <strong>13 en 22 nœuds</strong>, ce qui est le rang publié. Source : <code>methods/bilinear_rank/branch_and_bound/what-it-reaches.md</code>."
+        "html": "Un cas montre à quoi servent les niveaux supplémentaires. La convolution cyclique de longueur 7 sur F2 reste à 15 après la descente, et la liste courte de son étape 3 est de <strong>0 sur 16 129</strong> : pas une seule application de rang un ne l'améliore strictement, si bien qu'un glouton à première amélioration n'a nulle part où aller. Élaguer le même arbre selon le meilleur candidat courant plutôt que selon une cible atteint <strong>13 en 22 nœuds</strong>, ce qui est le rang publié. Source : <code>methods/bilinear_rank/branch_and_bound/what-it-reaches.md</code>."
       },
       {
         "type": "heading",
@@ -305,7 +305,7 @@
               "display": "25 399"
             },
             {
-              "label": "quotient d'orbite",
+              "label": "quotient par les orbites",
               "value": 648,
               "display": "648",
               "highlight": true
@@ -317,7 +317,7 @@
       },
       {
         "type": "prose",
-        "html": "Un second volet confie la même question à un solveur SAT, et sur la seule instance où les deux ont été menés au bout, il l'emporte d'un ordre de grandeur : écarter huit produits pour la multiplication dans GF(16) coûte <strong>2 328 s</strong> à l'arbre et <strong>108,0 s</strong> à kissat, <strong>21 fois</strong> moins. L'avantage croît avec l'instance, ce qui en fait l'intérêt : à égalité sur la multiplication de matrices 2&times;2, vingt et une fois sur GF(16). Source : <code>satisfiability/measurements.md</code>."
+        "html": "Un second volet confie la même question à un solveur SAT, et sur la seule instance où les deux ont été menés au bout, il l'emporte d'un ordre de grandeur : écarter huit produits pour la multiplication dans GF(16) coûte <strong>2 328 s</strong> à l'arbre et <strong>108,0 s</strong> à kissat, <strong>21 fois</strong> moins. L'avantage croît avec la taille de l'instance, ce qui en fait l'intérêt : à égalité sur la multiplication de matrices 2&times;2, vingt et une fois sur GF(16). Source : <code>satisfiability/measurements.md</code>."
       },
       {
         "type": "heading",
@@ -325,11 +325,11 @@
       },
       {
         "type": "prose",
-        "html": "Trois valeurs publiées sont désormais égalées, une ne l'est pas. <code>gf32_multiplication</code> est amené à <strong>13</strong>, égalant <code>mu_2(5) = 13</code> en 1 873 nœuds, et <code>gf64_multiplication</code> à <strong>19</strong> face à <code>mu_2(6) = 15</code>, tous deux par la séparation et évaluation qui élague le même arbre au titulaire, là où la descente s'était arrêtée à 16 et 20. Sur la multiplication de matrices 3&times;3&times;3, la marche sur plateau atteint 24 là où Laderman a publié 23 en 1976, et la recherche exhaustive n'atteint pas cette taille du tout : sa réfutation est projetée à une dizaine d'heures et n'a pas été lancée. Sources : <code>evidence/fixtures/published-targets.md</code>, <code>evidence/benchmark_tensors/README.md</code>."
+        "html": "Ici, une valeur publiée est égalée et deux ne le sont pas. <code>gf32_multiplication</code> est amené à <strong>13</strong>, égalant <code>mu_2(5) = 13</code> en 1 873 nœuds, et <code>gf64_multiplication</code> à <strong>19</strong> face à <code>mu_2(6) = 15</code>, tous deux par la séparation et évaluation qui élague le même arbre à la meilleure solution courante, là où la descente s'était arrêtée à 16 et 20. Sur la multiplication de matrices 3&times;3&times;3, la marche sur plateau atteint 24 là où Laderman a publié 23 en 1976, et la recherche exhaustive n'atteint pas cette taille du tout : sa réfutation est estimée à une dizaine d'heures et n'a pas été lancée. Sources : <code>evidence/fixtures/published-targets.md</code>, <code>evidence/benchmark_tensors/README.md</code>."
       },
       {
         "type": "prose",
-        "html": "La seule application véritablement ouverte ici est F2 4&times;7, encadrée par 15 &le; rang &le; 16 : la borne inférieure est celle de la littérature, la borne supérieure est celle de ce dépôt, et aucun des deux côtés ne l'a refermée. Source : <code>writeup/the-research-front/where-we-stand.md</code>."
+        "html": "La seule application véritablement ouverte ici est F2 4&times;7, encadrée par 15 &le; rang &le; 16 : la borne inférieure est celle de la littérature, la borne supérieure est celle de ce dépôt, et aucun des deux côtés n'a comblé l'écart. Source : <code>writeup/the-research-front/where-we-stand.md</code>."
       },
       {
         "type": "heading",
@@ -342,7 +342,7 @@
       {
         "type": "caveat",
         "title": "Ce qui est démontré, et ce qui ne l'est pas",
-        "html": "Chaque preuve ci-dessus est une exhaustion sur une application et à une taille ; le problème du rang bilinéaire lui-même reste ouvert, et toute borne supérieure de cette page ne démontre rien à elle seule. Chaque temps est mesuré sur un seul cœur d'un i5-12450H, meilleur de trois exécutions sur une machine au repos, et vaut comme indice d'un ordre de grandeur et non d'un chiffre : aucun test n'assertit un temps et l'intégration continue n'en vérifie aucun. Les décomptes sont de l'autre espèce. Ils sont exacts, assertis par la suite de tests, et rejoués à chaque poussée. Protocole : <code>MEASURING.md</code>."
+        "html": "Chaque preuve ci-dessus est une recherche exhaustive sur une application et à une taille ; le problème du rang bilinéaire lui-même reste ouvert, et toute borne supérieure de cette page ne démontre rien à elle seule. Chaque temps est mesuré sur un seul cœur d'un i5-12450H, meilleur de trois exécutions sur une machine au repos, et vaut comme indice d'un ordre de grandeur et non d'un chiffre : aucun test ne porte sur un temps et l'intégration continue n'en vérifie aucun. Les décomptes sont d'une autre nature : ils sont exacts, vérifiés par la suite de tests et recalculés à chaque envoi. Protocole : <code>MEASURING.md</code>."
       },
       {
         "type": "heading",
@@ -356,7 +356,7 @@
             "preview": "toolkit",
             "tag": "La suite",
             "title": "tensor-rank-toolkit",
-            "desc": "Sa propre page : les deux coûts que paie un algorithme rapide, tranchés exactement l'un et l'autre, et où lire la source, les tests et l'écrit."
+            "desc": "Sa propre page : les deux coûts d'un algorithme de multiplication, tranchés exactement l'un et l'autre, et où lire la source, les tests et le rapport."
           },
           {
             "href": "https://tewf.github.io/bilinear-tensor-optimization/",
