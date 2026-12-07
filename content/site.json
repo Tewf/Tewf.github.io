@@ -3,8 +3,10 @@
   "repo": "https://github.com/Tewf/Tewf.github.io",
   "profile": "https://github.com/Tewf",
   "defaultLanguage": "en",
-  "languages": ["en", "fr"],
-
+  "languages": [
+    "en",
+    "fr"
+  ],
   "en": {
     "brand": "Mohamed Hamlil",
     "profileLabel": "GitHub",
@@ -12,9 +14,24 @@
     "footerNote": "Every figure on this site names the file it came from. ",
     "footerLink": "Source for this site",
     "languageName": "English",
-    "otherLanguageName": "Français"
+    "otherLanguageName": "Français",
+    "nav": [
+      {
+        "href": "research/",
+        "label": "Research"
+      },
+      {
+        "href": "work/",
+        "label": "Work"
+      },
+      {
+        "href": "contact/",
+        "label": "Contact"
+      }
+    ],
+    "navLabel": "Main",
+    "footerTitle": "Write to me"
   },
-
   "fr": {
     "brand": "Mohamed Hamlil",
     "profileLabel": "GitHub",
@@ -22,6 +39,36 @@
     "footerNote": "Chaque figure de ce site nomme le fichier dont elle provient. ",
     "footerLink": "Le code de ce site",
     "languageName": "Français",
-    "otherLanguageName": "English"
-  }
+    "otherLanguageName": "English",
+    "nav": [
+      {
+        "href": "research/",
+        "label": "Recherche"
+      },
+      {
+        "href": "work/",
+        "label": "Travaux"
+      },
+      {
+        "href": "contact/",
+        "label": "Contact"
+      }
+    ],
+    "navLabel": "Principale",
+    "footerTitle": "M'écrire"
+  },
+  "contacts": [
+    {
+      "href": "mailto:mohamed.hamlil@etu.univ-grenoble-alpes.fr",
+      "label": "mohamed.hamlil@etu.univ-grenoble-alpes.fr"
+    },
+    {
+      "href": "https://www.linkedin.com/in/mohamedalitewfikhamlil",
+      "label": "LinkedIn"
+    },
+    {
+      "href": "https://github.com/Tewf",
+      "label": "GitHub"
+    }
+  ]
 }

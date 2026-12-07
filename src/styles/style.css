@@ -1,16 +1,17 @@
 /* tewf.github.io, the root site. Tokens live in /site/tokens.css, shared with
    the project sites under this domain; this file is what only this site needs.
 
-   The world is a board on a light ground with one soft iridescent field behind
-   it. The name is set at display scale in a widened grotesque, the chrome is
-   pill-shaped and floats, the small labels are monospace because they carry
-   paths and figures, and everything below the opening is the work itself:
-   twelve real captures and charts in a masonry board, each opening the project
-   it came from.
+   The world is squared paper on a light ground, fading out from the top left
+   like the corner of a notebook page. The name is set at display scale in a
+   widened grotesque, the small labels are monospace because they carry paths
+   and dates, and below the opening the work is an index: one row per piece of
+   work, its result, and a picture of it beside the row the eye is on. A board
+   of real captures and charts closes the page.
 
-   The field is the only colour the site owns. Everything else is white, ink and
-   hairlines, because ten of the twelve pins are figures rendered on white and a
-   surface that matches them is what stops the page fighting its own content.
+   One colour: a dark gold (--result) for measured results and nothing else.
+   Everything else is white, ink and hairlines, because most pictures are
+   figures rendered on white and a surface that matches them is what stops the
+   page fighting its own content.
 
    The one authored motion: a pin rises to meet the pointer. Everything is
    legible before it runs, and none of it runs under prefers-reduced-motion. */
@@ -46,20 +47,24 @@ body {
   position: relative;
 }
 
-/* The field. Four soft stops, fixed behind the page and strongest at the top,
-   where the name sits; it fades out before the board so no pin is ever read
-   against a colour gradient. */
+/* The ground. Squared paper behind the opening, the page a working notebook
+   rather than a poster: a 28px grid in ink at 5%, strongest behind the name and
+   gone before the work begins. It replaces the four blurred colour fields,
+   which said "startup landing page" and nothing about the work. */
 body::before {
-  content: ""; position: fixed; inset: 0 0 auto; height: 128vh; z-index: -1;
-  background:
-    radial-gradient(62vw 52vh at 8% -4%,  var(--field-violet), transparent 66%),
-    radial-gradient(58vw 48vh at 82% 0%,  var(--field-peach),  transparent 64%),
-    radial-gradient(54vw 46vh at 44% 16%, var(--field-blue),   transparent 62%),
-    radial-gradient(48vw 42vh at 96% 26%, var(--field-mint),   transparent 60%);
-  filter: blur(36px) saturate(1.12);
-  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 52%, transparent 96%);
-          mask-image: linear-gradient(to bottom, #000 0%, #000 52%, transparent 96%);
+  content: ""; position: absolute; inset: 0 0 auto; height: min(100vh, 980px); z-index: -1;
+  background-image:
+    linear-gradient(to right, #10101410 1px, transparent 1px),
+    linear-gradient(to bottom, #10101410 1px, transparent 1px);
+  background-size: 28px 28px; background-position: -1px -1px;
+  -webkit-mask-image: radial-gradient(120% 90% at 18% 10%, #000 0%, #000 35%, transparent 78%);
+          mask-image: radial-gradient(120% 90% at 18% 10%, #000 0%, #000 35%, transparent 78%);
 }
+
+/* The one accent. A measured result is set in gold, the colour the toolkit's
+   charts already give the value after the work, darkened from the shared --gold
+   (4.4:1 on the ground) to 5.3:1 so it holds as text. Nothing else is gold. */
+:root { --result: #8A5F00; }
 
 .wrap { max-width: var(--w); margin: 0 auto; padding: 0 clamp(18px, 3.5vw, 40px); }
 
@@ -81,36 +86,49 @@ code, .num { font-family: var(--mono); font-size: .92em; }
 
 /* ---------- the opening ---------- */
 
-/* The identity sits on a pane rather than a solid card: the field is the one
-   piece of colour the site owns, so the pane is translucent and lets it through
-   instead of covering it up. */
+/* The opening. On the home page the name sits low and left, set large, with
+   what is true this term in a column beside it; there is no pane, only the squared
+   paper behind it. Every other page opens with its
+   title the same way, smaller, and a hairline closes the opening on both. */
 .hero {
-  margin: clamp(1.6rem, 4vw, 3rem) 0 clamp(1.4rem, 3vw, 2.2rem);
-  padding: clamp(2.4rem, 6vw, 4.5rem) clamp(1.4rem, 4vw, 3rem) clamp(2rem, 4vw, 3rem);
-  text-align: center; border-radius: var(--r);
-  background: color-mix(in srgb, var(--surface) 44%, transparent);
-  backdrop-filter: blur(22px) saturate(1.2);
-  -webkit-backdrop-filter: blur(22px) saturate(1.2);
-  border: 1px solid var(--line);
+  padding: clamp(2.6rem, 7vw, 6rem) 0 clamp(2rem, 4vw, 3rem);
+  border-bottom: 1px solid var(--line);
+  margin-bottom: clamp(1.8rem, 3vw, 2.6rem);
 }
-.hero .lede { margin-inline: auto; }
+.hero h1 {
+  font-size: clamp(2.2rem, 5vw, 4rem); font-weight: 750;
+  font-variation-settings: "wdth" 112; letter-spacing: -0.04em; max-width: 22ch;
+}
+.hero .lede { font-size: clamp(1.02rem, 1.3vw, 1.18rem); max-width: 60ch; margin-bottom: 0; }
+.hero.home { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: 2rem clamp(2rem, 5vw, 5rem); align-items: end; }
+.hero.home .lede { color: var(--ink); max-width: 52ch; margin-bottom: 1.8rem; }
+@media (max-width: 900px) { .hero.home { grid-template-columns: minmax(0, 1fr); } }
 
-/* The name, widened and heavy, one word per line. Archivo's width axis is what
-   gives it the reference's stretch without reaching for a display face whose
-   only job is to look technical. */
+/* The name, widened and heavy, one word per line, in its own case. */
 h1.stacked {
-  margin: 0 0 clamp(1.2rem, 2.5vw, 1.8rem);
-  font-size: clamp(3.2rem, 13vw, 10rem);
+  margin: 0 0 clamp(1.2rem, 2.5vw, 1.8rem); max-width: none;
+  font-size: clamp(3.2rem, 9vw, 8.5rem);
   font-weight: 800; font-variation-settings: "wdth" 118;
-  letter-spacing: -0.05em; line-height: .88; text-transform: uppercase;
+  letter-spacing: -0.055em; line-height: .86;
 }
 h1.stacked .line { display: block; }
-/* The second line steps down in weight rather than in grey. A mid-grey word on
-   a white ground reads as disabled; a lighter cut of the same colour reads as
-   deliberate, and keeps both lines at full contrast. */
-h1.stacked .line.dim { font-weight: 500; font-variation-settings: "wdth" 112; }
+/* The second line steps down in weight rather than in grey: a mid-grey word on
+   a white ground reads as disabled, a lighter cut of the same ink as deliberate. */
+h1.stacked .line.dim { font-weight: 350; font-variation-settings: "wdth" 112; }
 
-.actions { display: flex; gap: .7rem; justify-content: center; flex-wrap: wrap; max-width: none; }
+.now { font-size: .95rem; padding-bottom: .3rem; }
+.now h2 { font-size: 1rem; margin: 0 0 .7rem; letter-spacing: -0.02em; font-weight: 650; }
+.now p { margin: 0 0 .6rem; color: var(--dim); }
+.now-links { list-style: none; margin: 1rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+.now-links a {
+  display: inline-block; text-decoration: none; font-size: .88rem; font-weight: 550;
+  padding: .45rem .95rem; border-radius: var(--pill); border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--surface) 70%, transparent);
+  transition: border-color .2s, background-color .2s;
+}
+.now-links a:hover { border-color: var(--dim); background: var(--surface); }
+
+.actions { display: flex; gap: .7rem; flex-wrap: wrap; max-width: none; margin: 0; }
 .btn {
   display: inline-block; text-decoration: none;
   border-radius: var(--pill); padding: .72rem 1.4rem;
@@ -135,10 +153,20 @@ h1.stacked .line.dim { font-weight: 500; font-variation-settings: "wdth" 112; }
 .site-head .wrap { display: flex; align-items: center; gap: 1rem; min-height: 58px; flex-wrap: wrap; }
 .site-head a { text-decoration: none; }
 .brand { font-weight: 700; letter-spacing: -0.03em; color: var(--ink); font-variation-settings: "wdth" 110; }
-.crumbs, .site-head .repo, .site-head .lang { font-family: var(--mono); font-size: .78rem; }
-.crumbs, .crumbs a, .site-head .lang { color: var(--dim); }
-.crumbs a:hover, .site-head .lang:hover { color: var(--ink); }
-.crumbs .sep { opacity: .4; padding: 0 .4rem; }
+.nav { display: flex; gap: clamp(.9rem, 2vw, 1.6rem); margin-left: clamp(.6rem, 2vw, 1.6rem); }
+.nav a { color: var(--dim); font-size: .92rem; font-weight: 500; letter-spacing: -0.01em; padding: .3rem 0; }
+.nav a:hover, .nav a[aria-current] { color: var(--ink); }
+.nav a[aria-current] { box-shadow: inset 0 -1.5px 0 var(--ink); }
+.site-head .repo, .site-head .lang { font-family: var(--mono); font-size: .78rem; }
+.site-head .lang { color: var(--dim); }
+.site-head .lang:hover { color: var(--ink); }
+/* On a phone the header is two short lines: the name and the language, then
+   the three sections. GitHub stays reachable from the opening and the footer. */
+@media (max-width: 640px) {
+  .site-head .wrap { row-gap: 0; padding-bottom: .35rem; }
+  .site-head .repo { display: none; }
+  .nav { order: 3; width: 100%; margin-left: 0; }
+}
 .site-head .spacer { flex: 1; }
 .site-head .repo {
   border: 1px solid var(--line); border-radius: var(--pill); padding: .4rem .9rem;
@@ -147,9 +175,93 @@ h1.stacked .line.dim { font-weight: 500; font-variation-settings: "wdth" 112; }
 .site-head .repo:hover { border-color: var(--dim); background: var(--surface); }
 
 .site-foot {
-  margin-top: 4.5rem; border-top: 1px solid var(--line);
-  padding: 1.5rem 0 3rem; color: var(--muted); font-size: .84rem;
-  font-family: var(--mono);
+  margin-top: clamp(4rem, 8vw, 7rem); border-top: 1px solid var(--line);
+  padding: clamp(2.2rem, 4vw, 3.4rem) 0 3rem;
+}
+.foot-title { margin: 0 0 1.1rem; font-size: clamp(1.6rem, 3.2vw, 2.6rem); font-weight: 750; font-variation-settings: "wdth" 112; }
+.foot-links { list-style: none; margin: 0 0 2.4rem; padding: 0; display: flex; flex-wrap: wrap; gap: .6rem 1.8rem; font-size: 1.05rem; }
+.foot-links a { text-decoration-thickness: 1px; }
+.foot-note { margin: 0; color: var(--muted); font-size: .8rem; font-family: var(--mono); }
+.foot-note a { color: var(--muted); }
+
+/* ---------- the index ---------- */
+
+/* Every project as one row. The list takes two thirds of the width and the
+   picture of whichever row is pointed at shows in the last third, level with
+   that row, by CSS alone: each picture is in its row and positioned against it.
+   With no row pointed at, the first row's picture stands in. */
+.index h2, .board-h {
+  margin: clamp(2.6rem, 5vw, 4rem) 0 1.2rem;
+  font-size: clamp(1.6rem, 3.2vw, 2.6rem); font-weight: 750; font-variation-settings: "wdth" 112;
+}
+.rows { list-style: none; margin: 0; padding: 0; position: relative; width: calc(200% / 3); }
+.row { border-top: 1px solid var(--line); position: relative; }
+.row:last-child { border-bottom: 1px solid var(--line); }
+.row > a {
+  display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) minmax(7.5rem, .5fr);
+  gap: .4rem clamp(1rem, 2.5vw, 2.4rem); align-items: baseline;
+  padding: clamp(1.1rem, 2vw, 1.6rem) 0; text-decoration: none; color: inherit;
+  transition: opacity .3s;
+}
+.r-name { display: block; }
+.r-title {
+  display: block; font-size: clamp(1.35rem, 2.3vw, 2.05rem); font-weight: 720;
+  font-variation-settings: "wdth" 110; letter-spacing: -0.035em; line-height: 1.05;
+  transition: transform .34s cubic-bezier(.16, 1, .3, 1);
+}
+.r-line { display: block; margin-top: .45rem; color: var(--dim); font-size: .93rem; line-height: 1.45; max-width: 48ch; }
+.r-result { color: var(--result); font-family: var(--mono); font-size: .8rem; font-variant-numeric: tabular-nums lining; line-height: 1.5; }
+.r-where { font-family: var(--mono); font-size: .76rem; color: var(--muted); text-align: right; }
+.r-when { display: block; }
+.r-thumb {
+  position: absolute; top: 0; left: calc(100% + clamp(1.6rem, 3vw, 3rem));
+  width: calc(50% - clamp(1.6rem, 3vw, 3rem)); height: auto; aspect-ratio: 4 / 3; object-fit: contain;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--r);
+  box-shadow: 0 1px 2px #1010140A, 0 24px 50px -30px #10101440;
+  opacity: 0; transform: translateY(8px) scale(.98); pointer-events: none;
+  transition: opacity .3s, transform .45s cubic-bezier(.16, 1, .3, 1);
+}
+.row:hover .r-thumb, .row:focus-within .r-thumb,
+.rows:not(:hover):not(:focus-within) .row:first-child .r-thumb { opacity: 1; transform: none; }
+.rows:hover .row:not(:hover) > a { opacity: .42; }
+.row > a:hover .r-title, .row > a:focus-visible .r-title { transform: translateX(10px); }
+
+/* No hover, or no room for a viewer: every row keeps a small picture of its own. */
+@media (hover: none), (max-width: 980px) {
+  .rows { width: 100%; }
+  .row > a { grid-template-columns: minmax(0, 1fr) 88px; grid-template-areas: "name thumb" "result thumb" "where thumb"; }
+  .r-name { grid-area: name; } .r-result { grid-area: result; } .r-where { grid-area: where; text-align: left; }
+  .r-when { display: inline; margin-left: .6rem; }
+  .r-thumb {
+    grid-area: thumb; position: static; width: 88px; align-self: start;
+    opacity: 1; transform: none; border-radius: var(--r-sm);
+  }
+  .rows:hover .row:not(:hover) > a { opacity: 1; }
+}
+
+/* ---------- open source ---------- */
+
+.contrib h2 {
+  margin: clamp(2.6rem, 5vw, 4rem) 0 .5rem;
+  font-size: clamp(1.6rem, 3.2vw, 2.6rem); font-weight: 750; font-variation-settings: "wdth" 112;
+}
+.contrib-lede { color: var(--dim); margin: 0 0 1.2rem; max-width: 60ch; }
+.contrib-list { list-style: none; margin: 0; padding: 0; width: calc(200% / 3); }
+.contrib-list li { border-top: 1px solid var(--line); }
+.contrib-list li:last-child { border-bottom: 1px solid var(--line); }
+.contrib-list a {
+  display: grid; grid-template-columns: minmax(10rem, .7fr) minmax(0, 1.6fr) auto;
+  gap: .3rem clamp(1rem, 2.5vw, 2.4rem); align-items: baseline;
+  padding: 1rem 0; text-decoration: none; color: inherit;
+}
+.c-repo { font-family: var(--mono); font-size: .8rem; color: var(--dim); }
+.c-title { font-weight: 600; letter-spacing: -0.015em; }
+.contrib-list a:hover .c-title { text-decoration: underline; text-underline-offset: 3px; }
+.c-state { font-family: var(--mono); font-size: .76rem; color: var(--muted); text-align: right; }
+@media (max-width: 980px) {
+  .contrib-list { width: 100%; }
+  .contrib-list a { grid-template-columns: minmax(0, 1fr); }
+  .c-state { text-align: left; }
 }
 
 /* ---------- the board ---------- */
@@ -182,7 +294,7 @@ h1.stacked .line.dim { font-weight: 500; font-variation-settings: "wdth" 112; }
 .pin-result {
   display: block; font-family: var(--mono); font-size: .74rem;
   font-variant-numeric: tabular-nums lining;
-  color: var(--ink); margin-top: .4rem;
+  color: var(--result); margin-top: .4rem;
 }
 
 .pin-where {
@@ -269,8 +381,9 @@ td.n, th.n { text-align: right; font-family: var(--mono); font-variant-numeric: 
 
 /* The wrap is 1440 because the board wants it. Reading pages do not: at that
    width the charts scaled up until their value labels ran off the page. Every
-   direct child except the board and the opening sits at a reading width. */
-main.wrap > *:not(.board):not(.hero) { max-width: 920px; margin-inline: auto; }
+   direct child sits at a reading width, page openings included, except the
+   home page's own full-width pieces: its opening, the index and the board. */
+main.wrap > *:not(.board):not(.board-h):not(.index):not(.contrib):not(.home) { max-width: 920px; margin-inline: auto; }
 
 figure { margin: 1.6rem 0; }
 figcaption { color: var(--muted); font-size: .84rem; margin-top: .6rem; max-width: var(--measure); }
