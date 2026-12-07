@@ -2,8 +2,8 @@
   "path": "",
   "en": {
     "short": "Home",
-    "title": "Mohamed Hamlil",
-    "description": "Mohamed Hamlil, M1 Artificial Intelligence at Universite Grenoble Alpes. Research in bilinear map rank and in algorithmic pricing, plus projects with measured results.",
+    "title": "Mohamed Hamlil: machine learning and optimisation",
+    "description": "M1 Artificial Intelligence at Université Grenoble Alpes, in machine learning and optimisation: research internships at LJK and GAEL, and projects with measured results.",
     "blocks": [
       {
         "type": "hero",
@@ -133,8 +133,8 @@
   },
   "fr": {
     "short": "Accueil",
-    "title": "Mohamed Hamlil",
-    "description": "Mohamed Hamlil, M1 Intelligence Artificielle à l'Université Grenoble Alpes. Recherche sur le rang des applications bilinéaires et sur la tarification algorithmique, et des projets aux résultats mesurés.",
+    "title": "Mohamed Hamlil : apprentissage automatique et optimisation",
+    "description": "M1 Intelligence Artificielle à l'Université Grenoble Alpes, en apprentissage automatique et optimisation : stages de recherche au LJK et au GAEL, et des projets aux résultats mesurés.",
     "blocks": [
       {
         "type": "hero",

@@ -30,7 +30,8 @@
       }
     ],
     "navLabel": "Main",
-    "footerTitle": "Write to me"
+    "footerTitle": "Write to me",
+    "ogAlt": "Mohamed Hamlil, M1 Artificial Intelligence at Université Grenoble Alpes: machine learning and optimisation"
   },
   "fr": {
     "brand": "Mohamed Hamlil",
@@ -55,7 +56,8 @@
       }
     ],
     "navLabel": "Principale",
-    "footerTitle": "M'écrire"
+    "footerTitle": "M'écrire",
+    "ogAlt": "Mohamed Hamlil, M1 Intelligence Artificielle à l'Université Grenoble Alpes : apprentissage automatique et optimisation"
   },
   "contacts": [
     {

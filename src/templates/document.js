@@ -15,7 +15,10 @@ function alternates (origin, links) {
     `<link rel="alternate" hreflang="${attr(lang)}" href="${attr(origin + path)}">`).join('\n');
 }
 
-export function document ({ site, lang, title, description, canonical, links, body }) {
+/* JSON inside a script element: only `<` can end it early, so it is escaped. */
+const ld = (o) => JSON.stringify(o).replace(/</g, '\\u003c');
+
+export function document ({ site, lang, title, description, canonical, links, body, ogAlt, jsonld }) {
   const hreflang = links.length > 1
     ? `${alternates(site.origin, links)}
 <link rel="alternate" hreflang="x-default" href="${attr(site.origin + links[0].path)}">`
@@ -37,9 +40,10 @@ export function document ({ site, lang, title, description, canonical, links, bo
 <meta property="og:image" content="${attr(site.origin + '/og.png')}">
 <meta property="og:image:width" content="2400">
 <meta property="og:image:height" content="1260">
-<meta property="og:image:alt" content="Mohamed Hamlil, M1 Artificial Intelligence at Université Grenoble Alpes">
+<meta property="og:image:alt" content="${attr(ogAlt)}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="${attr(site.origin + canonical)}">
+${jsonld ? `<script type="application/ld+json">${ld(jsonld)}</script>` : ''}
 ${hreflang}
 <link rel="icon" href="/site/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/site/tokens.css">
