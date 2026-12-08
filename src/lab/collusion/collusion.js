@@ -6,6 +6,46 @@ import { applyInstrument } from '../palettes.js';
 // computed from them at load. Nothing tells the two agents to cooperate: each
 // only learns, by trial and error, which price pays given last period's prices.
 
+// ---------- the page's language ----------
+// The English and French documents share this file: every string the script
+// writes into the page or onto a canvas comes from one table below, picked
+// once at start from <html lang>. Numbers keep their decimal points in both.
+const S = document.documentElement.lang === 'fr' ? {
+  nash: (p) => `Nash ${p}`,
+  monopoly: (p) => `monopole ${p}`,
+  axis1: 'prix de l’entreprise 1 →',
+  axis2: 'prix de l’entreprise 2 →',
+  periods: (n) => `${n} périodes`,
+  periodsAfter: (n) => `${n} périodes après`,
+  undercutMark: 'sous-cotation',
+  pct: (v) => `${v}\u00a0%`,
+  learning: 'apprentissage',
+  converged: (t) => `convergence à la période ${t}`,
+  noConvergence: (n) => `pas de convergence en ${n} périodes`,
+  reducedStatus: 'apprentissage, dessiné une fois terminé',
+  verdict: (what, avg, gain) => `Fixé sur ${what}\u00a0: prix moyen ${avg}, gain de profit ${gain}.`,
+  onePair: 'une paire de prix',
+  cycleOf: (n) => `un cycle de ${n} paires de prix`,
+  play: 'Lecture', pause: 'Pause', done: 'Terminé',
+} : {
+  nash: (p) => `Nash ${p}`,
+  monopoly: (p) => `monopoly ${p}`,
+  axis1: 'firm 1 price →',
+  axis2: 'firm 2 price →',
+  periods: (n) => `${n} periods`,
+  periodsAfter: (n) => `${n} periods after`,
+  undercutMark: 'undercut',
+  pct: (v) => `${v} %`,
+  learning: 'learning',
+  converged: (t) => `converged at period ${t}`,
+  noConvergence: (n) => `no convergence in ${n} periods`,
+  reducedStatus: 'learning, drawn when finished',
+  verdict: (what, avg, gain) => `Settled on ${what}: average price ${avg}, profit gain ${gain}.`,
+  onePair: 'one price pair',
+  cycleOf: (n) => `a cycle of ${n} price pairs`,
+  play: 'Play', pause: 'Pause', done: 'Done',
+};
+
 // ---------- the market ----------
 const A = 2, A0 = 0, C = 1, MU = 0.25, M = 15, XI = 0.1, ALPHA = 0.15;
 const CAP = 3_000_000, STABLE = 100_000, CHUNK = 2000;
@@ -156,8 +196,8 @@ function drawPlane(canvas, mk, heat, path) {
     ctx.textAlign = left ? 'right' : 'left';
     ctx.fillText(label, left ? cx(j) - 6 : cx(j) + cell + 6, cy(j) + cell * 0.65);
   };
-  mark(JN, COL.signal, `Nash ${PN.toFixed(3)}`, false);
-  mark(JM, COL.amber, `monopoly ${PM.toFixed(3)}`, true);
+  mark(JN, COL.signal, S.nash(PN.toFixed(3)), false);
+  mark(JM, COL.amber, S.monopoly(PM.toFixed(3)), true);
   // the undercut path, drawn as it unfolds
   if (path && path.length) {
     ctx.globalCompositeOperation = 'lighter';
@@ -176,8 +216,8 @@ function drawPlane(canvas, mk, heat, path) {
   ctx.globalCompositeOperation = 'source-over';
   // axes
   ctx.fillStyle = COL.muted; ctx.font = '11px "JetBrains Mono Variable", ui-monospace, monospace';
-  ctx.textAlign = 'center'; ctx.fillText('firm 1 price →', x0 + size / 2, y0 + size + 22);
-  ctx.save(); ctx.translate(x0 - 18, y0 + size / 2); ctx.rotate(-Math.PI / 2); ctx.fillText('firm 2 price →', 0, 0); ctx.restore();
+  ctx.textAlign = 'center'; ctx.fillText(S.axis1, x0 + size / 2, y0 + size + 22);
+  ctx.save(); ctx.translate(x0 - 18, y0 + size / 2); ctx.rotate(-Math.PI / 2); ctx.fillText(S.axis2, 0, 0); ctx.restore();
   ctx.textAlign = 'left'; ctx.fillText(PRICES[0].toFixed(2), x0, y0 + size + 22);
   ctx.textAlign = 'right'; ctx.fillText(PRICES[M - 1].toFixed(2), x0 + size, y0 + size + 22);
 }
@@ -220,7 +260,7 @@ function drawTimeline(canvas, mk) {
   line('p1', COL.accent); line('p2', COL.violet);
   ctx.globalCompositeOperation = 'source-over';
   ctx.fillStyle = COL.muted; ctx.textAlign = 'left'; ctx.fillText('0', L, h - 6);
-  ctx.textAlign = 'right'; ctx.fillText(`${fmt(Math.round(tmax))} periods`, L + pw, h - 6);
+  ctx.textAlign = 'right'; ctx.fillText(S.periods(fmt(Math.round(tmax))), L + pw, h - 6);
   if (mk.convergedAt) { ctx.strokeStyle = rgba(COL.amber, 0.6); ctx.beginPath(); ctx.moveTo(X(mk.convergedAt), T); ctx.lineTo(X(mk.convergedAt), T + ph); ctx.stroke(); }
 }
 
@@ -238,14 +278,14 @@ function drawImpulse(canvas, run, shown) {
     ctx.fillStyle = c; ctx.textAlign = 'right'; ctx.fillText(p.toFixed(2), L - 6, Y(p) + 4);
   }
   ctx.strokeStyle = rgba(COL.amber, 0.35); ctx.beginPath(); ctx.moveTo(X(run.pre.length), T); ctx.lineTo(X(run.pre.length), T + ph); ctx.stroke();
-  ctx.fillStyle = COL.muted; ctx.textAlign = 'right'; ctx.fillText(`${n - run.pre.length - 1} periods after`, L + pw, h - 4);
+  ctx.fillStyle = COL.muted; ctx.textAlign = 'right'; ctx.fillText(S.periodsAfter(n - run.pre.length - 1), L + pw, h - 4);
   const draw = (f, color) => {
     ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = 1.8; ctx.beginPath();
     seq.forEach((s, k) => { const p = PRICES[f(s)]; k ? ctx.lineTo(X(k), Y(p)) : ctx.moveTo(X(k), Y(p)); }); ctx.stroke();
     seq.forEach((s, k) => { ctx.beginPath(); ctx.arc(X(k), Y(PRICES[f(s)]), 2.4, 0, 7); ctx.fill(); });
   };
   draw((s) => Math.floor(s / M), COL.accent); draw((s) => s % M, COL.violet);
-  ctx.fillStyle = COL.amber; ctx.textAlign = 'left'; ctx.fillText('undercut', X(run.pre.length) + 5, T + ph * 0.5);
+  ctx.fillStyle = COL.amber; ctx.textAlign = 'left'; ctx.fillText(S.undercutMark, X(run.pre.length) + 5, T + ph * 0.5);
 }
 
 // ---------- mount ----------
@@ -275,8 +315,8 @@ export function mountCollusion(root) {
     out('eps').textContent = mk.eps < 0.001 ? mk.eps.toExponential(1) : mk.eps.toFixed(3);
     out('p1').textContent = last ? last.p1.toFixed(3) : '–';
     out('p2').textContent = last ? last.p2.toFixed(3) : '–';
-    out('gain').textContent = last ? `${(last.gain * 100).toFixed(1)} %` : '–';
-    out('status').textContent = mk.convergedAt ? `converged at period ${fmt(mk.convergedAt)}` : mk.t >= CAP ? `no convergence in ${fmt(CAP)} periods` : 'learning';
+    out('gain').textContent = last ? S.pct((last.gain * 100).toFixed(1)) : '–';
+    out('status').textContent = mk.convergedAt ? S.converged(fmt(mk.convergedAt)) : mk.t >= CAP ? S.noConvergence(fmt(CAP)) : S.learning;
   }
   function paint() {
     drawPlane(plane, mk, heat, run ? [...run.pre, run.shock, ...run.after].slice(0, shown) : null);
@@ -290,7 +330,9 @@ export function mountCollusion(root) {
     const loop = start >= 0 ? cyc.slice(start, [...seen.values()].length) : [cyc[cyc.length - 1]];
     const avg = loop.reduce((a, s) => a + PRICES[Math.floor(s / M)] + PRICES[s % M], 0) / (2 * loop.length);
     const gain = (loop.reduce((a, s) => a + (PI1[s] + PI2[s]) / 2, 0) / loop.length - PROFIT_N) / (PROFIT_M - PROFIT_N);
-    out('verdict').textContent = `Settled on ${loop.length === 1 ? 'one price pair' : `a cycle of ${loop.length} price pairs`}: average price ${avg.toFixed(3)}, profit gain ${(gain * 100).toFixed(1)} %.`;
+    out('verdict').textContent = S.verdict(
+      loop.length === 1 ? S.onePair : S.cycleOf(loop.length),
+      avg.toFixed(3), S.pct((gain * 100).toFixed(1)));
   }
 
   function frame(time) {
@@ -309,31 +351,31 @@ export function mountCollusion(root) {
       paint();
     }
     if (running && !mk.done) raf = requestAnimationFrame(frame);
-    else { playBtn.textContent = mk.done ? 'Done' : 'Play'; playBtn.disabled = mk.done; }
+    else { playBtn.textContent = mk.done ? S.done : S.play; playBtn.disabled = mk.done; }
   }
   const go = () => { if (!raf) raf = requestAnimationFrame(frame); };
 
   // reduced motion: learn to the end in slices that keep the page responsive, then draw once
   function runToEnd() {
     const target = mk;
-    out('status').textContent = 'learning, drawn when finished';
+    out('status').textContent = S.reducedStatus;
     const slice = () => {
       if (target !== mk) return;
       for (let k = 0; k < 150_000 && !mk.done; k++) mk.step();
       if (!mk.done) { out('t').textContent = fmt(mk.t); setTimeout(slice, 0); return; }
-      heat.set(mk.visits); finish(); paint(); playBtn.textContent = 'Done'; playBtn.disabled = true;
+      heat.set(mk.visits); finish(); paint(); playBtn.textContent = S.done; playBtn.disabled = true;
     };
     slice();
   }
 
   playBtn.addEventListener('click', () => {
     if (reduce) { runToEnd(); return; }
-    running = !running; playBtn.textContent = running ? 'Pause' : 'Play'; playBtn.setAttribute('aria-pressed', String(running)); go();
+    running = !running; playBtn.textContent = running ? S.pause : S.play; playBtn.setAttribute('aria-pressed', String(running)); go();
   });
   resetBtn.addEventListener('click', () => {
     fresh(); playBtn.disabled = false;
     if (reduce) { runToEnd(); return; }
-    playBtn.textContent = running ? 'Pause' : 'Play'; go();
+    playBtn.textContent = running ? S.pause : S.play; go();
   });
   speed.addEventListener('input', () => { out('speed').textContent = fmt(SPEEDS[Number(speed.value)]); });
   out('speed').textContent = fmt(SPEEDS[Number(speed.value)]);
@@ -344,7 +386,7 @@ export function mountCollusion(root) {
 
   fresh();
   if (reduce) runToEnd();
-  else { playBtn.textContent = 'Pause'; playBtn.setAttribute('aria-pressed', 'true'); go(); }
+  else { playBtn.textContent = S.pause; playBtn.setAttribute('aria-pressed', 'true'); go(); }
 }
 
 export { Market, PN, PM, PRICES, PROFIT_N, PROFIT_M, PI1, PI2, M };

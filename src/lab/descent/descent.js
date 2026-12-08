@@ -6,6 +6,19 @@
 // Raw WebGL2, no dependencies. Reduced motion gets one finished frame.
 import { INSTRUMENT } from '../palettes.js';
 
+// The English and French documents share this file: the strings the script
+// writes into the page come from one table, picked at start from <html lang>.
+// Numbers keep their decimal points in both.
+const S = document.documentElement.lang === 'fr' ? {
+  min: (f, x, y) => `f* = ${f} en (${x}, ${y})`,
+  pct: (v) => `${v}\u00a0%`,
+  pause: 'Pause', play: 'Lecture',
+} : {
+  min: (f, x, y) => `f* = ${f} at (${x}, ${y})`,
+  pct: (v) => `${v} %`,
+  pause: 'Pause', play: 'Play',
+};
+
 // ---------- the landscape ----------
 const WELLS = [
   [-1.6, -1.1, 1.30, 0.55],
@@ -253,7 +266,7 @@ export function mountDescent(stage) {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches || new URLSearchParams(location.search).has('still');
 
   const min = findMinimum();
-  minEl.textContent = `f* = ${min.f.toFixed(4)} at (${min.x.toFixed(2)}, ${min.y.toFixed(2)})`;
+  minEl.textContent = S.min(min.f.toFixed(4), min.x.toFixed(2), min.y.toFixed(2));
 
   const gl = canvas.getContext('webgl2', { antialias: false, alpha: false, powerPreference: 'high-performance' });
   if (!gl || gl.getParameter(gl.MAX_TEXTURE_SIZE) < N) { stage.classList.add('no-gl'); return; }
@@ -394,7 +407,7 @@ export function mountDescent(stage) {
     const rows = stats(min);
     hud.querySelectorAll('[data-row]').forEach((row, g) => {
       row.querySelector('[data-mean]').textContent = rows[g].mean.toFixed(3);
-      row.querySelector('[data-share]').textContent = `${(rows[g].share * 100).toFixed(1)} %`;
+      row.querySelector('[data-share]').textContent = S.pct((rows[g].share * 100).toFixed(1));
       row.style.setProperty('--share', rows[g].share.toFixed(3));
     });
     stepEl.textContent = `${String(Math.min(t, T)).padStart(3, '0')} / ${T}`;
@@ -427,7 +440,7 @@ export function mountDescent(stage) {
   document.addEventListener('visibilitychange', () => { visible = !document.hidden; start(); });
   pauseBtn.hidden = false;
   pauseBtn.addEventListener('click', () => {
-    running = !running; pauseBtn.textContent = running ? 'Pause' : 'Play'; pauseBtn.setAttribute('aria-pressed', String(!running)); start();
+    running = !running; pauseBtn.textContent = running ? S.pause : S.play; pauseBtn.setAttribute('aria-pressed', String(!running)); start();
   });
   readout(); start();
 }

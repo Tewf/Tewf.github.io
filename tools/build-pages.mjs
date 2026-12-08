@@ -110,14 +110,21 @@ export async function buildPages ({ out, strict = true } = {}) {
     }
   }
 
-  /* The lab pieces are whole documents written by hand, not content: each is
-     copied as it is to /lab/<name>/, where the bundle picks it up like any page. */
+  /* The lab pieces are whole documents written by hand, not content: each
+     language variant (index.html for the default language, index.<lang>.html
+     beside it) is copied as it is to /lab/<name>/ or /fr/lab/<name>/, where the
+     bundle picks it up like any page. */
   for (const entry of await readdir(LAB, { withFileTypes: true })) {
     if (!entry.isDirectory()) continue;
-    const dir = join(out, 'lab', entry.name);
-    await mkdir(dir, { recursive: true });
-    await writeFile(join(dir, 'index.html'), await readFile(join(LAB, entry.name, 'index.html'), 'utf8'));
-    written += 1;
+    const files = new Set(await readdir(join(LAB, entry.name)));
+    for (const lang of site.languages) {
+      const file = lang === site.defaultLanguage ? 'index.html' : `index.${lang}.html`;
+      if (!files.has(file)) continue;
+      const dir = join(out, languageBase(lang, site.defaultLanguage), 'lab', entry.name);
+      await mkdir(dir, { recursive: true });
+      await writeFile(join(dir, 'index.html'), await readFile(join(LAB, entry.name, file), 'utf8'));
+      written += 1;
+    }
   }
   return { written, pages: pages.length };
 }
