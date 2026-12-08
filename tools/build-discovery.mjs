@@ -1,12 +1,16 @@
-/* content/ -> dist/sitemap.xml and dist/robots.txt.
+/* dist/ -> dist/sitemap.xml and dist/robots.txt.
 
    The sitemap is generated rather than written by hand for the same reason the
    pages are: it has to name every page in every language it actually exists in,
-   and a hand-kept list goes stale the first time a page is added. Each entry
-   carries the alternates for its own page, which is what tells a crawler the
-   English and French URLs are one document rather than two competing ones. */
+   and a hand-kept list goes stale the first time a page is added. It is read
+   from the built site itself, after the bundle has written it: every directory
+   under dist that holds an index.html is a page, the hand-written lab pages
+   included, so the sitemap can only ever equal the pages the build produced.
+   Each entry carries the alternates for its own page, which is what tells a
+   crawler the English and French URLs are one document rather than two
+   competing ones. */
 
-import { readFile, writeFile } from 'node:fs/promises';
+import { readFile, writeFile, readdir } from 'node:fs/promises';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { languageBase } from '../src/templates/links.js';
@@ -16,16 +20,36 @@ const CONTENT = join(ROOT, 'content');
 
 const escape = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 
-/** Every language a page exists in, as absolute URLs on this origin. */
-function urlsFor (site, page) {
-  return site.languages
-    .filter((lang) => page[lang])
-    .map((lang) => ({ lang, url: `${site.origin}/${languageBase(lang, site.defaultLanguage)}${page.path}` }));
+/** Every page the build wrote, as a site-relative path ("/lab/collusion/", "" for the root). */
+async function builtPaths (root) {
+  const paths = [];
+  async function walk (dir, rel) {
+    for (const entry of await readdir(dir, { withFileTypes: true })) {
+      if (entry.isDirectory()) await walk(join(dir, entry.name), `${rel}${entry.name}/`);
+      else if (entry.name === 'index.html') paths.push(rel);
+    }
+  }
+  await walk(root, '');
+  return paths;
 }
 
-function sitemap (site, pages) {
-  const entries = pages.flatMap((page) => {
-    const urls = urlsFor(site, page);
+/** Built paths grouped into documents: each with every language it exists in, as absolute URLs. */
+function documents (site, paths) {
+  const docs = new Map();
+  for (const path of paths) {
+    let lang = site.defaultLanguage, page = path;
+    for (const l of site.languages) {
+      const base = languageBase(l, site.defaultLanguage);
+      if (base && path.startsWith(base)) { lang = l; page = path.slice(base.length); break; }
+    }
+    if (!docs.has(page)) docs.set(page, []);
+    docs.get(page).push({ lang, url: `${site.origin}/${languageBase(lang, site.defaultLanguage)}${page}` });
+  }
+  return [...docs.values()];
+}
+
+function sitemap (site, docs) {
+  const entries = docs.flatMap((urls) => {
     const defaultUrl = urls.find((u) => u.lang === site.defaultLanguage) ?? urls[0];
     const alternates = [...urls.map((u) => ({ hreflang: u.lang, href: u.url })),
                         { hreflang: 'x-default', href: defaultUrl.url }];
@@ -46,18 +70,14 @@ function sitemap (site, pages) {
 
 const robots = (site) => `User-agent: *\nAllow: /\n\nSitemap: ${site.origin}/sitemap.xml\n`;
 
-export async function buildDiscovery ({ out, pages, site }) {
-  await writeFile(join(out, 'sitemap.xml'), sitemap(site, pages));
+export async function buildDiscovery ({ out, site, root }) {
+  const docs = documents(site, await builtPaths(root));
+  await writeFile(join(out, 'sitemap.xml'), sitemap(site, docs));
   await writeFile(join(out, 'robots.txt'), robots(site));
-  return { urls: pages.reduce((n, page) => n + urlsFor(site, page).length, 0) };
+  return { urls: docs.reduce((n, urls) => n + urls.length, 0) };
 }
 
-/** The same page list build-pages.mjs works from, for callers that lack one. */
-export async function readContent () {
-  const site = JSON.parse(await readFile(join(CONTENT, 'site.json'), 'utf8'));
-  const { jsonFiles } = await import('./build-pages.mjs');
-  const files = await jsonFiles(join(CONTENT, 'pages'));
-  const pages = await Promise.all(files.map(async (f) => JSON.parse(await readFile(f, 'utf8'))));
-  pages.sort((a, b) => a.path.localeCompare(b.path));
-  return { site, pages };
+/** The site block of content/site.json, for callers that need it. */
+export async function readSite () {
+  return JSON.parse(await readFile(join(CONTENT, 'site.json'), 'utf8'));
 }

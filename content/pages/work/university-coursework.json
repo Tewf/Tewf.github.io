@@ -54,7 +54,7 @@
       {
         "type": "hero",
         "title": "Tout le cursus, chiffres à l'appui",
-        "lede": "La Licence MIASHS et le M1 Intelligence Artificielle à l'Universit&eacute; Grenoble Alpes, publiés de sorte que chaque rapport se rende à partir de la source qui l'a produit."
+        "lede": "La Licence MIASHS et le M1 Intelligence Artificielle à l'Universit&eacute; Grenoble Alpes, publiés de sorte que chaque rapport soit compilé depuis sa propre source."
       },
       {
         "type": "preview",
@@ -67,7 +67,7 @@
       },
       {
         "type": "html",
-        "html": "<div class=\"tw\"><table><thead><tr><th>Projet</th><th>Résultat</th></tr></thead><tbody><tr><td><b>Battleship AI</b><br><span class=\"meta\">Java, projet en binôme</span></td><td>Quatre stratégies de tir sur 300 parties chacune. Une carte de densité de placement gagne <b>74,3 %</b> et vide le plateau en 54,8 tirs contre 94,3 pour un tir aléatoire, tout en battant une simulation de Monte-Carlo bien plus coûteuse à exécuter.</td></tr><tr><td><b>Prix de l'immobilier grenoblois</b><br><span class=\"meta\">R et Python, projet de groupe</span></td><td>Prix hédoniques sur les données ouvertes DVF. C'est la transformation logarithmique qui fait fonctionner le modèle linéaire, portant le R&sup2; de 0,096 à 0,275 ; une forêt aléatoire réduit ensuite l'erreur de <b>265 214 &euro; à 58 750 &euro;</b> en renonçant aux prix implicites interprétables que la méthode existe précisément pour produire.</td></tr><tr><td><b>Satisfaction parfum</b><br><span class=\"meta\">R et Quarto, projet de groupe</span></td><td>Classification binaire sur environ 24 000 parfums. Quatre modèles comparés sur les courbes ROC et les matrices de confusion ; la forêt aléatoire est en tête avec une <b>AUC de 0,693</b>, et tous les modèles se situent entre 0,65 et 0,69, ce qui est le résultat honnête.</td></tr><tr><td><b>Web full-stack</b><br><span class=\"meta\">Node, Express, SQLite, seul</span></td><td>Neuf travaux pratiques aboutissant à un serveur complet avec persistance, hachage des mots de passe, sessions et authentification.</td></tr></tbody></table></div>"
+        "html": "<div class=\"tw\"><table><thead><tr><th>Projet</th><th>Résultat</th></tr></thead><tbody><tr><td><b>Battleship AI</b><br><span class=\"meta\">Java, projet en binôme</span></td><td>Quatre stratégies de tir sur 300 parties chacune. Une carte de densité de placement gagne <b>74,3 %</b> et coule toute la flotte en 54,8 tirs contre 94,3 pour un tir aléatoire, tout en battant une simulation de Monte-Carlo bien plus coûteuse à exécuter.</td></tr><tr><td><b>Prix de l'immobilier grenoblois</b><br><span class=\"meta\">R et Python, projet de groupe</span></td><td>Prix hédoniques sur les données ouvertes DVF. C'est la transformation logarithmique qui fait fonctionner le modèle linéaire, portant le R&sup2; de 0,096 à 0,275 ; une forêt aléatoire réduit ensuite l'erreur de <b>265 214 &euro; à 58 750 &euro;</b> en renonçant aux prix implicites interprétables que la méthode existe précisément pour produire.</td></tr><tr><td><b>Satisfaction parfum</b><br><span class=\"meta\">R et Quarto, projet de groupe</span></td><td>Classification binaire sur environ 24 000 parfums. Quatre modèles comparés sur les courbes ROC et les matrices de confusion ; la forêt aléatoire est en tête avec une <b>AUC de 0,693</b>, et tous les modèles se situent entre 0,65 et 0,69, ce qui est le résultat honnête.</td></tr><tr><td><b>Web full-stack</b><br><span class=\"meta\">Node, Express, SQLite, seul</span></td><td>Neuf travaux pratiques aboutissant à un serveur complet avec persistance, hachage des mots de passe, sessions et authentification.</td></tr></tbody></table></div>"
       },
       {
         "type": "heading",
@@ -86,7 +86,7 @@
             "href": "https://github.com/Tewf/University-Coursework",
             "tag": "Dépôt",
             "title": "Source",
-            "desc": "La source à côté du rendu, de sorte que tout se lise sans cloner."
+            "desc": "La source à côté du rendu, de sorte que tout se lise sans cloner le dépôt."
           }
         ]
       }

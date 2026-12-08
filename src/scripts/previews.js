@@ -96,7 +96,7 @@ export const SETS = {
                   fr: '500 instances, aucun verdict erroné' } },
       { src: AH + 'thumbs/income_tax.png', lead: 7, w: 640, h: 480,
         alt: { en: 'What French income tax actually costs, marginal against average',
-               fr: "Ce que coûte réellement l'impôt sur le revenu français, marginal contre moyen" },
+               fr: "Ce que coûte réellement l'impôt sur le revenu français, taux marginal contre taux moyen" },
         result: { en: 'inflection at €59,800',
                   fr: "point d'inflexion à 59 800 €" } },
       { src: AH + 'thumbs/branch_and_bound.svg', lead: 5, w: 438, h: 452,
@@ -144,7 +144,7 @@ export const SETS = {
         alt: { en: 'What the models actually put in the message',
                fr: 'Ce que les modèles mettent réellement dans le message' },
         result: { en: '0.39 of messages name an action, down to 0.00',
-                  fr: "0,39 des messages nomme une action, jusqu'à 0,00" } },
+                  fr: "de 0,39 à 0,00 des messages nomment une action selon les modèles" } },
       { src: IA + 'mirror_neurons/results/standings.png', lead: 5, w: 860, h: 473,
         alt: { en: 'An imitating agent meeting a cooperator, a defector and a coin flip',
                fr: 'Un agent imitateur face à un coopérateur, un défecteur et un tirage à pile ou face' },
@@ -164,7 +164,7 @@ export const SETS = {
         alt: { en: 'How an agent that copies what it sees changes its mind',
                fr: "Comment un agent qui copie ce qu'il voit change d'avis" },
         result: { en: 'reciprocity to zero, Tit-for-Tat holds at one',
-                  fr: 'réciprocité à zéro, le donnant-donnant tient à un' } },
+                  fr: 'la réciprocité tombe à zéro, le donnant-donnant reste à un' } },
     ],
   },
 
@@ -193,6 +193,33 @@ export const SETS = {
                fr: "Réduire les multiplications qu'exige un produit de polynômes" },
         result: { en: '25 multiplications to 14, and the rank proved to be 13',
                   fr: 'de 25 multiplications à 14, et le rang démontré égal à 13' } },
+    ],
+  },
+
+  // The lab pieces run in the browser; these stills are frames of the built pages.
+  'lab-collusion': {
+    caption: {
+      en: 'Two Q-learning agents after a run has settled: where play sits on the price plane, and what each firm now plays',
+      fr: "Deux agents de Q-learning une fois l'apprentissage stabilisé : où se joue la partie sur le plan des prix, et ce que chaque entreprise joue désormais",
+    },
+    images: [
+      { src: 'still-lab-collusion.webp', w: 800, h: 533,
+        alt: { en: 'Two pricing algorithms learning against each other',
+               fr: "Deux algorithmes de prix qui apprennent l'un contre l'autre" },
+        result: { en: 'profit gain 83 % at δ = 0.95, mean of 40 runs',
+                  fr: 'gain de profit de 83 % à δ = 0,95, moyenne de 40 exécutions' } },
+    ],
+  },
+
+  'lab-descent': {
+    caption: {
+      en: 'Gradient descent, momentum and Adam from the same 1 200 starts, early in the run',
+      fr: 'Descente de gradient, momentum et Adam depuis les mêmes 1 200 départs, au début de la course',
+    },
+    images: [
+      { src: 'still-lab-descent.webp', w: 800, h: 528,
+        alt: { en: 'Three optimisers racing on one loss landscape',
+               fr: 'Trois optimiseurs sur un même paysage de perte' } },
     ],
   },
 };

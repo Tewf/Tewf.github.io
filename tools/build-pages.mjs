@@ -11,6 +11,7 @@ import { languageBase } from '../src/templates/links.js';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const CONTENT = join(ROOT, 'content');
+const LAB = join(ROOT, 'src/lab');
 
 /* Project sites published from sibling repositories are served at these paths
    on this same origin, and they win over anything the root site emits. A page
@@ -105,6 +106,23 @@ export async function buildPages ({ out, strict = true } = {}) {
       const dir = join(out, languageBase(lang, site.defaultLanguage), page.path);
       await mkdir(dir, { recursive: true });
       await writeFile(join(dir, 'index.html'), renderPage({ site, pages, page, lang }));
+      written += 1;
+    }
+  }
+
+  /* The lab pieces are whole documents written by hand, not content: each
+     language variant (index.html for the default language, index.<lang>.html
+     beside it) is copied as it is to /lab/<name>/ or /fr/lab/<name>/, where the
+     bundle picks it up like any page. */
+  for (const entry of await readdir(LAB, { withFileTypes: true })) {
+    if (!entry.isDirectory()) continue;
+    const files = new Set(await readdir(join(LAB, entry.name)));
+    for (const lang of site.languages) {
+      const file = lang === site.defaultLanguage ? 'index.html' : `index.${lang}.html`;
+      if (!files.has(file)) continue;
+      const dir = join(out, languageBase(lang, site.defaultLanguage), 'lab', entry.name);
+      await mkdir(dir, { recursive: true });
+      await writeFile(join(dir, 'index.html'), await readFile(join(LAB, entry.name, file), 'utf8'));
       written += 1;
     }
   }

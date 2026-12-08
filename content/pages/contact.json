@@ -8,7 +8,7 @@
       {
         "type": "hero",
         "title": "Contact",
-        "lede": "Currently in M1 Artificial Intelligence at Universit&eacute; Grenoble Alpes, and looking for an M2 research internship."
+        "lede": "Currently in M1 Artificial Intelligence at Universit&eacute; Grenoble Alpes, and looking for internships in learning and optimisation."
       },
       {
         "type": "html",
@@ -20,7 +20,7 @@
       },
       {
         "type": "prose",
-        "html": "An M2 research internship, in computer algebra, optimisation, or the behaviour of learning agents. The two internships already done were supervised at the LJK and at GAEL, and both are published here in full, including the parts that did not work."
+        "html": "An internship in learning and optimisation: exact methods, optimisation under uncertainty, computer algebra, or the behaviour of learning agents. The two internships already done were supervised at the LJK and at GAEL, and both are published here in full, including the parts that did not work."
       }
     ]
   },
@@ -32,7 +32,7 @@
       {
         "type": "hero",
         "title": "Contact",
-        "lede": "Actuellement en M1 Intelligence Artificielle à l'Universit&eacute; Grenoble Alpes, à la recherche d'un stage de recherche de M2."
+        "lede": "Actuellement en M1 Intelligence Artificielle à l'Universit&eacute; Grenoble Alpes, à la recherche de stages en apprentissage et optimisation."
       },
       {
         "type": "html",
@@ -44,7 +44,7 @@
       },
       {
         "type": "prose",
-        "html": "Un stage de recherche de M2, en calcul formel, en optimisation ou sur le comportement des agents apprenants. Les deux stages déjà effectués ont été encadrés au LJK et au GAEL, et tous deux sont publiés ici intégralement, y compris les parties qui n'ont pas fonctionné."
+        "html": "Un stage en apprentissage et optimisation : méthodes exactes, optimisation sous incertitude, calcul formel ou comportement des agents apprenants. Les deux stages déjà effectués ont été encadrés au LJK et au GAEL, et tous deux sont publiés ici intégralement, y compris les parties qui n'ont pas fonctionné."
       }
     ]
   }

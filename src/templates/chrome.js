@@ -6,20 +6,16 @@
 
 const attr = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;');
 
-/** Every page whose path is a prefix of this one, shortest first. */
-function trail (pages, page, lang) {
-  return pages
-    .filter((p) => page.path === p.path || page.path.startsWith(p.path))
-    .sort((a, b) => a.path.length - b.path.length)
-    .map((p) => ({ path: p.path, short: p[lang].short }));
-}
-
-function crumbs (pages, page, lang, base, label) {
-  const items = trail(pages, page, lang).map((p, i, all) =>
-    i === all.length - 1
-      ? `<span aria-current="page">${p.short}</span>`
-      : `<a href="/${base}${p.path}">${p.short}</a>`);
-  return `<nav class="crumbs" aria-label="${attr(label)}">${items.join('<span class="sep">/</span>')}</nav>`;
+/* The three sections, the one holding this page marked as current. They replace
+   the breadcrumb: no page is more than two levels deep, so the section is the
+   whole of where you are. */
+function nav (t, page, base) {
+  const items = (t.nav ?? []).map((n) => {
+    const here = page.path === n.href ? ' aria-current="page"'
+      : page.path.startsWith(n.href) ? ' aria-current="true"' : '';
+    return `<a href="/${base}${n.href}"${here}>${n.label}</a>`;
+  });
+  return `<nav class="nav" aria-label="${attr(t.navLabel)}">${items.join('')}</nav>`;
 }
 
 export function header (site, pages, page, lang, base, alternate) {
@@ -31,7 +27,7 @@ export function header (site, pages, page, lang, base, alternate) {
 <header class="site-head">
   <div class="wrap">
     <a class="brand" href="/${base}">${t.brand}</a>
-    ${crumbs(pages, page, lang, base, t.breadcrumbLabel)}
+    ${nav(t, page, base)}
     <div class="spacer"></div>
     ${languageLink}
     <a class="repo" href="${attr(site.profile)}">${t.profileLabel}</a>
@@ -44,7 +40,10 @@ export function footer (site, lang) {
   return `
 <footer class="site-foot">
   <div class="wrap">
-    <p>${t.footerNote}<a href="${attr(site.repo)}">${t.footerLink}</a>.</p>
+    <h2 class="foot-title">${t.footerTitle}</h2>
+    <ul class="foot-links">${(site.contacts ?? []).map((c) =>
+      `<li><a href="${attr(c.href)}">${c.label}</a></li>`).join('')}</ul>
+    <p class="foot-note">${t.footerNote}<a href="${attr(site.repo)}">${t.footerLink}</a>.</p>
   </div>
 </footer>`;
 }

@@ -7,6 +7,7 @@
 
 import { resolve, resolveInHtml } from './links.js';
 import { SETS, text } from '../scripts/previews.js';
+import { readFileSync } from 'node:fs';
 
 const attr = (s) => String(s)
   .replace(/&/g, '&amp;').replace(/"/g, '&quot;')
@@ -20,14 +21,74 @@ const attr = (s) => String(s)
    information the audience needs, so they are the first sentence underneath
    rather than a label announcing the name. */
 const hero = (b, ctx) => `
-  <section class="hero">
+  <section class="hero${b.lines ? ' home' : ''}" id="opening">
+    <div class="hero-id">
     ${b.lines
       ? `<h1 class="stacked">${b.lines.map((line, i) =>
           `<span class="line${i ? ' dim' : ''}">${line}</span>`).join('')}</h1>`
-      : `<h1>${b.title}</h1>`}
+      : `<h1${ctx.slug ? vtName(ctx.slug) : ''}>${b.title}</h1>`}
     <p class="lede">${b.lede}</p>
     ${b.actions ? `<p class="actions">${b.actions.map((a, i) =>
       `<a class="btn${i ? '' : ' primary'}" href="${attr(resolve(a.href, ctx.base))}">${a.label}</a>`).join('')}</p>` : ''}
+    </div>
+    ${b.now ? now(b.now, ctx) : ''}
+  </section>`;
+
+/* What is true this term, beside the name: where he studies, what he is looking
+   for, and the three ways to reach him. A heading rather than a label, so it is
+   a small section of its own and not a kicker above anything. */
+const now = (n, ctx) => `
+  <aside class="now" aria-labelledby="now-h">
+    <h2 id="now-h">${n.title}</h2>
+    ${n.lines.map((l) => `<p>${resolveInHtml(l, ctx.base)}</p>`).join('')}
+    <ul class="now-links">${n.links.map((l) =>
+      `<li><a href="${attr(l.href)}">${l.label}</a></li>`).join('')}</ul>
+  </aside>`;
+
+/* The index: every project as one row, its measured result beside its name.
+   The result and the picture are not written here: they are the first pin of
+   that project in src/scripts/previews.js that carries a result, so the index
+   cannot say a number the board does not already show and source.
+
+   The pictures sit in the markup, so without JavaScript every row still has
+   one. Where the pointer can hover, CSS shows only the row being pointed at, in
+   a viewer column to the right; elsewhere each row keeps a small thumbnail. */
+const byRank = (one, other) =>
+  (one.still ? 0 : 1) - (other.still ? 0 : 1) || (one.lead ?? Infinity) - (other.lead ?? Infinity);
+const asset = (s) => (s.startsWith('http') ? s : '/site/' + s);
+
+/* The name a row's title shares with the title of the page it opens, so a
+   browser that supports cross-document view transitions moves the one into the
+   other on navigation. It is the last path segment, which both sides know. */
+const vtName = (path) => {
+  const slug = String(path).split('/').filter(Boolean).pop();
+  return slug ? ` style="view-transition-name: t-${attr(slug)}"` : '';
+};
+
+const index = (b, ctx) => `
+  <section class="index" aria-labelledby="index-h">
+    <h2 id="index-h">${b.title}</h2>
+    <ul class="rows">${b.projects.map((p) => {
+      const images = (SETS[p.key]?.images ?? []).slice().sort(byRank);
+      const thumb = images[0];
+      const measured = images.find((i) => i.result);
+      return `
+      <li class="row">
+        <a href="${attr(resolve(p.href, ctx.base))}">
+          <span class="r-name">
+            <span class="r-title"${vtName(p.href)}>${p.title}</span>
+            <span class="r-line">${p.line}</span>
+          </span>
+          ${measured ? `<span class="r-result">${text(measured.result, ctx.lang)}</span>` : '<span class="r-result"></span>'}
+          <span class="r-where">${p.where}<span class="r-when">${p.when}</span></span>
+          ${thumb ? `<img class="r-thumb" src="${attr(asset(thumb.still ?? thumb.src))}"
+               ${thumb.still ? `data-motion="${attr(asset(thumb.src))}"` : ''}
+               ${thumb.w ? `width="${attr(thumb.w)}" height="${attr(thumb.h)}"` : ''}
+               alt="" loading="lazy" decoding="async">` : ''}
+        </a>
+      </li>`;
+    }).join('')}
+    </ul>
   </section>`;
 
 // mode "head": the panel is this project's own header, static and at full
@@ -109,7 +170,6 @@ const caveat = (b) => `
    the visible caption right under it, inside the same link. Repeating it would
    make a screen reader say the whole thing twice per pin. */
 const board = (b, ctx) => {
-  const asset = (s) => (s.startsWith('http') ? s : '/site/' + s);
 
   // Moving first, across projects rather than within them: the board is filled
   // column by column, so grouping by project buries three of the four loops at
@@ -122,6 +182,7 @@ const board = (b, ctx) => {
       rank(one) - rank(other) || (one.lead ?? Infinity) - (other.lead ?? Infinity));
 
   return `
+  ${b.title ? `<h2 class="board-h">${b.title}</h2>` : ''}
   <ul class="board" id="board">${pins.map((pin, i) => `
     <li class="pin">
       <a href="${attr(resolve(pin.project.href, ctx.base))}">
@@ -139,8 +200,35 @@ const board = (b, ctx) => {
   </ul>`;
 };
 
+/* Pull requests to other people's projects, from content/contributions.json,
+   which tools/contributions.mjs refreshes from GitHub before each deploy. The
+   page states nothing about them that the list does not hold, so it grows with
+   the work instead of being rewritten each time. */
+const CONTRIBUTIONS = JSON.parse(readFileSync(new URL('../../content/contributions.json', import.meta.url), 'utf8'));
+
+const contributions = (b, ctx) => {
+  if (!CONTRIBUTIONS.length) return '';
+  const date = (d) => new Date(d + 'T00:00:00Z').toLocaleDateString(ctx.lang, { year: 'numeric', month: 'long', timeZone: 'UTC' });
+  return `
+  <section class="contrib" aria-labelledby="contrib-h">
+    <h2 id="contrib-h">${b.title}</h2>
+    <p class="contrib-lede">${b.lede}</p>
+    <ul class="contrib-list">${CONTRIBUTIONS.map((c) => `
+      <li>
+        <a href="${attr(c.url)}">
+          <span class="c-repo">${attr(c.repo)}</span>
+          <span class="c-title">${attr(c.title)}</span>
+          <span class="c-state">${c.state === 'merged' ? b.merged : b.open}, ${date(c.date)}</span>
+        </a>
+      </li>`).join('')}
+    </ul>
+  </section>`;
+};
+
 const RENDERERS = {
+  contributions,
   hero,
+  index,
   board,
   preview,
   cards,

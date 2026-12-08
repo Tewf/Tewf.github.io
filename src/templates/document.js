@@ -15,7 +15,10 @@ function alternates (origin, links) {
     `<link rel="alternate" hreflang="${attr(lang)}" href="${attr(origin + path)}">`).join('\n');
 }
 
-export function document ({ site, lang, title, description, canonical, links, body }) {
+/* JSON inside a script element: only `<` can end it early, so it is escaped. */
+const ld = (o) => JSON.stringify(o).replace(/</g, '\\u003c');
+
+export function document ({ site, lang, title, description, canonical, links, body, ogAlt, jsonld }) {
   const hreflang = links.length > 1
     ? `${alternates(site.origin, links)}
 <link rel="alternate" hreflang="x-default" href="${attr(site.origin + links[0].path)}">`
@@ -37,31 +40,30 @@ export function document ({ site, lang, title, description, canonical, links, bo
 <meta property="og:image" content="${attr(site.origin + '/og.png')}">
 <meta property="og:image:width" content="2400">
 <meta property="og:image:height" content="1260">
-<meta property="og:image:alt" content="Mohamed Hamlil, M1 Artificial Intelligence at Université Grenoble Alpes">
+<meta property="og:image:alt" content="${attr(ogAlt)}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="${attr(site.origin + canonical)}">
+${jsonld ? `<script type="application/ld+json">${ld(jsonld)}</script>` : ''}
 ${hreflang}
 <link rel="icon" href="/site/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/site/tokens.css">
 <link rel="stylesheet" href="/src/styles/style.css">
+<link rel="expect" href="#opening" blocking="render">
 </head>
 <body>
 <!--
-THESIS: A board of what the work actually looks like. It refuses the pitch line
-and the table of figures: the artifacts are the argument, so pictures lead and
-prose gets out of the way.
-OWN-WORLD: Light ground under one soft iridescent field, which is the only
-colour the site owns; white pins, hairline borders, pill chrome, and monospace
-reserved for labels and paths. The name is Archivo widened and heavy. Ten of the
-twelve pins are figures on white, and the white surface exists to host them.
-STORY: A visitor sees a dozen real things running, recognises the range, opens
-the one that interests them, and finds the numbers on the project's own page.
-FIRST VIEWPORT: A translucent pane on the field: mono course label, the name
-across two lines at display scale, one sentence, two pill actions. Immediately
-beneath, the board of twelve pins, the animated ones first.
-FORM: Pinterest board in the light reference's world, both pinned by the brief
-over the dealt hand; seed key eca17f8c.
-FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, and DESIGN.md
+THESIS: An index of real work, read in one pass. The name and one sentence say
+who this is; then each row is a piece of work with its result, and a picture of
+it appears beside the row the eye is on.
+OWN-WORLD: Squared paper fading out from the top left, ink type, hairlines.
+The one colour is a dark gold (--result, 5.3:1 on the ground), kept for
+measured results and nothing else. The name is Archivo widened, the surname a
+lighter weight; monospace is reserved for paths and dates.
+STORY: A visitor reads the name and the line, scans the rows, sees a result in
+gold, opens the one that interests them, and finds the method on its own page.
+FIRST VIEWPORT: Name across two lines at display scale, one sentence, two
+actions, and a Now panel with what is being looked for and the links.
+FINISH: DESIGN.md describes this world; a change to it updates DESIGN.md.
 -->
 ${body}
 <script type="module" src="/src/main.js"></script>

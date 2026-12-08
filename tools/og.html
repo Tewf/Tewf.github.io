@@ -1,0 +1,44 @@
+<!doctype html>
+<!-- Source of public/og.png, the image a link preview shows. Rendered at
+     1200x630 CSS px, scale 2, by `node tools/og.mjs`. Same world as the home
+     page: squared paper fading from the top left, ink name, one sentence. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../node_modules/@fontsource-variable/archivo/index.css">
+<link rel="stylesheet" href="../node_modules/@fontsource-variable/archivo/wdth.css">
+<link rel="stylesheet" href="../node_modules/@fontsource-variable/jetbrains-mono/index.css">
+<style>
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    position: relative; background: #F7F7F9; color: #101014;
+    font-family: "Archivo Variable", sans-serif;
+  }
+  body::before {
+    content: ""; position: absolute; inset: 0;
+    background-image:
+      linear-gradient(to right, #10101414 1px, transparent 1px),
+      linear-gradient(to bottom, #10101414 1px, transparent 1px);
+    background-size: 28px 28px; background-position: -1px -1px;
+    -webkit-mask-image: radial-gradient(120% 110% at 12% 8%, #000 0%, #000 40%, transparent 85%);
+            mask-image: radial-gradient(120% 110% at 12% 8%, #000 0%, #000 40%, transparent 85%);
+  }
+  main { position: absolute; inset: 72px 84px 64px; display: flex; flex-direction: column; }
+  h1 {
+    margin: 0; font-size: 156px; line-height: .86; font-weight: 800;
+    font-variation-settings: "wdth" 118; letter-spacing: -.02em;
+  }
+  h1 span { display: block; }
+  h1 .dim { font-weight: 350; }
+  p.lede { margin: 34px 0 0; max-width: 900px; font-size: 30px; line-height: 1.3; color: #33353D; }
+  .foot { margin-top: auto; font-family: "JetBrains Mono Variable", monospace; font-size: 20px; }
+</style>
+</head>
+<body>
+<main>
+  <h1><span>Mohamed</span><span class="dim">Hamlil</span></h1>
+  <p class="lede">M1 Artificial Intelligence at Université Grenoble Alpes, in machine learning and optimisation. Research internships in computer algebra and in algorithmic pricing.</p>
+  <p class="foot">tewf.github.io</p>
+</main>
+</body>
+</html>

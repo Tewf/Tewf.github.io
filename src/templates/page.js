@@ -13,6 +13,27 @@ function translations (site, page) {
     .map((l) => ({ lang: l, path: `/${languageBase(l, site.defaultLanguage)}${page.path}` }));
 }
 
+/* Structured data for the home page only: a ProfilePage whose subject is the
+   person (schema.org/ProfilePage, Google's profile-page guide). It states what
+   the page itself shows, nothing more: name, the university, the two links. */
+function profile (site, lang, content, canonical) {
+  const t = site[lang];
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ProfilePage',
+    url: site.origin + canonical,
+    inLanguage: lang,
+    mainEntity: {
+      '@type': 'Person',
+      name: t.brand,
+      url: site.origin + '/',
+      description: content.description,
+      affiliation: { '@type': 'CollegeOrUniversity', name: 'Université Grenoble Alpes' },
+      sameAs: site.contacts.map((c) => c.href).filter((h) => h.startsWith('https://')),
+    },
+  };
+}
+
 export function renderPage ({ site, pages, page, lang }) {
   const base = languageBase(lang, site.defaultLanguage);
   const content = page[lang];
@@ -23,17 +44,19 @@ export function renderPage ({ site, pages, page, lang }) {
 
   const body = [
     header(site, pages, page, lang, base, alternate),
-    `<main class="wrap">\n${renderBlocks(content.blocks, { base, lang })}\n</main>`,
+    `<main class="wrap">\n${renderBlocks(content.blocks, { base, lang, slug: page.path })}\n</main>`,
     footer(site, lang),
   ].join('\n');
 
   return document({
     site,
     lang,
-    title: content.title,
+    title: page.path === '' ? content.title : `${content.title} | ${site[lang].brand}`,
     description: content.description,
     canonical: `/${base}${page.path}`,
     links,
     body,
+    ogAlt: site[lang].ogAlt,
+    jsonld: page.path === '' ? profile(site, lang, content, `/${base}`) : null,
   });
 }

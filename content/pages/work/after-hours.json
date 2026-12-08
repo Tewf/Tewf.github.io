@@ -294,7 +294,7 @@
       {
         "type": "hero",
         "title": "What I build outside coursework",
-        "lede": "Five self-contained projects in machine learning, computer algebra and applied mathematics. Nobody assigned any of it, every number is produced by code in the repository, and CI reruns the checks on every push."
+        "lede": "Six self-contained projects in machine learning, computer algebra and applied mathematics. Nobody assigned any of it, every number is produced by code in the repository, and CI reruns the checks on every push."
       },
       {
         "type": "preview",
@@ -370,7 +370,7 @@
       },
       {
         "type": "prose",
-        "html": "The sorting animations and the branch and bound share one thing: the algorithm and the picture of it are separate programs. Each runs under plain Python and emits a <em>trace</em> \u2014 a line per thing it did, in the vocabulary of the problem, never of geometry. That is what lets CI check the algorithm actually did what the picture claims, which a video cannot show you, and it means two renderers can tell the same run differently. The sorts are keyframed in Blender; the tree below is drawn in SVG in your browser, from the same five verbs."
+        "html": "The sorting animations and the branch and bound share one thing: the algorithm and the picture of it are separate programs. Each runs under plain Python and emits a <em>trace</em>: a line per thing it did, in the vocabulary of the problem, never of geometry. That is what lets CI check the algorithm actually did what the picture claims, which a video cannot show you, and it means two renderers can tell the same run differently. The sorts are keyframed in Blender; the tree below is drawn in SVG in your browser, from the same five verbs."
       },
       {
         "type": "figure",
@@ -397,7 +397,7 @@
       {
         "type": "hero",
         "title": "Ce que je construis en dehors des cours",
-        "lede": "Cinq projets autonomes en apprentissage automatique, calcul formel et math\u00e9matiques appliqu\u00e9es. Personne ne les a demand\u00e9s, chaque chiffre est produit par du code pr\u00e9sent dans le d\u00e9p\u00f4t, et l'int\u00e9gration continue rejoue les v\u00e9rifications \u00e0 chaque envoi."
+        "lede": "Six projets autonomes en apprentissage automatique, calcul formel et math\u00e9matiques appliqu\u00e9es. Personne ne les a demand\u00e9s, chaque chiffre est produit par du code pr\u00e9sent dans le d\u00e9p\u00f4t, et l'int\u00e9gration continue rejoue les v\u00e9rifications \u00e0 chaque envoi."
       },
       {
         "type": "preview",
@@ -410,11 +410,11 @@
       },
       {
         "type": "prose",
-        "html": "Un r\u00e9seau convolutif apprenant Flappy Bird \u00e0 partir des seules images rendues. Le plus grand gain de tout le projet est venu de l'observation et non d'un hyperparam\u00e8tre. R\u00e9duire une image \u00e0 un seul canal est courant, et la fa\u00e7on courante est un niveau de gris de luminance, mais l'oiseau est jaune et le ciel bleu clair, et ces deux couleurs sont presque \u00e9quiluminantes : mesur\u00e9 sur les sprites, l'oiseau se d\u00e9tache du ciel de 22 niveaux sur 255 en luminance, et de 181 dans le canal bleu."
+        "html": "Un r\u00e9seau convolutif apprenant Flappy Bird \u00e0 partir des seules images rendues. Le plus grand gain de tout le projet est venu de l'observation et non d'un hyperparam\u00e8tre. R\u00e9duire une image \u00e0 un seul canal est courant, et la fa\u00e7on courante est de passer en niveaux de gris selon la luminance, mais l'oiseau est jaune et le ciel bleu clair, et ces deux couleurs sont presque \u00e9quiluminantes : mesur\u00e9 sur les sprites, l'oiseau se d\u00e9tache du ciel de 22 niveaux sur 255 en luminance, et de 181 dans le canal bleu."
       },
       {
         "type": "prose",
-        "html": "Le niveau de gris livrait les obstacles \u00e0 trois fois le contraste de l'oiseau lui-m\u00eame, qui est pourtant l'objet dont la politique a le plus besoin de conna\u00eetre la position. Tout le reste \u00e9tant tenu fixe, m\u00eame graine et m\u00eames hyperparam\u00e8tres, prendre le canal bleu \u00e0 la place a fait passer l'agent de <strong>0,4 tuyau \u00e0 12,65</strong> \u00e0 250 000 pas. L'ex\u00e9cution en niveau de gris n'a jamais d\u00e9pass\u00e9 0,8 en 420 000 pas."
+        "html": "En niveaux de gris, les obstacles ressortaient avec trois fois le contraste de l'oiseau lui-m\u00eame, qui est pourtant l'objet dont la politique a le plus besoin de conna\u00eetre la position. Tout le reste \u00e9tant tenu fixe, m\u00eame graine et m\u00eames hyperparam\u00e8tres, prendre le canal bleu \u00e0 la place a fait passer l'agent de <strong>0,4 tuyau \u00e0 12,65</strong> \u00e0 250 000 pas. L'ex\u00e9cution en niveaux de gris n'a jamais d\u00e9pass\u00e9 0,8 en 420 000 pas."
       },
       {
         "type": "heading",
@@ -463,7 +463,7 @@
             "href": "https://github.com/Tewf/after-hours/tree/main/Taxes",
             "tag": "Appliqu\u00e9",
             "title": "L'imp\u00f4t sur le revenu fran\u00e7ais",
-            "desc": "Le taux effectif ajust\u00e9 par tranche, la fonction W de Lambert situant le point d'inflexion \u00e0 59 800 EUR."
+            "desc": "Le taux effectif ajust\u00e9 par tranche, la fonction W de Lambert situant le point d'inflexion \u00e0 59 800 \u20ac."
           }
         ]
       },
@@ -473,7 +473,7 @@
       },
       {
         "type": "prose",
-        "html": "Les animations de tri et la s\u00e9paration et \u00e9valuation partagent une chose : l&rsquo;algorithme et son image sont deux programmes distincts. Chacun s&rsquo;ex&eacute;cute en Python pur et &eacute;met une <em>trace</em> \u2014 une ligne par chose faite, dans le vocabulaire du probl&egrave;me, jamais dans celui de la g&eacute;om&eacute;trie. C&rsquo;est ce qui permet &agrave; l&rsquo;int&eacute;gration continue de v&eacute;rifier que l&rsquo;algorithme a bien fait ce que l&rsquo;image pr&eacute;tend, ce qu&rsquo;une vid&eacute;o ne montrera jamais, et deux moteurs de rendu peuvent raconter la m&ecirc;me ex&eacute;cution autrement. Les tris sont anim&eacute;s dans Blender ; l&rsquo;arbre ci-dessous est dessin&eacute; en SVG dans votre navigateur, &agrave; partir des m&ecirc;mes cinq verbes."
+        "html": "Les animations de tri et la s\u00e9paration et \u00e9valuation partagent une chose : l&rsquo;algorithme et son image sont deux programmes distincts. Chacun s&rsquo;ex&eacute;cute en Python pur et &eacute;met une <em>trace</em> : une ligne par chose faite, dans le vocabulaire du probl&egrave;me, jamais dans celui de la g&eacute;om&eacute;trie. C&rsquo;est ce qui permet &agrave; l&rsquo;int&eacute;gration continue de v&eacute;rifier que l&rsquo;algorithme a bien fait ce que l&rsquo;image pr&eacute;tend, ce qu&rsquo;une vid&eacute;o ne montrera jamais, et deux moteurs de rendu peuvent raconter la m&ecirc;me ex&eacute;cution autrement. Les tris sont anim&eacute;s dans Blender ; l&rsquo;arbre ci-dessous est dessin&eacute; en SVG dans votre navigateur, &agrave; partir des m&ecirc;mes cinq verbes."
       },
       {
         "type": "figure",
@@ -499,12 +499,12 @@
             "otherwise": "{node} \u00e9lagu\u00e9 : {value}"
           }
         },
-        "caption": "La s&eacute;paration et &eacute;valuation r&eacute;solvant un sac &agrave; dos de quatre objets, rejou&eacute;e depuis sa propre trace. Faites glisser le curseur, ou lancez la lecture. Un n&oelig;ud est ouvert, born&eacute; par sa relaxation, puis &eacute;lagu&eacute; (gris), ou trouv&eacute; entier (or), ou coup&eacute; en deux. La relaxation donne 44&frasl;5 &agrave; la racine et la r&eacute;ponse est 44, r&eacute;gl&eacute;e en neuf n&oelig;uds. Chaque borne est un rationnel exact : rien ici n&rsquo;est jamais un flottant, donc une branche &eacute;lagu&eacute;e ne peut d&eacute;montrablement pas contenir la r&eacute;ponse."
+        "caption": "La s&eacute;paration et &eacute;valuation r&eacute;solvant un sac &agrave; dos de quatre objets, rejou&eacute;e depuis sa propre trace. Faites glisser le curseur, ou lancez la lecture. Un n&oelig;ud est ouvert, born&eacute; par sa relaxation, puis &eacute;lagu&eacute; (gris), ou trouv&eacute; entier (or), ou scind&eacute; en deux branches. La relaxation donne 44&frasl;5 &agrave; la racine et la r&eacute;ponse est 44, obtenue en neuf n&oelig;uds. Chaque borne est un rationnel exact : rien ici n&rsquo;est jamais un flottant, donc on peut d&eacute;montrer qu'une branche &eacute;lagu&eacute;e ne contient pas la r&eacute;ponse."
       },
       {
         "type": "caveat",
         "title": "Ce que le solveur SAT montre r\u00e9ellement",
-        "html": "Sa propre mesure est que l'\u00e9tape alg\u00e9brique est presque inerte : sur les instances insatisfiables test\u00e9es, l'\u00e9limination seule n'en a d\u00e9tect\u00e9 presque aucune, et c'est le branchement qui fait le travail. Le d\u00e9p\u00f4t le dit plut\u00f4t que de l'enfouir. Il est en outre \u00e9valu\u00e9 en de\u00e7\u00e0 de la transition de phase, o\u00f9 la plupart des instances sont satisfiables, ce que l'\u00e9crit signale lui-m\u00eame comme un point ouvert."
+        "html": "Sa propre mesure est que l'\u00e9tape alg\u00e9brique est presque inerte : sur les instances insatisfiables test\u00e9es, l'\u00e9limination seule n'en a d\u00e9tect\u00e9 presque aucune, et c'est le branchement qui fait le travail. Le d\u00e9p\u00f4t le dit plut\u00f4t que de l'enfouir. Il est en outre \u00e9valu\u00e9 en de\u00e7\u00e0 de la transition de phase, o\u00f9 la plupart des instances sont satisfiables, ce que le rapport signale lui-m\u00eame comme un point ouvert."
       }
     ]
   }

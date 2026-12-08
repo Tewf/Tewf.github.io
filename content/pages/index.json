@@ -2,8 +2,8 @@
   "path": "",
   "en": {
     "short": "Home",
-    "title": "Mohamed Hamlil",
-    "description": "Mohamed Hamlil, M1 Artificial Intelligence at Universite Grenoble Alpes. Research in bilinear map rank and in algorithmic pricing, plus projects with measured results.",
+    "title": "Mohamed Hamlil: machine learning and optimisation",
+    "description": "M1 Artificial Intelligence at Université Grenoble Alpes, in machine learning and optimisation: research internships at LJK and GAEL, and projects with measured results.",
     "blocks": [
       {
         "type": "hero",
@@ -12,17 +12,107 @@
           "Mohamed",
           "Hamlil"
         ],
-        "lede": "M1 Artificial Intelligence at Universit&eacute; Grenoble Alpes, with research internships in computer algebra and in industrial economics. Everything below is something I built, running.",
+        "lede": "M1 Artificial Intelligence at Universit&eacute; Grenoble Alpes, working where machine learning meets optimisation, with research internships in computer algebra and in algorithmic pricing. Everything below is something I built, running.",
         "actions": [
           {
-            "href": "#board",
+            "href": "#index-h",
             "label": "See the work"
           },
           {
             "href": "contact/",
             "label": "Contact"
           }
+        ],
+        "now": {
+          "title": "Now",
+          "lines": [
+            "M1 Artificial Intelligence at Université Grenoble Alpes.",
+            "Looking for internships in learning and optimisation: exact methods, optimisation under uncertainty, learning agents. <a href=\"contact/\">More on what I am looking for</a>."
+          ],
+          "links": [
+            {
+              "href": "mailto:mohamed.hamlil@etu.univ-grenoble-alpes.fr",
+              "label": "Email"
+            },
+            {
+              "href": "https://www.linkedin.com/in/mohamedalitewfikhamlil",
+              "label": "LinkedIn"
+            },
+            {
+              "href": "https://github.com/Tewf",
+              "label": "GitHub"
+            }
+          ]
+        }
+      },
+      {
+        "type": "index",
+        "title": "Projects",
+        "projects": [
+          {
+            "key": "toolkit",
+            "href": "research/tensor-rank-toolkit/",
+            "title": "tensor-rank-toolkit",
+            "line": "Both costs of a multiplication algorithm, multiplications and additions, each settled exactly.",
+            "where": "Independent",
+            "when": "C++20, MIT, v0.4.1"
+          },
+          {
+            "key": "bilinear",
+            "href": "research/bilinear-tensor-optimization/",
+            "title": "Rank of bilinear maps",
+            "line": "A greedy descent on polynomial multiplication, supervised by Jean-Guillaume Dumas.",
+            "where": "LJK",
+            "when": "2024"
+          },
+          {
+            "key": "strategic-pricing",
+            "href": "research/strategic-pricing/",
+            "title": "AI and strategic pricing",
+            "line": "Whether learning agents collude, supervised by Alexis Garapin and Olivier Bonroy.",
+            "where": "GAEL",
+            "when": "2025"
+          },
+          {
+            "key": "lab-collusion",
+            "href": "/lab/collusion/",
+            "title": "Two pricing algorithms",
+            "line": "Two Q-learning agents set prices against each other, live in the browser.",
+            "where": "Lab",
+            "when": "2026"
+          },
+          {
+            "key": "lab-descent",
+            "href": "/lab/descent/",
+            "title": "Three optimisers, one landscape",
+            "line": "Gradient descent, momentum and Adam from 1 200 shared starts, drawn live with WebGL2.",
+            "where": "Lab",
+            "when": "2026"
+          },
+          {
+            "key": "after-hours",
+            "href": "work/after-hours/",
+            "title": "after-hours",
+            "line": "Reinforcement learning, computer algebra and applied maths, none of it assigned.",
+            "where": "Personal",
+            "when": ""
+          },
+          {
+            "key": "university-coursework",
+            "href": "work/university-coursework/",
+            "title": "University coursework",
+            "line": "The MIASHS bachelor and the M1 in AI, end to end.",
+            "where": "Degree",
+            "when": ""
+          }
         ]
+      },
+      {
+        "type": "contributions",
+        "title": "Open source",
+        "lede": "Pull requests to other people's projects, merged or in review. The list is read from GitHub at each deploy.",
+        "merged": "Merged",
+        "open": "In review"
       },
       {
         "type": "board",
@@ -52,18 +142,15 @@
             "href": "research/bilinear-tensor-optimization/",
             "title": "Rank of bilinear maps"
           }
-        ]
-      },
-      {
-        "type": "prose",
-        "html": "Each picture opens the project it came from, where the numbers behind it name the file that produced them. Reachable at <a href=\"mailto:mohamed.hamlil@etu.univ-grenoble-alpes.fr\">mohamed.hamlil@etu.univ-grenoble-alpes.fr</a>, on <a href=\"https://www.linkedin.com/in/mohamedalitewfikhamlil\">LinkedIn</a>, and on <a href=\"https://github.com/Tewf\">GitHub</a>. <a href=\"contact/\">More ways and what I am looking for</a>."
+        ],
+        "title": "Pictures from the work"
       }
     ]
   },
   "fr": {
     "short": "Accueil",
-    "title": "Mohamed Hamlil",
-    "description": "Mohamed Hamlil, M1 Intelligence Artificielle à l'Université Grenoble Alpes. Recherche sur le rang des applications bilinéaires et sur la tarification algorithmique, et des projets aux résultats mesurés.",
+    "title": "Mohamed Hamlil : apprentissage automatique et optimisation",
+    "description": "M1 Intelligence Artificielle à l'Université Grenoble Alpes, en apprentissage automatique et optimisation : stages de recherche au LJK et au GAEL, et des projets aux résultats mesurés.",
     "blocks": [
       {
         "type": "hero",
@@ -72,17 +159,107 @@
           "Mohamed",
           "Hamlil"
         ],
-        "lede": "M1 Intelligence Artificielle à l'Université Grenoble Alpes, avec des stages de recherche en calcul formel et en économie industrielle. Tout ce qui suit est une chose que j'ai construite, et qui tourne.",
+        "lede": "M1 Intelligence Artificielle à l'Université Grenoble Alpes, à la croisée de l'apprentissage automatique et de l'optimisation, avec des stages de recherche en calcul formel et en tarification algorithmique. Tout ce qui suit, je l'ai construit, et tout fonctionne.",
         "actions": [
           {
-            "href": "#board",
+            "href": "#index-h",
             "label": "Voir les travaux"
           },
           {
             "href": "contact/",
             "label": "Contact"
           }
+        ],
+        "now": {
+          "title": "En ce moment",
+          "lines": [
+            "M1 Intelligence Artificielle à l'Université Grenoble Alpes.",
+            "Je cherche des stages en apprentissage et optimisation : méthodes exactes, optimisation sous incertitude, agents apprenants. <a href=\"contact/\">Plus de détails</a>."
+          ],
+          "links": [
+            {
+              "href": "mailto:mohamed.hamlil@etu.univ-grenoble-alpes.fr",
+              "label": "E-mail"
+            },
+            {
+              "href": "https://www.linkedin.com/in/mohamedalitewfikhamlil",
+              "label": "LinkedIn"
+            },
+            {
+              "href": "https://github.com/Tewf",
+              "label": "GitHub"
+            }
+          ]
+        }
+      },
+      {
+        "type": "index",
+        "title": "Projets",
+        "projects": [
+          {
+            "key": "toolkit",
+            "href": "research/tensor-rank-toolkit/",
+            "title": "tensor-rank-toolkit",
+            "line": "Les deux coûts d'un algorithme de multiplication, multiplications et additions, chacun déterminé exactement.",
+            "where": "Indépendant",
+            "when": "C++20, MIT, v0.4.1"
+          },
+          {
+            "key": "bilinear",
+            "href": "research/bilinear-tensor-optimization/",
+            "title": "Rang des applications bilinéaires",
+            "line": "Une descente gloutonne sur le produit de polynômes, encadrée par Jean-Guillaume Dumas.",
+            "where": "LJK",
+            "when": "2024"
+          },
+          {
+            "key": "strategic-pricing",
+            "href": "research/strategic-pricing/",
+            "title": "IA et tarification stratégique",
+            "line": "Les agents apprenants s'entendent-ils ? Encadré par Alexis Garapin et Olivier Bonroy.",
+            "where": "GAEL",
+            "when": "2025"
+          },
+          {
+            "key": "lab-collusion",
+            "href": "/fr/lab/collusion/",
+            "title": "Deux algorithmes de prix",
+            "line": "Deux agents de Q-learning fixent leurs prix l'un contre l'autre, en direct dans le navigateur.",
+            "where": "Labo",
+            "when": "2026"
+          },
+          {
+            "key": "lab-descent",
+            "href": "/fr/lab/descent/",
+            "title": "Trois optimiseurs, un paysage",
+            "line": "Descente de gradient, momentum et Adam depuis 1 200 départs communs, dessinés en direct en WebGL2.",
+            "where": "Labo",
+            "when": "2026"
+          },
+          {
+            "key": "after-hours",
+            "href": "work/after-hours/",
+            "title": "after-hours",
+            "line": "Apprentissage par renforcement, calcul formel, mathématiques appliquées : rien de tout cela n'était demandé.",
+            "where": "Personnel",
+            "when": ""
+          },
+          {
+            "key": "university-coursework",
+            "href": "work/university-coursework/",
+            "title": "Travaux universitaires",
+            "line": "La Licence MIASHS et le M1 IA, de bout en bout.",
+            "where": "Diplôme",
+            "when": ""
+          }
         ]
+      },
+      {
+        "type": "contributions",
+        "title": "Open source",
+        "lede": "Les pull requests proposées à des projets tiers, intégrées ou en cours de revue. La liste est lue sur GitHub à chaque déploiement.",
+        "merged": "Intégrée",
+        "open": "En revue"
       },
       {
         "type": "board",
@@ -112,11 +289,8 @@
             "href": "research/bilinear-tensor-optimization/",
             "title": "Rang des applications bilinéaires"
           }
-        ]
-      },
-      {
-        "type": "prose",
-        "html": "Chaque image ouvre le projet dont elle provient, où les chiffres qui la sous-tendent nomment le fichier qui les a produits. Joignable à <a href=\"mailto:mohamed.hamlil@etu.univ-grenoble-alpes.fr\">mohamed.hamlil@etu.univ-grenoble-alpes.fr</a>, sur <a href=\"https://www.linkedin.com/in/mohamedalitewfikhamlil\">LinkedIn</a> et sur <a href=\"https://github.com/Tewf\">GitHub</a>. <a href=\"contact/\">Les autres moyens de me joindre, et ce que je cherche</a>."
+        ],
+        "title": "Les images des travaux"
       }
     ]
   }

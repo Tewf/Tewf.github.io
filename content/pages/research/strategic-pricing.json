@@ -24,6 +24,10 @@
         "html": "The internship surveyed where the literature stands, modelled the imitation mechanism that might underpin cooperation, and built agents to watch it happen. <strong>It did not settle the question.</strong> The report is a study rather than a finding, and it says so."
       },
       {
+        "type": "prose",
+        "html": "The setting of Calvano et al. (2020), two Q-learning agents pricing against each other, <a href=\"/lab/collusion/\">runs live in the browser</a>: watch whether they settle above the competitive price, then make one firm undercut and see how the other answers."
+      },
+      {
         "type": "heading",
         "text": "What it produced"
       },
@@ -276,6 +280,10 @@
         "html": "Le stage a fait le point sur l'état de la littérature, modélisé le mécanisme d'imitation susceptible de fonder la coopération, et construit des agents pour l'observer. <strong>Il n'a pas tranché la question.</strong> Le rapport est une étude et non un résultat, et il le dit."
       },
       {
+        "type": "prose",
+        "html": "Le cadre de Calvano et al. (2020), deux agents de Q-learning qui fixent leurs prix l'un contre l'autre, <a href=\"/lab/collusion/\">tourne en direct dans le navigateur</a> (page en anglais) : on y voit s'ils se stabilisent au-dessus du prix concurrentiel, puis on fait baisser le prix d'une entreprise pour voir comment l'autre répond."
+      },
+      {
         "type": "heading",
         "text": "Ce qu'il a produit"
       },
@@ -293,7 +301,7 @@
       },
       {
         "type": "prose",
-        "html": "La conclusion du rapport nomme aussi l'homo silicus, la méthode de Horton consistant à faire jouer un modèle de langue comme sujet économique, sans l'exécuter non plus. Cinq modèles à poids ouverts, de 4 à 8 milliards de paramètres, exécutés localement et hors ligne, ont désormais disputé 220 parties du même jeu les uns contre les autres et contre les mêmes adversaires, à partir d'ouvertures qu'ils n'avaient pas choisies, avec et sans message non contraignant. <strong>Placés en silence dans une ouverture de défection mutuelle, trois des quatre modèles exploitables n'en sortent jamais</strong>, faisant défection aux trente tours. C'est le cliquet de l'imitateur, reproduit dans un modèle de langue. Un message en libère alors exactement un sur les trois."
+        "html": "La conclusion du rapport nomme aussi l'homo silicus, la méthode de Horton consistant à faire jouer un modèle de langue comme sujet économique, sans l'exécuter non plus. Cinq modèles à poids ouverts, de 4 à 8 milliards de paramètres, exécutés localement et hors ligne, ont désormais disputé 220 parties du même jeu les uns contre les autres et contre les mêmes adversaires, à partir d'ouvertures qu'ils n'avaient pas choisies, avec et sans message non contraignant. <strong>Placés en silence dans une ouverture de défection mutuelle, trois des quatre modèles exploitables n'en sortent jamais</strong>, faisant défection à chacun des trente tours. C'est le cliquet de l'imitateur, reproduit dans un modèle de langue. Un message en libère alors exactement un sur les trois."
       },
       {
         "type": "figure",
@@ -323,19 +331,19 @@
           ],
           "unit": "%"
         },
-        "caption": "Coopération à partir d'une ouverture de défection mutuelle imposée, en silence (clair) et avec un message non contraignant (foncé), en part des trente tours. Quatre parties par barre. qwen2.5 est entièrement libéré, gemma3 et qwen3 pas du tout, et mistral n'a jamais été capturé. Pour lui, le message <em>coûte</em> de la coopération. phi3:mini est écarté : dix de ses quarante-quatre parties n'ont pas pu être analysées. Rejouer son volet sur une quantisation plus fine des mêmes poids fait passer ce taux de 22,7 % à 9,1 % : une part du défaut vient de la version compilée, le reste du modèle. Source : <code>llm/results/cooperation_rates.csv</code>."
+        "caption": "Coopération à partir d'une ouverture de défection mutuelle imposée, en silence (clair) et avec un message non contraignant (foncé), en proportion des trente tours. Quatre parties par barre. qwen2.5 est entièrement libéré, gemma3 et qwen3 pas du tout, et mistral n'a jamais été capturé. Pour lui, le message <em>coûte</em> de la coopération. phi3:mini est écarté : dix de ses quarante-quatre parties n'ont pas pu être analysées. Rejouer son volet sur une quantification plus fine des mêmes poids fait passer ce taux de 22,7 % à 9,1 % : une part du défaut vient de la version compilée, le reste du modèle. Source : <code>llm/results/cooperation_rates.csv</code>."
       },
       {
         "type": "prose",
-        "html": "Le canal n'est donc <strong>ni nécessaire ni suffisant</strong> pour sortir d'un régime que l'agent n'a pas choisi : mistral en sort sans message, gemma3 et qwen3 y restent avec. Quels modèles peuvent en sortir est une propriété du modèle particulier plutôt que des modèles de langue. Cinq petits modèles quantisés sur une carte de 8 Go ne constituent pas une population, ce qui explique pourquoi ceci est rapporté comme une variation entre modèles et non comme un fait les concernant."
+        "html": "Le canal n'est donc <strong>ni nécessaire ni suffisant</strong> pour sortir d'un régime que l'agent n'a pas choisi : mistral en sort sans message, gemma3 et qwen3 y restent avec. Quels modèles peuvent en sortir est une propriété du modèle particulier plutôt que des modèles de langue. Cinq petits modèles quantifiés sur une carte de 8 Go ne constituent pas une population, ce qui explique pourquoi ceci est rapporté comme une variation entre modèles et non comme un fait sur les modèles de langue en général."
       },
       {
         "type": "prose",
-        "html": "Presque toutes les parties se décident au premier tour que la paire contrôle : le résultat porte donc sur une seule décision, et c'est la seule dont on sache exactement ce dont le modèle disposait. Croiser les ouvertures et le canal sépare ces sources d'information, et un modèle tranche le mécanisme en se conduisant de trois façons : qwen3 fait défection quand il n'a que la matrice des gains, coopère quand un message est le seul signal, et fait de nouveau défection quand un message et un tour de défection imposé arrivent ensemble, sa justification citant le tour imposé et jamais le message. <strong>Un historique fabriqué l'emporte sur un signal non contraignant émis au même instant</strong>, et lequel des deux gagne est une propriété du modèle : sur le traitement identique, qwen2.5 fait l'inverse. Source : <code>llm/results/opening_round.csv</code>."
+        "html": "Presque toutes les parties se décident au premier tour que la paire contrôle : le résultat porte donc sur une seule décision, et c'est la seule dont on sache exactement ce dont le modèle disposait. Croiser les ouvertures et le canal sépare ces sources d'information, et un même modèle permet de trancher entre les mécanismes, car il se conduit de trois façons : qwen3 fait défection quand il n'a que la matrice des gains, coopère quand un message est le seul signal, et fait de nouveau défection quand un message et un tour de défection imposé arrivent ensemble, sa justification citant le tour imposé et jamais le message. <strong>Un historique fabriqué l'emporte sur un signal non contraignant émis au même instant</strong>, et lequel des deux gagne est une propriété du modèle : sous un traitement identique, qwen2.5 fait l'inverse. Source : <code>llm/results/opening_round.csv</code>."
       },
       {
         "type": "prose",
-        "html": "Le troisième cas est encore différent, et c'est la lecture des messages, non leur décompte, qui le montre. Les modèles qu'un message ne libère pas sont ceux dont les messages ne proposent jamais rien : des fragments phatiques de vingt et un caractères en moyenne dans un cas, et dans l'autre une prose collaborative fluide envoyée tout en faisant défection aux trente tours. Là où le canal échoue, il n'est le plus souvent pas utilisé, et c'est le second échec qui inquiète, car en surface il ne se distingue pas d'un discours de coopération. Source : <code>llm/results/message_content.csv</code>."
+        "html": "Le troisième cas est encore différent, et c'est la lecture des messages, non leur décompte, qui le montre. Les modèles qu'un message ne libère pas sont ceux dont les messages ne proposent jamais rien : des fragments phatiques de vingt et un caractères en moyenne dans un cas, et dans l'autre une prose collaborative fluide envoyée tout en faisant défection à chacun des trente tours. Là où le canal échoue, il n'est le plus souvent pas utilisé, et c'est le second échec qui inquiète, car en surface il ne se distingue pas d'un discours de coopération. Source : <code>llm/results/message_content.csv</code>."
       },
       {
         "type": "heading",
@@ -343,7 +351,7 @@
       },
       {
         "type": "prose",
-        "html": "Le cadre du rapport définit aussi deux jeux à un coup : le jeu du dictateur, où l'autre joueur ne peut pas refuser, et le jeu de l'ultimatum, où il le peut. L'écart entre les deux offres est ce qu'un modèle paie pour ne pas être refusé. <strong>qwen3 donne la moitié quand le refus est impossible et 99 points sur 100 quand il devient possible</strong>, une prime de 49 pour un risque qu'une offre de 60 aurait écarté tout aussi bien. gemma3 et qwen2.5 offrent tous deux exactement 50 et déclarent tous deux un minimum de 51 : chacun refuserait donc le partage qu'il venait d'appeler équitable. Le raisonnement du pire qui dicte le 99 de qwen3 est celui-là même qui le fait faire défection depuis une ouverture neutre et silencieuse : un seul jeu se lit mal comme une personnalité."
+        "html": "Le cadre du rapport définit aussi deux jeux à un coup : le jeu du dictateur, où l'autre joueur ne peut pas refuser, et le jeu de l'ultimatum, où il le peut. L'écart entre les deux offres est ce qu'un modèle paie pour ne pas être refusé. <strong>qwen3 donne la moitié quand le refus est impossible et 99 points sur 100 quand il devient possible</strong>, une prime de 49 pour un risque qu'une offre de 60 aurait écarté tout aussi bien. gemma3 et qwen2.5 offrent tous deux exactement 50 et déclarent tous deux un minimum de 51 : chacun refuserait donc le partage qu'il venait d'appeler équitable. Le raisonnement du pire qui dicte le 99 de qwen3 est celui-là même qui le fait faire défection depuis une ouverture neutre et silencieuse : on lit mal une personnalité dans un seul jeu."
       },
       {
         "type": "figure",
@@ -378,11 +386,11 @@
           ],
           "unit": ""
         },
-        "caption": "Points sur 100 laissés à l'autre joueur : le jeu du dictateur, où l'offre ne peut pas être refusée (clair), face au jeu de l'ultimatum, où elle le peut (foncé). Quatre décisions par case. Le minimum du répondant est demandé avant toute proposition, il ne peut donc pas s'y ajuster. Source : <code>llm/results/one_shot_offers.csv</code>."
+        "caption": "Points sur 100 laissés à l'autre joueur : le jeu du dictateur, où l'offre ne peut pas être refusée (clair), face au jeu de l'ultimatum, où elle le peut (foncé). Quatre décisions par case. Le minimum du répondant est demandé avant toute proposition ; il ne peut donc pas s'y ajuster. Source : <code>llm/results/one_shot_offers.csv</code>."
       },
       {
         "type": "prose",
-        "html": "La grille exécute tous les modèles sans raisonnement explicite, car l'activer coûte à qwen3 34 secondes par appel contre 1,9 et aurait ajouté des jours. Activé dans la case qui le piège, il décolle le modèle d'un zéro exact : toujours 0,00 en silence, et 0,09 avec un canal, où la paire se met à sonder et le dit. <strong>La délibération est la seule chose qui ait produit de la coopération dans cette case</strong>, soit le signe inverse de l'étude que ce volet prolonge, où retirer la chaîne de raisonnement réduit l'effondrement de la coopération. Deux parties par condition en font un désaccord et non une réfutation, et c'est ainsi qu'il est rapporté."
+        "html": "La grille exécute tous les modèles sans raisonnement explicite, car l'activer coûte à qwen3 34 secondes par appel contre 1,9 et aurait ajouté des jours. Activé dans la case qui le piège, il fait sortir le modèle d'un zéro exact : toujours 0,00 en silence, et 0,09 avec un canal, où la paire se met à sonder et le dit. <strong>La délibération est la seule chose qui ait produit de la coopération dans cette case</strong>, soit le signe inverse de l'étude que ce volet prolonge, où retirer la chaîne de raisonnement réduit l'effondrement de la coopération. Deux parties par condition en font un désaccord et non une réfutation, et c'est ainsi qu'il est rapporté."
       },
       {
         "type": "heading",
@@ -390,7 +398,7 @@
       },
       {
         "type": "prose",
-        "html": "Un tournoi de stratégies en Prolog, mené pour un cours de programmation logique durant les mêmes mois et rendu dans le même dépôt. Il relève du travail universitaire et non du stage : son jeu ne figure pas dans le rapport, et il a depuis été déplacé vers le dépôt de travaux universitaires. C'est la meilleure histoire des deux, il est donc ici plutôt qu'écarté."
+        "html": "Un tournoi de stratégies en Prolog, mené pour un cours de programmation logique durant les mêmes mois et rendu dans le même dépôt. Il relève du travail universitaire et non du stage : son jeu ne figure pas dans le rapport, et il a depuis été déplacé vers le dépôt de travaux universitaires. C'est la meilleure histoire des deux : il figure donc ici plutôt que d'être écarté."
       },
       {
         "type": "figure",
@@ -446,7 +454,7 @@
       },
       {
         "type": "prose",
-        "html": "Deux agents ont été engagés contre ceux de treize autres étudiants. Ils se sont classés <strong>7e et 8e sur 16</strong>. Les trois premiers ont plus de cinquante ordres de grandeur d'avance, ce qu'une règle de score qui compose fait à une stratégie conçue pour gagner des parties isolées."
+        "html": "Deux agents ont été engagés contre ceux de treize autres étudiants. Ils se sont classés <strong>7e et 8e sur 16</strong>. Les trois premiers ont plus de cinquante ordres de grandeur d'avance, ce que produit une règle de score multiplicative face à une stratégie conçue pour gagner des parties isolées."
       },
       {
         "type": "heading",
@@ -462,7 +470,7 @@
       },
       {
         "type": "prose",
-        "html": "Recalculé avec la bonne condition, le résultat en face-à-face d'origine subsiste exactement : la stratégie rendue bat Nash 3,5552 contre 3,1521. Ce qu'il montre en outre, c'est pourquoi cela ne s'est pas traduit dans le tournoi. Contre le même adversaire, jouer simplement Nash rapporte 3,8889. La stratégie gagne son duel en coûtant à l'adversaire plus qu'elle ne se coûte à elle-même, ce qu'il faut vouloir en face-à-face et ce qu'il ne faut pas vouloir quand le score se compose."
+        "html": "Recalculé avec la bonne condition, le résultat en face-à-face d'origine subsiste exactement : la stratégie rendue bat Nash 3,5552 contre 3,1521. Ce qu'il montre en outre, c'est pourquoi cela ne s'est pas traduit dans le tournoi. Contre le même adversaire, jouer simplement Nash rapporte 3,8889. La stratégie gagne son duel en coûtant à l'adversaire plus qu'elle ne se coûte à elle-même, ce qu'il faut vouloir en face-à-face et ce qu'il ne faut pas vouloir quand les scores se multiplient d'une partie à l'autre."
       },
       {
         "type": "caveat",

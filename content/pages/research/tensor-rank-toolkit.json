@@ -7,8 +7,8 @@
     "blocks": [
       {
         "type": "hero",
-        "title": "A fast algorithm pays twice",
-        "lede": "It costs multiplications, and it costs additions, and the two are counted by different questions. <code>tensor-rank-toolkit</code> answers both exactly on the maps small enough to answer, where exactly means proved rather than found: a rank closed from both sides, and a nonzero count that is the least any change of basis can leave."
+        "title": "Multiplications and additions: proving what a product costs",
+        "lede": "An algorithm that multiplies polynomials or matrices has two costs, its multiplications and its additions, and different mathematics counts each. <code>tensor-rank-toolkit</code> settles both exactly on the maps small enough to settle, where exactly means proved rather than found: a rank whose lower and upper bounds meet, and a count of nonzero coefficients that no change of basis can lower."
       },
       {
         "type": "preview",
@@ -161,12 +161,12 @@
   "fr": {
     "short": "Outils de rang tensoriel",
     "title": "tensor-rank-toolkit",
-    "description": "Bibliothèque C++20 indépendante pour le rang exact des tenseurs et des applications bilinéaires sur les corps finis. La multiplication de polynômes 5x5 sur GF(2) est tranchée à exactement 13, douze produits réfutés sur 146 402 553 nœuds, et les 221 coefficients non nuls d'un schéma de rang 23 publié descendent à un minimum démontré de 128. Licence MIT, v0.4.1.",
+    "description": "Bibliothèque C++20 indépendante pour le rang exact des tenseurs et des applications bilinéaires sur les corps finis. La multiplication de deux polynômes à 5 coefficients sur GF(2) est de rang exactement 13, douze produits réfutés sur 146 402 553 nœuds, et les 221 coefficients non nuls d'un schéma de rang 23 publié descendent à un minimum démontré de 128. Licence MIT, v0.4.1.",
     "blocks": [
       {
         "type": "hero",
-        "title": "Un algorithme rapide se paie deux fois",
-        "lede": "Il coûte des multiplications, et il coûte des additions, et les deux se comptent par des questions différentes. <code>tensor-rank-toolkit</code> répond exactement aux deux sur les applications assez petites pour être tranchées, où exactement veut dire démontré et non trouvé : un rang refermé des deux côtés, et un nombre de coefficients non nuls qui est le plus petit que tout changement de base puisse laisser."
+        "title": "Multiplications et additions : démontrer ce que coûte un produit",
+        "lede": "Un algorithme qui multiplie des polynômes ou des matrices a deux coûts, ses multiplications et ses additions, et chacun relève de mathématiques différentes. <code>tensor-rank-toolkit</code> détermine exactement les deux sur les applications assez petites pour être tranchées, où « exactement » veut dire démontré et non trouvé : un rang dont les bornes inférieure et supérieure se rejoignent, et un nombre de coefficients non nuls qu'aucun changement de base ne peut faire baisser."
       },
       {
         "type": "preview",
@@ -183,7 +183,7 @@
       },
       {
         "type": "prose",
-        "html": "Un algorithme pour une application bilinéaire, ce sont trois opérateurs : <code>L</code> et <code>R</code> qui encodent les deux opérandes, <code>P</code> qui recombine les produits. Ses multiplications sont le rang de l'application, c'est-à-dire ce que compte une décomposition du tenseur. Ses additions sont fixées par le nombre de coefficients non nuls que portent ces trois opérateurs, ce que le décompte des multiplications ne voit jamais. Les deux sont minimisés ici, par des mathématiques différentes, et ils sont rapportés comme deux nombres plutôt que repliés en un seul. Sources : <code>README.md</code>, <code>what-it-computes.md</code>."
+        "html": "Un algorithme pour une application bilinéaire, ce sont trois opérateurs : <code>L</code> et <code>R</code> qui encodent les deux opérandes, <code>P</code> qui recombine les produits. Ses multiplications sont le rang de l'application, c'est-à-dire ce que compte une décomposition du tenseur. Ses additions sont fixées par le nombre de coefficients non nuls que portent ces trois opérateurs, ce que le décompte des multiplications ne voit jamais. Les deux sont minimisés ici, par des mathématiques différentes, et ils sont rapportés comme deux nombres plutôt que fondus en un seul. Sources : <code>README.md</code>, <code>what-it-computes.md</code>."
       },
       {
         "type": "heading",
@@ -191,7 +191,7 @@
       },
       {
         "type": "prose",
-        "html": "Rien dans la bibliothèque n'est jamais un flottant, de sorte qu'un rang rapporté est un fait portant sur l'application et non un artefact d'arrondi, et chaque décomposition est reconstruite et remultipliée contre l'application avant d'être affichée. La voie du solveur écrit ses réfutations en DRAT et les fait vérifier par <code>drat-trim</code>, si bien qu'une borne inférieure venue d'un solveur est vérifiable et non pas crue sur parole, et les théorèmes sur lesquels reposent ces voies sont énoncés et démontrés dans <code>writeup/article/bilinear-rank.pdf</code>. <strong>Chaque décompte que le dépôt sait redériver est redérivé depuis les binaires construits à chaque poussée</strong>, par <code>evidence/reproduce/measure.py --check</code>. Les quelques-uns qu'il ne sait pas redériver sont nommés un par un, avec ce que chacun coûterait à relancer, dans <code>evidence/reproduce/questions.py</code> : un nombre reporté dit ainsi sur sa propre ligne que rien ne le redérive."
+        "html": "Rien dans la bibliothèque n'est jamais un flottant, de sorte qu'un rang rapporté est un fait portant sur l'application et non un artefact d'arrondi, et chaque décomposition est reconstruite puis confrontée à l'application avant d'être affichée. La voie du solveur écrit ses réfutations en DRAT et les fait vérifier par <code>drat-trim</code>, si bien qu'une borne inférieure venue d'un solveur est vérifiable et non pas crue sur parole, et les théorèmes sur lesquels reposent ces voies sont énoncés et démontrés dans <code>writeup/article/bilinear-rank.pdf</code>. <strong>Chaque décompte que le dépôt sait recalculer est recalculé depuis les binaires compilés à chaque envoi</strong>, par <code>evidence/reproduce/measure.py --check</code>. Les quelques-uns qu'il ne sait pas recalculer sont nommés un par un, avec ce que chacun coûterait à relancer, dans <code>evidence/reproduce/questions.py</code> : un nombre repris d'ailleurs indique ainsi, sur sa propre ligne, que rien ne le recalcule."
       },
       {
         "type": "heading",
@@ -199,7 +199,7 @@
       },
       {
         "type": "prose",
-        "html": "Multiplier deux polynômes à 5 coefficients sur GF(2) demande 25 multiplications de façon naïve, et la descente bon marché ramène cela à 14. Neuf, dix et onze produits sont ensuite refusés par <code>rank_lower_bound</code> avant que la recherche n'ouvre le moindre nœud. Douze est écarté par exhaustion, <strong>146 402 553 nœuds</strong> parcourus jusqu'au bout de l'arbre. <code>tighten-rank-bound</code> exhibe alors un treize en <strong>80 nœuds</strong>. Le plancher et le plafond se rejoignent : le rang vaut donc exactement <strong>13</strong>, et les deux moitiés en sont désormais démontrées à l'intérieur du dépôt. Barbulescu, Detrey, Estibals et Zimmermann ont publié ce même 13 en 2012, et rien ici ne les dépasse ; ce qui a changé, c'est que la ligne ne repose plus sur le fait qu'ils l'aient rapporté. Sources : <code>methods/bilinear_rank/greedy_heuristic/results.json</code>, <code>methods/bilinear_rank/exhaustive/what-it-decides.md</code>, <code>methods/bilinear_rank/branch_and_bound/what-it-reaches.md</code>."
+        "html": "Multiplier deux polynômes à 5 coefficients sur GF(2) demande 25 multiplications de façon naïve, et la descente bon marché ramène cela à 14. Neuf, dix et onze produits sont ensuite écartés par <code>rank_lower_bound</code> avant que la recherche n'ouvre le moindre nœud. Douze est écarté par recherche exhaustive, <strong>146 402 553 nœuds</strong> parcourus jusqu'au bout de l'arbre. <code>tighten-rank-bound</code> exhibe alors un treize en <strong>80 nœuds</strong>. Le plancher et le plafond se rejoignent : le rang vaut donc exactement <strong>13</strong>, et les deux moitiés en sont désormais démontrées à l'intérieur du dépôt. Barbulescu, Detrey, Estibals et Zimmermann ont publié ce même 13 en 2012, et rien ici ne les dépasse ; ce qui a changé, c'est que la ligne ne repose plus sur le fait qu'ils l'aient rapporté. Sources : <code>methods/bilinear_rank/greedy_heuristic/results.json</code>, <code>methods/bilinear_rank/exhaustive/what-it-decides.md</code>, <code>methods/bilinear_rank/branch_and_bound/what-it-reaches.md</code>."
       },
       {
         "type": "figure",
@@ -220,15 +220,15 @@
           ],
           "note": "nœuds, multiplication de polynômes F2 5x5, échelle log"
         },
-        "caption": "Les deux moitiés qui referment l'application, et elles sont loin de coûter la même chose. La réfutation est le plancher, l'exhibition est le plafond, et aucune des deux n'est la réponse à elle seule. Sources : <code>methods/bilinear_rank/exhaustive/what-it-decides.md</code> et <code>methods/bilinear_rank/branch_and_bound/what-it-reaches.md</code>."
+        "caption": "Les deux moitiés qui tranchent l'application, et elles sont loin de coûter la même chose. La réfutation est le plancher, l'exhibition est le plafond, et aucune des deux n'est la réponse à elle seule. Sources : <code>methods/bilinear_rank/exhaustive/what-it-decides.md</code> et <code>methods/bilinear_rank/branch_and_bound/what-it-reaches.md</code>."
       },
       {
         "type": "heading",
-        "text": "Les additions, et 221 non-nuls ramenés à un 128 démontré"
+        "text": "Les additions, et 221 coefficients non nuls ramenés à un minimum démontré de 128"
       },
       {
         "type": "prose",
-        "html": "L'autre coût est fixé par les opérateurs. Étant donné <code>U</code>, la question est de savoir quel changement de base inversible <code>V</code> laisse à <code>U V</code> le moins de coefficients non nuls. Les deux opérateurs d'encodage de Strassen passent de <strong>12 non-nuls à 10</strong>, et un opérateur en base alternative de 21 à 10, ce qui ramène les 18 additions de Strassen à 12 et le coefficient dominant de <code>7&middot;N^log&#8322;7 &minus; 6&middot;N&sup2;</code> de 7 à 5. <strong>Dix n'est pas le meilleur résultat trouvé mais le plus petit que tout changement de base puisse laisser</strong> : choisir la base la plus creuse d'un sous-espace est un problème de matroïde, et un algorithme glouton y rend une base de poids minimal. Sur les trois opérateurs d'encodage d'un schéma &#10216;3,3,3&#10217; de rang 23 déjà publié, cela fait <strong>221 non-nuls à 128</strong>, en un tiers de seconde environ, et 128 est là encore le minimum démontré plutôt que le meilleur résultat trouvé. <strong>Chaque coefficient que gardent ces trois matrices vaut 0, +1 ou &minus;1</strong> : le décompte ne cache donc aucune multiplication, un coefficient hors de cet alphabet en coûtant une par-dessus son addition, et il n'y en a aucun. Sources : <code>matrix_sparsification/README.md</code>, <code>matrix_sparsification/what-it-is-worth.md</code>."
+        "html": "L'autre coût est fixé par les opérateurs. Étant donné <code>U</code>, la question est de savoir quel changement de base inversible <code>V</code> laisse à <code>U V</code> le moins de coefficients non nuls. Les deux opérateurs d'encodage de Strassen passent de <strong>12 non-nuls à 10</strong>, et un opérateur en base alternative de 21 à 10, ce qui ramène les 18 additions de Strassen à 12 et le coefficient dominant de <code>7&middot;N^log&#8322;7 &minus; 6&middot;N&sup2;</code> de 7 à 5. <strong>Dix n'est pas le meilleur résultat trouvé mais le plus petit nombre que tout changement de base puisse laisser</strong> : choisir la base la plus creuse d'un sous-espace est un problème de matroïde, et un algorithme glouton y fournit une base de poids minimal. Sur les trois opérateurs d'encodage d'un schéma &#10216;3,3,3&#10217; de rang 23 déjà publié, cela fait <strong>221 non-nuls à 128</strong>, en un tiers de seconde environ, et 128 est là encore le minimum démontré plutôt que le meilleur résultat trouvé. <strong>Chaque coefficient que gardent ces trois matrices vaut 0, +1 ou &minus;1</strong> : le décompte ne cache donc aucune multiplication, un coefficient hors de cet alphabet en coûtant une par-dessus son addition, et il n'y en a aucun. Sources : <code>matrix_sparsification/README.md</code>, <code>matrix_sparsification/what-it-is-worth.md</code>."
       },
       {
         "type": "figure",
@@ -253,11 +253,11 @@
           ],
           "unit": " non-nuls"
         },
-        "caption": "Les trois opérateurs d'encodage d'un schéma &#10216;3,3,3&#10217; de rang 23 déjà publié, tels que donnés puis au minimum : 221 non-nuls en tout deviennent 128. La seconde colonne n'est pas la meilleure réponse trouvée, c'est le plus petit que tout changement de base inversible puisse laisser. Source : <code>matrix_sparsification/results.json</code>."
+        "caption": "Les trois opérateurs d'encodage d'un schéma &#10216;3,3,3&#10217; de rang 23 déjà publié, tels que donnés puis au minimum : 221 non-nuls en tout deviennent 128. La seconde colonne n'est pas la meilleure réponse trouvée, c'est le plus petit nombre que tout changement de base inversible puisse laisser. Source : <code>matrix_sparsification/results.json</code>."
       },
       {
         "type": "prose",
-        "html": "Un opérateur &#10216;4,4,4&#10217; est hors de portée de toute énumération, à quatorze millions de sous-ensembles de colonnes au poids six, et se traite en ne cherchant pas : un programme linéaire par coordonnée, en rationnels exacts, qui atteint une base vérifiée à 100 non-nuls en un tiers de seconde. Cette voie rend une borne supérieure et non une preuve, et elle atteint tout de même le minimum démontré sur chaque opérateur où une preuve existe, entre quatre et quinze fois plus vite que la recherche qui le démontre. <strong>Pourquoi il en va ainsi reste une question ouverte</strong>, puisque le théorème qui l'avait suggérée ne s'applique à aucun des opérateurs mesurés. Source : <code>matrix_sparsification/method/answering-without-searching.md</code>."
+        "html": "Un opérateur &#10216;4,4,4&#10217; est hors de portée de toute énumération, à quatorze millions de sous-ensembles de colonnes au poids six, et se traite en ne cherchant pas : un programme linéaire par coordonnée, en rationnels exacts, qui atteint une base vérifiée à 100 non-nuls en un tiers de seconde. Cette voie fournit une borne supérieure et non une preuve, et elle atteint tout de même le minimum démontré sur chaque opérateur où une preuve existe, entre quatre et quinze fois plus vite que la recherche qui le démontre. <strong>Pourquoi il en va ainsi reste une question ouverte</strong>, puisque le théorème qui avait suggéré cette voie ne s'applique à aucun des opérateurs mesurés. Source : <code>matrix_sparsification/method/answering-without-searching.md</code>."
       },
       {
         "type": "prose",
@@ -273,12 +273,12 @@
       },
       {
         "type": "prose",
-        "html": "Les deux mêmes s'enchaînent dans cet ordre depuis un navigateur, sous la forme du flux décomposer-puis-rendre-creux de la console : une pression, quatre exécutions, chacune une exécution ordinaire avec sa propre commande, sa propre fiche et son propre code de sortie. Douze des treize outils y figurent, chacun énonçant ce qu'il demande, et la commande est montrée avant d'être lancée puis de nouveau à côté de la réponse, sous la forme d'une ligne que l'on peut retaper dans un terminal. Elle écoute sur l'adresse de bouclage, donc seule cette machine peut l'atteindre, et elle n'a besoin que de la bibliothèque standard de Python 3, c'est-à-dire exactement de ce qu'il fallait pour construire la boîte à outils. Source : <code>web_interface/README.md</code>."
+        "html": "Les deux mêmes s'enchaînent dans cet ordre depuis un navigateur, sous la forme du flux décomposer-puis-rendre-creux de la console : un clic, quatre exécutions, chacune une exécution ordinaire avec sa propre commande, sa propre fiche et son propre code de sortie. Douze des treize outils y figurent, chacun énonçant ce qu'il demande, et la commande est montrée avant d'être lancée puis de nouveau à côté de la réponse, sous la forme d'une ligne que l'on peut retaper dans un terminal. Elle écoute sur l'adresse de bouclage, donc seule cette machine peut l'atteindre, et elle n'a besoin que de la bibliothèque standard de Python 3, c'est-à-dire exactement de ce qu'il fallait pour construire la boîte à outils. Source : <code>web_interface/README.md</code>."
       },
       {
         "type": "caveat",
         "title": "Ce qui est démontré, et ce qui ne l'est pas",
-        "html": "Chaque preuve ici est une exhaustion sur une application et à une taille, ou un minimum sur un opérateur. Le problème du rang bilinéaire lui-même reste ouvert, aucune borne supérieure de cette page ne démontre quoi que ce soit à elle seule, et l'arithmétique exacte rend une réponse digne de confiance, pas optimale. La descente ne démontre rien du tout : ce qu'elle rend est une décomposition, non une affirmation sur le rang véritable. Les temps sont de l'autre espèce, mesurés sur un seul cœur d'un i5-12450H, meilleur de trois exécutions sur une machine au repos, et valent comme ordre de grandeur et non comme chiffre : aucun test n'en assertit un et l'intégration continue n'en vérifie aucun, car un exécuteur partagé rendrait indiscernables une vraie régression et un après-midi chargé. Les décomptes sont exacts, assertis par la suite de tests, et rejoués à chaque poussée. Protocole : <code>MEASURING.md</code>."
+        "html": "Chaque preuve ici est une recherche exhaustive sur une application et à une taille, ou un minimum sur un opérateur. Le problème du rang bilinéaire lui-même reste ouvert, aucune borne supérieure de cette page ne démontre quoi que ce soit à elle seule, et l'arithmétique exacte fournit une réponse digne de confiance, pas optimale. La descente ne démontre rien du tout : ce qu'elle fournit est une décomposition, non une affirmation sur le rang véritable. Les temps sont de l'autre espèce, mesurés sur un seul cœur d'un i5-12450H, meilleur de trois exécutions sur une machine au repos, et valent comme ordre de grandeur et non comme chiffre : aucun test ne porte sur un temps et l'intégration continue n'en vérifie aucun, car un exécuteur partagé rendrait indiscernables une vraie régression et un après-midi chargé. Les décomptes sont exacts, vérifiés par la suite de tests et recalculés à chaque envoi. Protocole : <code>MEASURING.md</code>."
       },
       {
         "type": "heading",
@@ -291,13 +291,13 @@
             "href": "https://tewf.github.io/tensor-rank-toolkit/",
             "tag": "En ligne",
             "title": "Ce que cela calcule",
-            "desc": "Le site du projet : chaque chiffre en vue à côté du fichier qui l'a produit, les graphiques étant dessinés dans le navigateur."
+            "desc": "Le site du projet : chaque chiffre affiché à côté du fichier qui l'a produit, les graphiques étant dessinés dans le navigateur."
           },
           {
             "href": "https://github.com/Tewf/tensor-rank-toolkit",
             "tag": "Dépôt",
             "title": "Source et tests",
-            "desc": "C++20 sur Givaro, treize outils, licence MIT. Une suite de tests qui assertit chaque décompte publié, en deux minutes environ."
+            "desc": "C++20 sur Givaro, treize outils, licence MIT. Une suite de tests qui vérifie chaque décompte publié, en deux minutes environ."
           },
           {
             "href": "https://github.com/Tewf/tensor-rank-toolkit/blob/main/writeup/article/bilinear-rank.pdf",

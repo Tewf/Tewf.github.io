@@ -31,7 +31,7 @@
                 "preview": "toolkit",
                 "tag": "Independent &middot; C++20, MIT, v0.4.1",
                 "title": "tensor-rank-toolkit",
-                "desc": "Both costs of a fast algorithm, each settled exactly. F2 5&times;5 polynomial multiplication proved to be rank 13, and 221 nonzero entries brought to a proved minimum of 128."
+                "desc": "Both costs of a multiplication algorithm, multiplications and additions, each settled exactly. F2 5&times;5 polynomial multiplication proved to be rank 13, and 221 nonzero entries brought to a proved minimum of 128."
               },
               {
                 "href": "research/strategic-pricing/",
@@ -77,7 +77,7 @@
                 "preview": "toolkit",
                 "tag": "Indépendant &middot; C++20, MIT, v0.4.1",
                 "title": "tensor-rank-toolkit",
-                "desc": "Les deux coûts d'un algorithme rapide, chacun tranché exactement. La multiplication de polynômes F2 5&times;5 démontrée de rang 13, et 221 coefficients non nuls ramenés à un minimum démontré de 128."
+                "desc": "Les deux coûts d'un algorithme de multiplication, multiplications et additions, chacun déterminé exactement. La multiplication de deux polynômes à 5 coefficients sur F2, de rang démontré égal à 13, et 221 coefficients non nuls ramenés à un minimum démontré de 128."
               },
               {
                 "href": "research/strategic-pricing/",
