@@ -28,7 +28,7 @@ function htmlInputs (dir, base = dir, acc = {}) {
 const content = () => ({
   name: 'content',
   configureServer (server) {
-    const watched = [resolve(ROOT, 'content'), resolve(ROOT, 'src/templates')];
+    const watched = [resolve(ROOT, 'content'), resolve(ROOT, 'src/templates'), resolve(ROOT, 'src/lab')];
     server.watcher.add(watched);
     server.watcher.on('change', async (file) => {
       if (!watched.some((dir) => file.startsWith(dir))) return;

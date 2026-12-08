@@ -11,6 +11,7 @@ import { languageBase } from '../src/templates/links.js';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const CONTENT = join(ROOT, 'content');
+const LAB = join(ROOT, 'src/lab');
 
 /* Project sites published from sibling repositories are served at these paths
    on this same origin, and they win over anything the root site emits. A page
@@ -107,6 +108,16 @@ export async function buildPages ({ out, strict = true } = {}) {
       await writeFile(join(dir, 'index.html'), renderPage({ site, pages, page, lang }));
       written += 1;
     }
+  }
+
+  /* The lab pieces are whole documents written by hand, not content: each is
+     copied as it is to /lab/<name>/, where the bundle picks it up like any page. */
+  for (const entry of await readdir(LAB, { withFileTypes: true })) {
+    if (!entry.isDirectory()) continue;
+    const dir = join(out, 'lab', entry.name);
+    await mkdir(dir, { recursive: true });
+    await writeFile(join(dir, 'index.html'), await readFile(join(LAB, entry.name, 'index.html'), 'utf8'));
+    written += 1;
   }
   return { written, pages: pages.length };
 }

@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two pricing algorithms, learning against each other | Mohamed Hamlil</title>
+<meta name="description" content="Two Q-learning agents set prices against each other in your browser, in the setting of Calvano et al. (2020). Watch whether they settle above the competitive price, then undercut one and see the other answer.">
+<link rel="canonical" href="https://tewf.github.io/lab/collusion/">
+<link rel="icon" href="/site/favicon.svg" type="image/svg+xml">
+<style>
+  :root {
+    --ground: #05080F; --panel: #0B1220; --grid: #1C2A44;
+    --signal: #BDEBFF; --accent: #3FA9F5; --amber: #FFC46B; --violet: #8A63FE;
+    --text: #E6EEF8; --muted: #7C8CA6;
+    --mono: "JetBrains Mono Variable", ui-monospace, monospace;
+    --sans: "Archivo Variable", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--ground); color: var(--text); font-family: var(--sans); }
+  body { background: radial-gradient(70% 50% at 30% 40%, var(--halo) 0%, var(--ground) 70%) fixed; }
+  .stage { max-width: 1320px; margin: 0 auto; padding: clamp(16px, 3vw, 40px);
+    display: grid; gap: 18px 28px;
+    grid-template-columns: minmax(0, 1.25fr) minmax(300px, 1fr);
+    grid-template-areas: "head head" "plane side" "bar bar" "imp imp"; }
+  header { grid-area: head; display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 32px; }
+  .home { margin: 0 0 14px; font: 500 13px/1.4 var(--mono); }
+  .home a { color: var(--text); text-decoration: none; border-bottom: 1px solid var(--grid); }
+  .home a:hover { border-color: var(--accent); }
+  .kicker { font: 400 12px/1.4 var(--mono); color: var(--muted); margin: 0 0 10px; }
+  .kicker b { color: var(--accent); font-weight: 500; }
+  h1 { margin: 0; max-width: 17ch; font-weight: 300; font-variation-settings: "wdth" 112;
+    font-size: clamp(34px, 5.4vw, 78px); line-height: .95; letter-spacing: -.02em; }
+  .refs { font: 400 12px/1.6 var(--mono); color: var(--muted); margin: 0; text-align: right; }
+  .refs output { font-variant-numeric: tabular-nums; }
+  .refs .n { color: var(--signal); } .refs .m { color: var(--amber); }
+  .frame { position: relative; border: 1px solid var(--grid); background: color-mix(in oklab, var(--panel) 55%, transparent); }
+  .frame::before, .frame::after { content: ""; position: absolute; width: 14px; height: 14px; border: 1px solid var(--accent); opacity: .7; }
+  .frame::before { top: -4px; left: -4px; border-right: 0; border-bottom: 0; }
+  .frame::after { bottom: -4px; right: -4px; border-left: 0; border-top: 0; }
+  .label { position: absolute; top: 10px; left: 12px; margin: 0; font: 400 11px/1.3 var(--mono); color: var(--muted); }
+  .plane { grid-area: plane; aspect-ratio: 1; }
+  .plane canvas, .tl canvas, .imp canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .side { grid-area: side; display: grid; gap: 18px; grid-template-rows: auto auto 1fr; }
+  .readout { margin: 0; padding: 14px 16px; font: 400 12px/1.2 var(--mono); display: grid; grid-template-columns: 1fr auto; gap: 9px 16px; }
+  .readout dt { color: var(--muted); }
+  .readout dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+  .readout .f1 { color: var(--accent); } .readout .f2 { color: var(--violet); } .readout .g { color: var(--amber); }
+  .readout .status { grid-column: 1 / -1; color: var(--text); border-top: 1px solid var(--grid); padding-top: 10px; }
+  .policies { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; padding: 34px 14px 14px; }
+  .policies figure { margin: 0; }
+  .policies canvas { width: 100%; aspect-ratio: 1; display: block; }
+  .policies figcaption { font: 400 11px/1.3 var(--mono); color: var(--muted); margin-top: 6px; }
+  .policies figcaption i { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 6px; background: var(--c); box-shadow: 0 0 8px var(--c); }
+  .scale { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; font: 400 11px/1 var(--mono); color: var(--muted); }
+  .scale span:nth-child(2) { flex: 1; height: 4px; background: linear-gradient(90deg, var(--low), var(--amber)); }
+  .tl { min-height: 180px; }
+  .tl .legend { position: absolute; top: 10px; right: 12px; font: 400 11px/1.3 var(--mono); color: var(--muted); display: flex; gap: 12px; }
+  .tl .legend i { display: inline-block; width: 12px; height: 2px; vertical-align: middle; margin-right: 5px; background: var(--c); }
+  .bar { grid-area: bar; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; padding: 12px 16px; font: 400 12px/1 var(--mono); color: var(--muted); }
+  .bar label { display: flex; align-items: center; gap: 8px; }
+  .bar output { color: var(--text); font-variant-numeric: tabular-nums; min-width: 6ch; }
+  .bar .spacer { flex: 1; }
+  input[type=range] { accent-color: var(--accent); width: 110px; }
+  select { min-width: 9ch; font: inherit; color: var(--text); background: var(--panel); border: 1px solid var(--grid); padding: 6px 8px; border-radius: 6px; }
+  button { font: 500 12px/1 var(--mono); color: var(--text); background: transparent; border: 1px solid var(--grid);
+    padding: 9px 15px; border-radius: 999px; cursor: pointer; }
+  button:hover:not(:disabled) { border-color: var(--accent); }
+  button:disabled { opacity: .4; cursor: default; }
+  button[data-undercut]:not(:disabled) { border-color: var(--amber); color: var(--amber); box-shadow: 0 0 18px -6px var(--amber); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .imp { grid-area: imp; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(300px, 1fr); gap: 28px; padding: 34px 16px 16px; }
+  .imp .chart { position: relative; min-height: 170px; }
+  .imp .text p { margin: 0; font-size: 15px; line-height: 1.55; color: var(--body); }
+  .imp .text .verdict { margin-top: 12px; font: 400 13px/1.5 var(--mono); color: var(--amber); min-height: 3em; }
+  .about { max-width: 68ch; margin: 0 auto; padding: 56px 24px 96px; font-size: 17px; line-height: 1.6; color: var(--body); }
+  .about h2 { font-weight: 600; font-size: 22px; color: var(--text); margin: 0 0 12px; }
+  .about a { color: var(--signal); }
+  .about code { font-family: var(--mono); font-size: .88em; color: var(--signal); }
+  @media (max-width: 860px) {
+    .stage { grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "plane" "bar" "side" "imp"; }
+    .refs { text-align: left; }
+    .imp { grid-template-columns: minmax(0, 1fr); }
+  }
+  /* the site's pages cross-fade into each other; this page joins in, except under reduced motion */
+  @media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
+</style>
+</head>
+<body>
+<main class="stage" data-collusion>
+  <header>
+    <div>
+      <p class="home"><a href="/">Mohamed Hamlil</a></p>
+      <p class="kicker"><b>live</b>, two Q-learning agents computed in this browser</p>
+      <h1>Two pricing algorithms, learning against each other</h1>
+    </div>
+    <p class="refs">competitive (Nash) price <output class="n" data-out="pn">&ndash;</output><br>joint monopoly price <output class="m" data-out="pm">&ndash;</output></p>
+  </header>
+
+  <section class="frame plane" aria-label="Price plane: how often each pair of prices is played">
+    <canvas data-plane aria-hidden="true"></canvas>
+    <p class="label">prices played, recent periods</p>
+  </section>
+
+  <div class="side">
+    <dl class="frame readout" aria-live="off">
+      <dt>period</dt><dd data-out="t">0</dd>
+      <dt>exploration &epsilon;</dt><dd data-out="eps">1.000</dd>
+      <dt>firm 1 mean price</dt><dd class="f1" data-out="p1">&ndash;</dd>
+      <dt>firm 2 mean price</dt><dd class="f2" data-out="p2">&ndash;</dd>
+      <dt>profit gain &Delta;</dt><dd class="g" data-out="gain">&ndash;</dd>
+      <dd class="status" data-out="status">learning</dd>
+    </dl>
+    <div class="frame policies">
+      <p class="label">what each firm now plays, given last period's prices</p>
+      <figure><canvas data-policy1 aria-hidden="true"></canvas><figcaption><i style="--c: var(--accent)"></i>firm 1</figcaption></figure>
+      <figure><canvas data-policy2 aria-hidden="true"></canvas><figcaption><i style="--c: var(--violet)"></i>firm 2</figcaption></figure>
+      <div class="scale"><span>low</span><span></span><span>high price</span></div>
+    </div>
+    <section class="frame tl" aria-label="Mean prices over time">
+      <canvas data-timeline aria-hidden="true"></canvas>
+      <p class="label">mean price per 2 000 periods</p>
+      <div class="legend"><span><i style="--c: var(--accent)"></i>firm 1</span><span><i style="--c: var(--violet)"></i>firm 2</span></div>
+    </section>
+  </div>
+
+  <div class="frame bar" role="group" aria-label="Controls">
+    <button type="button" data-play aria-pressed="false">Play</button>
+    <label>speed <input type="range" min="0" max="4" step="1" value="2" data-speed> <output data-out="speed"></output> periods per frame</label>
+    <label>patience &delta; <select data-delta>
+      <option value="0">0</option><option value="0.5">0.5</option><option value="0.8">0.8</option>
+      <option value="0.95" selected>0.95</option><option value="0.99">0.99</option>
+    </select></label>
+    <label>exploration decay &beta; <select data-beta>
+      <option value="0.00002">2&times;10&#8315;&#8309;</option>
+      <option value="0.00001" selected>1&times;10&#8315;&#8309;</option>
+      <option value="0.000004">4&times;10&#8315;&#8310;</option>
+    </select></label>
+    <span class="spacer"></span>
+    <button type="button" data-reset>New run</button>
+    <button type="button" data-undercut disabled>Undercut</button>
+  </div>
+
+  <section class="frame imp" aria-label="Undercut experiment">
+    <p class="label">undercut experiment</p>
+    <div class="chart"><canvas data-impulse aria-hidden="true"></canvas></div>
+    <div class="text">
+      <p>When the two policies stop changing, press <b>Undercut</b>. Learning is frozen, firm 1 cuts its price once, to the price that pays best against what firm 2 is about to charge, and then both firms go back to what they learned. Watch what firm 2 does next.</p>
+      <p class="verdict" data-out="verdict" aria-live="polite"></p>
+    </div>
+  </section>
+</main>
+
+<section class="about">
+  <h2>What you are watching</h2>
+  <p>Two firms sell similar products and each sets a price every period. Demand is logit: a firm's share falls as its price rises relative to the other's. Each firm is a Q-learning agent that sees only last period's two prices, picks one of 15 prices, and updates its estimate of what each choice is worth from the profit it gets. Neither agent is told about the other, and nothing in the code tells them to cooperate.</p>
+  <p>The square is the space of price pairs: firm 1 across, firm 2 up. Brightness shows how often each pair was played recently, the white glow is the current pair, and the outlined cells are the competitive (Nash) price and the price a single monopoly owning both firms would charge, both computed from the demand when the page loads. Early on, exploration scatters play everywhere; as it decays, play settles. With patient agents (&delta; = 0.95) it settles above the competitive price. The profit gain &Delta; reads 0&nbsp;% at the competitive profit and 100&nbsp;% at the joint monopoly profit.</p>
+  <p>This is the setting studied by Calvano, Calzolari, Denicol&ograve; and Pastorello, <a href="https://doi.org/10.1257/aer.20190623">"Artificial Intelligence, Algorithmic Pricing, and Collusion"</a>, <i>American Economic Review</i> 110(10), 2020. They find that such agents learn high prices sustained by a punishment: a deviation is answered at once with lower prices, for a limited time, followed by a gradual return. The undercut experiment above lets you check that on the run you just watched. The values here are set on this page (demand <code>a&nbsp;=&nbsp;2</code>, cost <code>c&nbsp;=&nbsp;1</code>, <code>&mu;&nbsp;=&nbsp;0.25</code>, outside good <code>a&#8320;&nbsp;=&nbsp;0</code>, learning rate <code>&alpha;&nbsp;=&nbsp;0.15</code>, exploration <code>&epsilon;&nbsp;=&nbsp;e<sup>&minus;&beta;t</sup></code>, prices from 10&nbsp;% below Nash to 10&nbsp;% above monopoly); they are not copied from the paper's tables, so individual runs will not match its figures.</p>
+  <p>A run stops when neither firm's policy has changed for 100&nbsp;000 periods, or after 3 million. Every run starts from a new random seed, so outcomes differ: some settle on one price pair, some on a short cycle. Over 40 seeds of this exact code, the settled profit gain averaged 21&nbsp;% with &delta; = 0, 60&nbsp;% with &delta; = 0.8 and 83&nbsp;% with &delta; = 0.95 (lowest 53&nbsp;%, highest 98&nbsp;%). With reduced motion requested, the page computes the run first and draws only the finished state.</p>
+</section>
+
+<script type="module" src="/src/lab/collusion/entry.js"></script>
+</body>
+</html>
