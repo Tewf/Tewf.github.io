@@ -222,17 +222,17 @@
           },
           {
             "key": "lab-collusion",
-            "href": "/lab/collusion/",
+            "href": "/fr/lab/collusion/",
             "title": "Deux algorithmes de prix",
-            "line": "Deux agents de Q-learning fixent leurs prix l'un contre l'autre, en direct dans le navigateur (page en anglais).",
+            "line": "Deux agents de Q-learning fixent leurs prix l'un contre l'autre, en direct dans le navigateur.",
             "where": "Labo",
             "when": "2026"
           },
           {
             "key": "lab-descent",
-            "href": "/lab/descent/",
+            "href": "/fr/lab/descent/",
             "title": "Trois optimiseurs, un paysage",
-            "line": "Descente de gradient, momentum et Adam depuis 1 200 départs communs, dessinés en direct en WebGL2 (page en anglais).",
+            "line": "Descente de gradient, momentum et Adam depuis 1 200 départs communs, dessinés en direct en WebGL2.",
             "where": "Labo",
             "when": "2026"
           },
