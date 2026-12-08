@@ -24,6 +24,10 @@
         "html": "The internship surveyed where the literature stands, modelled the imitation mechanism that might underpin cooperation, and built agents to watch it happen. <strong>It did not settle the question.</strong> The report is a study rather than a finding, and it says so."
       },
       {
+        "type": "prose",
+        "html": "The setting of Calvano et al. (2020), two Q-learning agents pricing against each other, <a href=\"/lab/collusion/\">runs live in the browser</a>: watch whether they settle above the competitive price, then make one firm undercut and see how the other answers."
+      },
+      {
         "type": "heading",
         "text": "What it produced"
       },
@@ -274,6 +278,10 @@
       {
         "type": "prose",
         "html": "Le stage a fait le point sur l'état de la littérature, modélisé le mécanisme d'imitation susceptible de fonder la coopération, et construit des agents pour l'observer. <strong>Il n'a pas tranché la question.</strong> Le rapport est une étude et non un résultat, et il le dit."
+      },
+      {
+        "type": "prose",
+        "html": "Le cadre de Calvano et al. (2020), deux agents de Q-learning qui fixent leurs prix l'un contre l'autre, <a href=\"/lab/collusion/\">tourne en direct dans le navigateur</a> (page en anglais) : on y voit s'ils se stabilisent au-dessus du prix concurrentiel, puis on fait baisser le prix d'une entreprise pour voir comment l'autre répond."
       },
       {
         "type": "heading",

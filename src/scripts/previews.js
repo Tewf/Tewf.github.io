@@ -195,6 +195,33 @@ export const SETS = {
                   fr: 'de 25 multiplications à 14, et le rang démontré égal à 13' } },
     ],
   },
+
+  // The lab pieces run in the browser; these stills are frames of the built pages.
+  'lab-collusion': {
+    caption: {
+      en: 'Two Q-learning agents after a run has settled: where play sits on the price plane, and what each firm now plays',
+      fr: "Deux agents de Q-learning une fois l'apprentissage stabilisé : où se joue la partie sur le plan des prix, et ce que chaque entreprise joue désormais",
+    },
+    images: [
+      { src: 'still-lab-collusion.webp', w: 800, h: 533,
+        alt: { en: 'Two pricing algorithms learning against each other',
+               fr: "Deux algorithmes de prix qui apprennent l'un contre l'autre" },
+        result: { en: 'profit gain 83 % at δ = 0.95, mean of 40 runs',
+                  fr: 'gain de profit de 83 % à δ = 0,95, moyenne de 40 exécutions' } },
+    ],
+  },
+
+  'lab-descent': {
+    caption: {
+      en: 'Gradient descent, momentum and Adam from the same 1 200 starts, early in the run',
+      fr: 'Descente de gradient, momentum et Adam depuis les mêmes 1 200 départs, au début de la course',
+    },
+    images: [
+      { src: 'still-lab-descent.webp', w: 800, h: 528,
+        alt: { en: 'Three optimisers racing on one loss landscape',
+               fr: 'Trois optimiseurs sur un même paysage de perte' } },
+    ],
+  },
 };
 
 /** Resolve local thumbnails against /site/, and honour reduced motion. */
