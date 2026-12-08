@@ -3,7 +3,7 @@ import { resolve, dirname, join } from 'node:path';
 import { readdirSync, statSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { buildPages } from './tools/build-pages.mjs';
-import { buildDiscovery, readContent } from './tools/build-discovery.mjs';
+import { buildDiscovery, readSite } from './tools/build-discovery.mjs';
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const GEN = resolve(ROOT, '.gen');
@@ -38,15 +38,15 @@ const content = () => ({
   },
 });
 
-/* sitemap.xml and robots.txt describe the pages, so they are written from the
-   same content rather than kept by hand, and after the bundle because the build
-   empties dist first. */
+/* sitemap.xml and robots.txt describe the pages, so they are written after the
+   bundle, from the site the bundle just wrote (the build empties dist first):
+   the sitemap then lists exactly what was built and nothing else. */
 const discovery = (outDir) => ({
   name: 'discovery',
   apply: 'build',
   async closeBundle () {
-    const { site, pages } = await readContent();
-    const { urls } = await buildDiscovery({ out: outDir, pages, site });
+    const site = await readSite();
+    const { urls } = await buildDiscovery({ out: outDir, site, root: outDir });
     this.info(`discovery: sitemap.xml with ${urls} urls, robots.txt`);
   },
 });
