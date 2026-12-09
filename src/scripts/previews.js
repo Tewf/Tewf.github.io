@@ -114,23 +114,18 @@ export const SETS = {
 
   'university-coursework': {
     caption: {
-      en: 'The Battleship bot playing a recorded game · ROC curves over 24 000 fragrances · the correlation structure behind them',
-      fr: 'Le bot de bataille navale jouant une partie enregistrée · des courbes ROC sur 24 000 parfums · la structure de corrélation qui les sous-tend',
+      en: 'A 200-city tour found by furthest-pair insertion, and the 24-city instance where a heuristic tour meets the proven optimum',
+      fr: "Une tournée de 200 villes trouvée par insertion de la paire la plus éloignée, et l'instance à 24 villes où une tournée heuristique rencontre l'optimum démontré",
     },
     images: [
-      { src: 'anim-battleship.webp', still: 'still-battleship.webp', w: 327, h: 327,
-        alt: { en: 'A Battleship bot working out where the ships are',
-               fr: 'Un bot de bataille navale déduisant où sont les navires' },
-        result: { en: '74.3% of games, 54.8 shots to clear',
-                  fr: '74,3 % des parties, 54,8 tirs pour vider le plateau' } },
-      { src: RAPPORT + '07_comparaison_files/figure-html/fig-roc-comp-1.png', lead: 4, w: 864, h: 576,
-        alt: { en: 'Predicting how a perfume will be rated, four models compared',
-               fr: "Prédire la note d'un parfum, quatre modèles comparés" },
-        result: { en: 'best AUC 0.693, all four between 0.65 and 0.69',
-                  fr: 'meilleure AUC 0,693, les quatre entre 0,65 et 0,69' } },
-      { src: RAPPORT + '01_exploration_files/figure-html/fig-corr-1.png', lead: 3, w: 672, h: 480,
-        alt: { en: 'What actually moves together in 24 000 fragrances',
-               fr: 'Ce qui varie réellement ensemble dans 24 000 parfums' } },
+      { src: 'still-tsp-200.webp', w: 476, h: 476, lead: 1,
+        alt: { en: 'A 200-city tour found by furthest-pair insertion',
+               fr: 'Une tournée de 200 villes trouvée par insertion de la paire la plus éloignée' },
+        result: { en: 'median 7.6% above the optimum over 15 TSPLIB instances',
+                  fr: "en médiane à 7,6 % au-dessus de l'optimum sur 15 instances TSPLIB" } },
+      { src: 'still-tsp-tour.webp', w: 340, h: 341, lead: 2,
+        alt: { en: 'A 24-city tour drawn in orange against the proven optimum in blue',
+               fr: "Une tournée de 24 villes dessinée en orange contre l'optimum démontré en bleu" } },
     ],
   },
 
