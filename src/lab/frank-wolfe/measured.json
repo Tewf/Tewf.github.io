@@ -1,0 +1,44 @@
+[
+  {
+    "file": "measurement/results_algorithms.csv",
+    "line": 3,
+    "column": "find_atom_calls",
+    "value": 20001,
+    "label": "pairwise Frank-Wolfe on birkhoff_n60: calls answered by the lookup"
+  },
+  {
+    "file": "measurement/results_algorithms.csv",
+    "line": 3,
+    "column": "max_active_set",
+    "value": 9368,
+    "label": "pairwise Frank-Wolfe on birkhoff_n60: largest active set"
+  },
+  {
+    "file": "measurement/results_algorithms.csv",
+    "line": 3,
+    "column": "lookup_share",
+    "value": 0.1039,
+    "label": "pairwise Frank-Wolfe on birkhoff_n60: the scan's share of the run, shown in percent"
+  },
+  {
+    "file": "microbenchmark/results_certificate_timing.csv",
+    "line": 11,
+    "column": "lookup_ns",
+    "value": 10.35,
+    "label": "certificate on birkhoff_n60, miss: nanoseconds per call"
+  },
+  {
+    "file": "microbenchmark/results_certificate_timing.csv",
+    "line": 18,
+    "column": "lookup_ns",
+    "value": 2071.02,
+    "label": "linear scan on birkhoff_n60, miss: nanoseconds per call"
+  },
+  {
+    "file": "microbenchmark/results_certificate_timing.csv",
+    "line": 11,
+    "column": "size",
+    "value": 389,
+    "label": "the active set the birkhoff_n60 timings were taken on: number of atoms"
+  }
+]

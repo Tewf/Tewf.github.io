@@ -177,7 +177,10 @@ const board = (b, ctx) => {
   // those, `lead` from previews.js decides which stills earn the top.
   const rank = (pin) => (pin.still ? 0 : 1);
   const pins = b.projects
-    .flatMap((p) => (SETS[p.key]?.images ?? []).map((image) => ({ ...image, project: p })))
+    // `board: false` keeps a picture to its project's own carousel: a screen of
+    // a live widget explains itself there, not among the board's pictures.
+    .flatMap((p) => (SETS[p.key]?.images ?? []).filter((image) => image.board !== false)
+      .map((image) => ({ ...image, project: p })))
     .sort((one, other) =>
       rank(one) - rank(other) || (one.lead ?? Infinity) - (other.lead ?? Infinity));
 

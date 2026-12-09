@@ -40,7 +40,16 @@
    still works, so a set can be added before it is translated. */
 
 const AH = 'https://tewf.github.io/after-hours/';
-const UC = 'https://tewf.github.io/University-Coursework/';
+/* The coursework widgets are framed from that project's own site, which is
+   this same origin in production. VITE_UC_BASE lets a local build frame a
+   local coursework instead; node imports this file too, where import.meta.env
+   does not exist, hence the optional chaining. */
+const UC = (import.meta.env?.VITE_UC_BASE) || 'https://tewf.github.io/University-Coursework/';
+/* Whether that base was named by the build environment rather than left to
+   the production address. The carousel reads it to tell a local preview
+   framing its own coursework from a local page still pointing at a
+   production address it would be framing on trust. */
+export const UC_NAMED = Boolean(import.meta.env?.VITE_UC_BASE);
 const IA = 'https://tewf.github.io/IA-Economie-Strategique/';
 const RAPPORT = UC + 'Bachelor/L3/S6/ComplementMath2/Projet/rapport/notebooks/';
 const TOURNAMENT = UC + 'Bachelor/SecondSemestreLanguage/Prolog/StrategyTournament/';
@@ -112,25 +121,40 @@ export const SETS = {
     ],
   },
 
+  /* The five coursework projects, each with an embed page on that project's
+     own site. `embed` is only read by the carousel on the project page itself
+     (preview.js): the index choosers and reduced motion show the still. */
   'university-coursework': {
     caption: {
-      en: 'The Battleship bot playing a recorded game · ROC curves over 24 000 fragrances · the correlation structure behind them',
-      fr: 'Le bot de bataille navale jouant une partie enregistrée · des courbes ROC sur 24 000 parfums · la structure de corrélation qui les sous-tend',
+      en: 'The five coursework projects, live in place: TSP tours against the proven optimum · a maze raced two ways · three resolution strategies on one knowledge base · a kriging surrogate asked to predict unseen runs · Grenoble housing prices, measured',
+      fr: "Les cinq projets de travaux universitaires, en direct : des tournées TSP contre l'optimum démontré · un labyrinthe parcouru de deux façons · trois stratégies de résolution sur une base de connaissances · un krigeage chargé de prédire des exécutions jamais vues · les prix immobiliers grenoblois, mesurés",
     },
     images: [
-      { src: 'anim-battleship.webp', still: 'still-battleship.webp', w: 327, h: 327,
-        alt: { en: 'A Battleship bot working out where the ships are',
-               fr: 'Un bot de bataille navale déduisant où sont les navires' },
-        result: { en: '74.3% of games, 54.8 shots to clear',
-                  fr: '74,3 % des parties, 54,8 tirs pour vider le plateau' } },
-      { src: RAPPORT + '07_comparaison_files/figure-html/fig-roc-comp-1.png', lead: 4, w: 864, h: 576,
-        alt: { en: 'Predicting how a perfume will be rated, four models compared',
-               fr: "Prédire la note d'un parfum, quatre modèles comparés" },
-        result: { en: 'best AUC 0.693, all four between 0.65 and 0.69',
-                  fr: 'meilleure AUC 0,693, les quatre entre 0,65 et 0,69' } },
-      { src: RAPPORT + '01_exploration_files/figure-html/fig-corr-1.png', lead: 3, w: 672, h: 480,
-        alt: { en: 'What actually moves together in 24 000 fragrances',
-               fr: 'Ce qui varie réellement ensemble dans 24 000 parfums' } },
+      { src: 'still-cw-tsp.webp', w: 800, h: 480, lead: 1, embed: UC + 'embed/tsp/',
+        alt: { en: 'Pick an instance and a method; the tour is drawn against the proven optimum',
+               fr: "Choisissez une instance et une méthode ; la tournée se dessine contre l'optimum démontré" },
+        result: { en: 'median 7.6% above the optimum over 15 TSPLIB instances',
+                  fr: "en médiane à 7,6 % au-dessus de l'optimum sur 15 instances TSPLIB" } },
+      { src: 'still-cw-maze.webp', w: 800, h: 480, lead: 2, embed: UC + 'embed/maze/',
+        alt: { en: 'Pick a maze and race A* against the walk down the tree of divisions',
+               fr: "Choisissez un labyrinthe et faites courir A* contre la descente de l'arbre des divisions" },
+        result: { en: '1,933 cells to the far corner against 58,031 for Dijkstra',
+                  fr: "1 933 cellules jusqu'au coin opposé contre 58 031 pour Dijkstra" } },
+      { src: 'still-cw-logic.webp', w: 800, h: 480, board: false, embed: UC + 'embed/logic/',
+        alt: { en: 'Watch three resolution strategies race on one knowledge base',
+               fr: "Regardez trois stratégies de résolution s'affronter sur une même base de connaissances" },
+        result: { en: 'every goal answered within 1,818 resolvents under unit resolution',
+                  fr: 'chaque but résolu en au plus 1 818 résolvantes en résolution unitaire' } },
+      { src: 'still-cw-kriging.webp', w: 800, h: 480, board: false, embed: UC + 'embed/kriging/',
+        alt: { en: 'Choose an output and watch the surrogate predict the runs it never saw',
+               fr: "Choisissez une sortie et regardez le métamodèle prédire les exécutions qu'il n'a jamais vues" },
+        result: { en: 'R² 0.928 for thermal comfort',
+                  fr: 'R² 0,928 pour le confort thermique' } },
+      { src: 'still-cw-housing.webp', w: 800, h: 480, board: false, embed: UC + 'embed/housing/',
+        alt: { en: 'Switch the measure, R squared or error in euros, and compare the models',
+               fr: 'Changez de mesure, R² ou erreur en euros, et comparez les modèles' },
+        result: { en: 'random forest cuts error from €265,214 to €58,750',
+                  fr: "la forêt aléatoire réduit l'erreur de 265 214 € à 58 750 €" } },
     ],
   },
 
@@ -211,15 +235,15 @@ export const SETS = {
     ],
   },
 
-  'lab-descent': {
+  'lab-frank-wolfe': {
     caption: {
-      en: 'Gradient descent, momentum and Adam from the same 1 200 starts, early in the run',
-      fr: 'Descente de gradient, momentum et Adam depuis les mêmes 1 200 départs, au début de la course',
+      en: 'Pairwise Frank-Wolfe on a polygon, the oracle’s vertex and the best active atom compared at each step',
+      fr: 'Frank-Wolfe par paires sur un polygone, le sommet de l’oracle et le meilleur atome actif comparés à chaque pas',
     },
     images: [
-      { src: 'still-lab-descent.webp', w: 800, h: 528,
-        alt: { en: 'Three optimisers racing on one loss landscape',
-               fr: 'Trois optimiseurs sur un même paysage de perte' } },
+      { src: 'still-lab-frank-wolfe.webp', w: 800, h: 528,
+        alt: { en: 'Pairwise Frank-Wolfe closing in on the closest point of a polygon',
+               fr: 'Frank-Wolfe par paires approchant du point le plus proche d’un polygone' } },
     ],
   },
 };

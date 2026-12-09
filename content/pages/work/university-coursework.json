@@ -3,12 +3,12 @@
   "en": {
     "short": "Coursework",
     "title": "University coursework",
-    "description": "Licence MIASHS and M1 AI coursework, with four projects that each report a measured result.",
+    "description": "M1 AI and Licence MIASHS coursework, led by a TSP solver measured against the TSPLIB optima, then algorithmic, logic and statistics results, and Grenoble housing prices.",
     "blocks": [
       {
         "type": "hero",
-        "title": "The whole degree, with the numbers attached",
-        "lede": "The Licence MIASHS and the M1 Artificial Intelligence at Universit&eacute; Grenoble Alpes, published so that every report renders from the source that produced it."
+        "title": "The M1 first, with the numbers attached",
+        "lede": "The M1 Artificial Intelligence at Universit&eacute; Grenoble Alpes leads with its semester 7: a travelling salesman solver measured against proven optima, four algorithmic problems each proved then benchmarked, a knowledge base under three resolution strategies, a kriging surrogate asked to predict 850 runs it has never seen. The Licence MIASHS follows, published so that every report renders from the source that produced it."
       },
       {
         "type": "preview",
@@ -17,11 +17,11 @@
       },
       {
         "type": "heading",
-        "text": "Four projects that carry a number"
+        "text": "Five results, the M1 first"
       },
       {
         "type": "html",
-        "html": "<div class=\"tw\"><table><thead><tr><th>Project</th><th>Result</th></tr></thead><tbody><tr><td><b>Battleship AI</b><br><span class=\"meta\">Java, pair project</span></td><td>Four targeting strategies over 300 games each. A placement-density heatmap wins <b>74.3%</b> and clears the board in 54.8 shots against 94.3 for random fire, while beating a Monte Carlo simulation that costs far more to run.</td></tr><tr><td><b>Grenoble housing prices</b><br><span class=\"meta\">R and Python, group project</span></td><td>Hedonic pricing on DVF open data. The log transform is what makes the linear model work, lifting R&sup2; from 0.096 to 0.275; a random forest then cuts error from <b>&euro;265,214 to &euro;58,750</b> by giving up the interpretable implicit prices the method exists to produce.</td></tr><tr><td><b>Perfume satisfaction</b><br><span class=\"meta\">R and Quarto, group project</span></td><td>Binary classification over roughly 24 000 fragrances. Four models compared on ROC and confusion matrices; the random forest leads at <b>AUC 0.693</b>, and every model sits between 0.65 and 0.69, which is the honest finding.</td></tr><tr><td><b>Full-stack web</b><br><span class=\"meta\">Node, Express, SQLite, solo</span></td><td>Nine practicals ending in a complete server with persistence, password hashing, sessions and authentication.</td></tr></tbody></table></div>"
+        "html": "<div class=\"tw\"><table><thead><tr><th>Project</th><th>Result</th></tr></thead><tbody><tr><td><b><a href=\"https://tewf.github.io/University-Coursework/Master/M1/S7/Programming/TSP/\">TSP solver</a></b><br><span class=\"meta\">C++20, pair project</span></td><td>Six methods for the symmetric Travelling Salesman problem: Held-Karp, which proves the optimum, and five heuristics led by furthest-pair insertion. That heuristic lands a median <b>7.6%</b> above the proven optimum over the fifteen TSPLIB instances provided; every tour on its page is drawn by the solver itself, and a viewer places the cities in 3D from the distances alone.</td></tr><tr><td><b><a href=\"https://tewf.github.io/University-Coursework/Master/M1/S7/AlgorithmicProblemSolving/\">Algorithmic problem solving</a></b><br><span class=\"meta\">Python, C and C++, group projects</span></td><td>A maze, a candy stick, a school timetable and a drilling order, each with its method, the proof of what it guarantees, and a benchmark that checks the proof. On a 65,536-cell maze, reading the maze as the tree of its divisions examines 1,933 cells to reach the far corner, where Dijkstra needs 58,031.</td></tr><tr><td><b><a href=\"https://tewf.github.io/University-Coursework/Master/M1/S7/Logic/\">Logic for Artificial Intelligence</a></b><br><span class=\"meta\">the course project, Python, Prolog and ASP</span></td><td>One knowledge base about the French Alps, grounded into 2,204 clauses and run under three resolution strategies. Unit resolution answers every goal within 1,818 resolvents, while 5 of the 6 runs of the two other strategies stop at the 100,000-resolvent cap with no answer.</td></tr><tr><td><b><a href=\"https://tewf.github.io/University-Coursework/Master/M1/S7/AppliedProbabilityAndStatistics/\">Kriging surrogate of a building simulator</a></b><br><span class=\"meta\">Python, statistics lab</span></td><td>A thousand annual EnergyPlus runs of one small cabin stand in for an expensive simulator; a kriging surrogate fitted on 150 of them is asked to predict the 850 it has never seen. The instructive output is thermal comfort, where no input correlates above 0.25 because the true shape is a hump in the daytime setpoint: the surrogate reaches R&sup2; 0.928 all the same.</td></tr><tr><td><b><a href=\"https://tewf.github.io/University-Coursework/Bachelor/L3/S5/Econometrie1/\">Grenoble housing prices</a></b><br><span class=\"meta\">R and Python, group project</span></td><td>Hedonic pricing on DVF open data. The log transform is what makes the linear model work, lifting R&sup2; from 0.096 to 0.275; a random forest then cuts error from <b>&euro;265,214 to &euro;58,750</b> by giving up the interpretable implicit prices the method exists to produce.</td></tr></tbody></table></div>"
       },
       {
         "type": "heading",
@@ -34,7 +34,7 @@
             "href": "https://tewf.github.io/University-Coursework/",
             "tag": "Site",
             "title": "The published site",
-            "desc": "A page per course, charts drawn from the result files, and the Battleship bot playing a recorded game."
+            "desc": "A page per course, charts drawn from the result files, and a TSP tour to explore."
           },
           {
             "href": "https://github.com/Tewf/University-Coursework",
@@ -49,12 +49,12 @@
   "fr": {
     "short": "Travaux universitaires",
     "title": "Travaux universitaires",
-    "description": "Travaux de Licence MIASHS et de M1 IA, avec quatre projets qui rapportent chacun un résultat mesuré.",
+    "description": "Travaux de M1 IA et de Licence MIASHS, menés par un solveur TSP mesuré contre les optima TSPLIB, puis des résultats d'algorithmique, de logique et de statistiques, et les prix de l'immobilier grenoblois.",
     "blocks": [
       {
         "type": "hero",
-        "title": "Tout le cursus, chiffres à l'appui",
-        "lede": "La Licence MIASHS et le M1 Intelligence Artificielle à l'Universit&eacute; Grenoble Alpes, publiés de sorte que chaque rapport soit compilé depuis sa propre source."
+        "title": "Le M1 d'abord, chiffres à l'appui",
+        "lede": "Le M1 Intelligence Artificielle de l'Universit&eacute; Grenoble Alpes ouvre avec son semestre 7 : un solveur de voyageur de commerce mesuré contre des optima démontrés, quatre problèmes algorithmiques prouvés puis mesurés, une base de connaissances sous trois stratégies de résolution, un krigeage chargé de prédire 850 exécutions jamais vues. La Licence MIASHS suit, publiée pour que chaque rapport soit compilé depuis sa propre source."
       },
       {
         "type": "preview",
@@ -63,11 +63,11 @@
       },
       {
         "type": "heading",
-        "text": "Quatre projets qui portent un chiffre"
+        "text": "Cinq résultats, le M1 d'abord"
       },
       {
         "type": "html",
-        "html": "<div class=\"tw\"><table><thead><tr><th>Projet</th><th>Résultat</th></tr></thead><tbody><tr><td><b>Battleship AI</b><br><span class=\"meta\">Java, projet en binôme</span></td><td>Quatre stratégies de tir sur 300 parties chacune. Une carte de densité de placement gagne <b>74,3 %</b> et coule toute la flotte en 54,8 tirs contre 94,3 pour un tir aléatoire, tout en battant une simulation de Monte-Carlo bien plus coûteuse à exécuter.</td></tr><tr><td><b>Prix de l'immobilier grenoblois</b><br><span class=\"meta\">R et Python, projet de groupe</span></td><td>Prix hédoniques sur les données ouvertes DVF. C'est la transformation logarithmique qui fait fonctionner le modèle linéaire, portant le R&sup2; de 0,096 à 0,275 ; une forêt aléatoire réduit ensuite l'erreur de <b>265 214 &euro; à 58 750 &euro;</b> en renonçant aux prix implicites interprétables que la méthode existe précisément pour produire.</td></tr><tr><td><b>Satisfaction parfum</b><br><span class=\"meta\">R et Quarto, projet de groupe</span></td><td>Classification binaire sur environ 24 000 parfums. Quatre modèles comparés sur les courbes ROC et les matrices de confusion ; la forêt aléatoire est en tête avec une <b>AUC de 0,693</b>, et tous les modèles se situent entre 0,65 et 0,69, ce qui est le résultat honnête.</td></tr><tr><td><b>Web full-stack</b><br><span class=\"meta\">Node, Express, SQLite, seul</span></td><td>Neuf travaux pratiques aboutissant à un serveur complet avec persistance, hachage des mots de passe, sessions et authentification.</td></tr></tbody></table></div>"
+        "html": "<div class=\"tw\"><table><thead><tr><th>Projet</th><th>Résultat</th></tr></thead><tbody><tr><td><b><a href=\"https://tewf.github.io/University-Coursework/Master/M1/S7/Programming/TSP/\">Solveur TSP</a></b><br><span class=\"meta\">C++20, projet en binôme</span></td><td>Six méthodes pour le voyageur de commerce symétrique : Held-Karp, qui démontre l'optimum, et cinq heuristiques menées par l'insertion de la paire la plus éloignée. Celle-ci arrive en médiane à <b>7,6 %</b> au-dessus de l'optimum démontré sur les quinze instances TSPLIB fournies ; chaque tournée de la page est dessinée par le solveur lui-même, et une visionneuse place les villes en 3D à partir des seules distances.</td></tr><tr><td><b><a href=\"https://tewf.github.io/University-Coursework/Master/M1/S7/AlgorithmicProblemSolving/\">Résolution de problèmes algorithmiques</a></b><br><span class=\"meta\">Python, C et C++, projets de groupe</span></td><td>Un labyrinthe, un bâton de bonbons, un emploi du temps d'école et un ordre de perçage : pour chacun, une méthode, la preuve de sa garantie, puis un banc d'essai. Sur un labyrinthe de 65 536 cellules, lire le labyrinthe comme l'arbre de ses divisions examine 1 933 cellules pour atteindre le coin opposé, là où Dijkstra en parcourt 58 031.</td></tr><tr><td><b><a href=\"https://tewf.github.io/University-Coursework/Master/M1/S7/Logic/\">Logique pour l'intelligence artificielle</a></b><br><span class=\"meta\">le projet du cours, Python, Prolog et ASP</span></td><td>Une base de connaissances sur les Alpes françaises, aplatie en 2 204 clauses puis soumise à trois stratégies de résolution. La résolution unitaire répond à chaque but en au plus 1 818 résolvantes, tandis que 5 des 6 exécutions des deux autres stratégies s'arrêtent au plafond de 100 000 sans avoir répondu.</td></tr><tr><td><b><a href=\"https://tewf.github.io/University-Coursework/Master/M1/S7/AppliedProbabilityAndStatistics/\">Krigeage d'un simulateur de bâtiment</a></b><br><span class=\"meta\">Python, TP de statistiques</span></td><td>Mille exécutions annuelles EnergyPlus d'une petite cabane tiennent lieu de simulateur coûteux ; un krigeage ajusté sur 150 d'entre elles doit prédire les 850 qu'il n'a jamais vues. La sortie instructive est le confort thermique, qu'aucune entrée ne corrèle au-delà de 0,25 parce que la vraie forme est une bosse dans la consigne de jour : le métamodèle atteint pourtant un R&sup2; de 0,928.</td></tr><tr><td><b><a href=\"https://tewf.github.io/University-Coursework/Bachelor/L3/S5/Econometrie1/\">Prix de l'immobilier grenoblois</a></b><br><span class=\"meta\">R et Python, projet de groupe</span></td><td>Prix hédoniques sur les données ouvertes DVF. C'est la transformation logarithmique qui fait fonctionner le modèle linéaire, portant le R&sup2; de 0,096 à 0,275 ; une forêt aléatoire réduit ensuite l'erreur de <b>265 214 &euro; à 58 750 &euro;</b> en renonçant aux prix implicites interprétables que la méthode existe précisément pour produire.</td></tr></tbody></table></div>"
       },
       {
         "type": "heading",
@@ -80,7 +80,7 @@
             "href": "https://tewf.github.io/University-Coursework/",
             "tag": "Site",
             "title": "Le site publié",
-            "desc": "Une page par cours, des graphiques tracés à partir des fichiers de résultats, et le bot Battleship jouant une partie enregistrée."
+            "desc": "Une page par cours, des graphiques tracés à partir des fichiers de résultats, et une tournée de TSP à explorer."
           },
           {
             "href": "https://github.com/Tewf/University-Coursework",

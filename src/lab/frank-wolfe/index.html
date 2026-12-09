@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frank-Wolfe, one comparison | Mohamed Hamlil</title>
+<meta name="description" content="Pairwise Frank-Wolfe runs live on a polygon: at each call to the linear-minimisation oracle, the one comparison that says whether its vertex is already active.">
+<link rel="canonical" href="https://tewf.github.io/lab/frank-wolfe/">
+<link rel="alternate" hreflang="en" href="https://tewf.github.io/lab/frank-wolfe/">
+<link rel="alternate" hreflang="fr" href="https://tewf.github.io/fr/lab/frank-wolfe/">
+<link rel="alternate" hreflang="x-default" href="https://tewf.github.io/lab/frank-wolfe/">
+<link rel="icon" href="/site/favicon.svg" type="image/svg+xml">
+<style>
+  :root {
+    --ground: #05080F; --panel: #0B1220; --grid: #1C2A44;
+    --signal: #BDEBFF; --accent: #3FA9F5; --optimum: #FFC46B; --atom: #8A63FE;
+    --text: #E6EEF8; --muted: #7C8CA6;
+    --mono: "JetBrains Mono Variable", ui-monospace, monospace;
+    --sans: "Archivo Variable", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--ground); color: var(--text); font-family: var(--sans); }
+  .stage { position: relative; height: 100svh; min-height: 560px; overflow: hidden; isolation: isolate;
+    touch-action: pan-y; cursor: crosshair; outline: none; }
+  .stage:focus-visible { box-shadow: inset 0 0 0 2px var(--accent); }
+  .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: -1; }
+  .hud { position: absolute; inset: clamp(16px, 3vw, 40px); display: grid; grid-template-rows: auto 1fr auto; pointer-events: none; }
+  .hud > * { pointer-events: auto; }
+  /* corner brackets frame the instrument */
+  .hud::before, .hud::after { content: ""; position: absolute; width: 22px; height: 22px; border: 1px solid var(--grid); }
+  .hud::before { top: -8px; left: -8px; border-right: 0; border-bottom: 0; }
+  .hud::after { bottom: -8px; right: -8px; border-left: 0; border-top: 0; }
+  .home { margin: 0 0 14px; font: 500 13px/1.4 var(--mono); }
+  .home a { color: var(--text); text-decoration: none; border-bottom: 1px solid var(--grid); }
+  .home a:hover { border-color: var(--accent); }
+  .kicker { font: 400 12px/1.4 var(--mono); color: var(--muted); margin: 0 0 10px; letter-spacing: .02em; }
+  .kicker b { color: var(--accent); font-weight: 500; }
+  h1 {
+    margin: 0; max-width: 15ch; font-weight: 300; font-variation-settings: "wdth" 112;
+    font-size: clamp(36px, 6.2vw, 92px); line-height: .94; letter-spacing: -.02em; color: var(--text);
+  }
+  h1 em { font-style: normal; font-weight: 700; color: var(--signal); }
+  .readout { align-self: end; justify-self: end; margin: 0; width: min(340px, 100%);
+    font: 400 12px/1.2 var(--mono); background: color-mix(in oklab, var(--panel) 72%, transparent);
+    border: 1px solid var(--grid); padding: 14px 16px; backdrop-filter: blur(6px); }
+  .legend { display: grid; gap: 2px; color: var(--muted); padding-bottom: 8px; }
+  .r { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: baseline; padding: 7px 0; }
+  .r + .r { border-top: 1px solid var(--grid); }
+  .r dt { color: var(--muted); }
+  .r dd { margin: 0; color: var(--text); text-align: right; font-variant-numeric: tabular-nums; }
+  .r dd[data-out="certified"] { color: var(--signal); }
+  .r dd[data-out="hits"] { color: var(--optimum); }
+  .foot { display: flex; flex-wrap: wrap; gap: 8px 22px; align-items: center; justify-content: space-between;
+    font: 400 12px/1.4 var(--mono); color: var(--muted); padding-top: 14px; }
+  .foot output { color: var(--text); font-variant-numeric: tabular-nums; }
+  .about { max-width: 68ch; margin: 0 auto; padding: 72px 24px 96px; font-size: 17px; line-height: 1.6; color: #C7D2E3; }
+  .about h2 { font-weight: 600; font-size: 22px; color: var(--text); margin: 0 0 12px; }
+  .about code { font-family: var(--mono); font-size: .88em; color: var(--signal); overflow-wrap: anywhere; }
+  .about a { color: var(--signal); }
+  @media (max-width: 640px) {
+    .readout { justify-self: stretch; width: auto; }
+    .foot { font-size: 11px; }
+  }
+  /* the site's pages cross-fade into each other; this page joins in, except under reduced motion */
+  @media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
+</style>
+</head>
+<body>
+<section class="stage" aria-labelledby="title" tabindex="0" data-fw
+  data-calls="0" data-certified="0" data-hits="0" data-active="1" data-vertices="72" data-done="false" data-target="0,0">
+  <canvas aria-hidden="true"></canvas>
+  <div class="hud">
+    <header>
+      <p class="home"><a href="/">Mohamed Hamlil</a></p>
+      <p class="kicker"><b>live</b>, computed in this browser</p>
+      <h1 id="title">Frank-Wolfe, <em>one comparison</em></h1>
+    </header>
+    <dl class="readout" data-readout>
+      <div class="legend"><span>pairwise Frank-Wolfe, 72 corners</span><span>how each oracle call was settled</span></div>
+      <div class="r"><dt>oracle calls</dt><dd data-out="calls">0</dd></div>
+      <div class="r"><dt>&lang;g,v&rang;&nbsp;&lt;&nbsp;&lang;g,s&rang;, absent</dt><dd data-out="certified">0</dd></div>
+      <div class="r"><dt>&lang;g,v&rang; ties s, active</dt><dd data-out="hits">0</dd></div>
+      <div class="r"><dt>active corners</dt><dd data-out="active">1</dd></div>
+      <div class="r"><dt>this step</dt><dd data-out="verdict">-</dd></div>
+    </dl>
+    <div class="foot">
+      <span>step <output data-out="step">0 / 900</output></span>
+      <span>dual gap <output data-out="gap">-</output></span>
+      <span class="hint">drag the amber target, or focus the stage and use the arrow keys</span>
+    </div>
+  </div>
+</section>
+<section class="about">
+  <h2>What you are watching</h2>
+  <p>The polygon is the set of allowed points and its corners are its vertices. Pairwise Frank-Wolfe looks for the point of the polygon closest to the amber target, which you can drag, or move with the arrow keys once the stage has the focus. The pale dot is the current iterate and the trail is its path. Each step computes the gradient g at the iterate, asks the linear-minimisation oracle for the corner v that minimises &lang;g,&middot;&rang; over the whole polygon, and shifts weight from the active corner that maximises it toward v. The glowing corners are the active set, the corners that still carry weight; the glow grows with the weight.</p>
+  <p>That shift has to place its weight: on the entry of v if the corner is already active, on a new entry otherwise. The library long answered that question by scanning the active set, corner by corner, at every call. The comparison drawn between s and v answers it with no search at all: s is the active corner that minimises &lang;g,&middot;&rang;, so if &lang;g,v&rang;&nbsp;&lt;&nbsp;&lang;g,s&rang; then v cannot be active, since its value would have shown up in the minimisation that produced s. A tie is settled by one comparison with s itself, which is the case where v is s. The panel counts, live, how each call was settled.</p>
+  <h2>What was measured</h2>
+  <p>On the Birkhoff polytope of doubly stochastic matrices with n&nbsp;=&nbsp;60, one pairwise Frank-Wolfe run made 20,001 calls to the oracle and its active set reached 9,368 atoms, with the scan costing 10.4% of the run; the comparison decided every one of those calls (<code>measurement/results_algorithms.csv</code>, the pfw row of birkhoff_n60). Timed alone on an active set of 389 of those atoms, for a vertex that is absent, the comparison costs about 10&nbsp;ns where the scan costs 2,071&nbsp;ns (<code>microbenchmark/results_certificate_timing.csv</code>, birkhoff_n60, miss). Why the comparison is enough, with the correctness argument and the code, is in <a href="https://github.com/Tewf/frankwolfe-active-set-lookup">frankwolfe-active-set-lookup</a>; the guide folder of that repository restates both algorithms in four short files with no dependency on the library. The change was merged into FrankWolfe.jl as <a href="https://github.com/ZIB-IOL/FrankWolfe.jl/pull/649">pull request #649</a>.</p>
+  <p>Nothing here is pre-rendered: the polygon, the iterate and the panel are the computation, drawn on a canvas with no library. With reduced motion requested, the page runs the whole optimisation once and shows the finished state.</p>
+</section>
+<script type="module" src="/src/lab/frank-wolfe/entry.js"></script>
+</body>
+</html>

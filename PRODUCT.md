@@ -73,7 +73,7 @@ results, not omissions.
   internship that preceded it says the wrong thing about whose work it is. The
   ninth page is `research/tensor-rank-toolkit/`, and the bilinear page was cut
   back to a pointer wherever the two would otherwise have said the same thing,
-  so the page count grew without the site repeating itself. Odophone, the
+  so the page count grew without the site repeating itself. A venture's site, the
   playable game `shots`, and `backend-systems` were each offered and declined and
   stay declined; `shots` is moot while it is private.
 - Static. Content lives in `content/`, is rendered by `tools/build-pages.mjs`
@@ -96,9 +96,8 @@ results, not omissions.
 
 - Name: **Mohamed Ali Tewfik Hamlil**, published as *Mohamed Hamlil*. GitHub `Tewf`.
 - **No em dashes in prose.** House style, stated 2026-08-15.
-- Odophone's identity (Fraunces + Inter, the copper and vellum palette, the
-  wordmark) belongs to the venture, not to this site, and its figurative mark is
-  not yet filed. Those assets stay out.
+- A venture's visual identity (its fonts, palette and marks) belongs to the
+  venture, not to this site. Those assets stay out.
 - The existing line "I count what things cost, then try to make them cost less" is
   his and is good; it is available to the redesign, not mandatory.
 
