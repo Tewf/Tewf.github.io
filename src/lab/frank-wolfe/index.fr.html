@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frank-Wolfe, une seule comparaison | Mohamed Hamlil</title>
+<meta name="description" content="Frank-Wolfe par paires tourne en direct sur un polygone : à chaque appel de l’oracle de minimisation linéaire, la comparaison unique qui dit si son sommet est déjà actif.">
+<link rel="canonical" href="https://tewf.github.io/fr/lab/frank-wolfe/">
+<link rel="alternate" hreflang="en" href="https://tewf.github.io/lab/frank-wolfe/">
+<link rel="alternate" hreflang="fr" href="https://tewf.github.io/fr/lab/frank-wolfe/">
+<link rel="alternate" hreflang="x-default" href="https://tewf.github.io/lab/frank-wolfe/">
+<link rel="icon" href="/site/favicon.svg" type="image/svg+xml">
+<style>
+  :root {
+    --ground: #05080F; --panel: #0B1220; --grid: #1C2A44;
+    --signal: #BDEBFF; --accent: #3FA9F5; --optimum: #FFC46B; --atom: #8A63FE;
+    --text: #E6EEF8; --muted: #7C8CA6;
+    --mono: "JetBrains Mono Variable", ui-monospace, monospace;
+    --sans: "Archivo Variable", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--ground); color: var(--text); font-family: var(--sans); }
+  .stage { position: relative; height: 100svh; min-height: 560px; overflow: hidden; isolation: isolate;
+    touch-action: pan-y; cursor: crosshair; outline: none; }
+  .stage:focus-visible { box-shadow: inset 0 0 0 2px var(--accent); }
+  .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: -1; }
+  .hud { position: absolute; inset: clamp(16px, 3vw, 40px); display: grid; grid-template-rows: auto 1fr auto; pointer-events: none; }
+  .hud > * { pointer-events: auto; }
+  /* les équerres encadrent l’instrument */
+  .hud::before, .hud::after { content: ""; position: absolute; width: 22px; height: 22px; border: 1px solid var(--grid); }
+  .hud::before { top: -8px; left: -8px; border-right: 0; border-bottom: 0; }
+  .hud::after { bottom: -8px; right: -8px; border-left: 0; border-top: 0; }
+  .home { margin: 0 0 14px; font: 500 13px/1.4 var(--mono); }
+  .home a { color: var(--text); text-decoration: none; border-bottom: 1px solid var(--grid); }
+  .home a:hover { border-color: var(--accent); }
+  .kicker { font: 400 12px/1.4 var(--mono); color: var(--muted); margin: 0 0 10px; letter-spacing: .02em; }
+  .kicker b { color: var(--accent); font-weight: 500; }
+  h1 {
+    margin: 0; max-width: 15ch; font-weight: 300; font-variation-settings: "wdth" 112;
+    font-size: clamp(36px, 6.2vw, 92px); line-height: .94; letter-spacing: -.02em; color: var(--text);
+  }
+  h1 em { font-style: normal; font-weight: 700; color: var(--signal); }
+  .readout { align-self: end; justify-self: end; margin: 0; width: min(340px, 100%);
+    font: 400 12px/1.2 var(--mono); background: color-mix(in oklab, var(--panel) 72%, transparent);
+    border: 1px solid var(--grid); padding: 14px 16px; backdrop-filter: blur(6px); }
+  .legend { display: grid; gap: 2px; color: var(--muted); padding-bottom: 8px; }
+  .r { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: baseline; padding: 7px 0; }
+  .r + .r { border-top: 1px solid var(--grid); }
+  .r dt { color: var(--muted); }
+  .r dd { margin: 0; color: var(--text); text-align: right; font-variant-numeric: tabular-nums; }
+  .r dd[data-out="certified"] { color: var(--signal); }
+  .r dd[data-out="hits"] { color: var(--optimum); }
+  .foot { display: flex; flex-wrap: wrap; gap: 8px 22px; align-items: center; justify-content: space-between;
+    font: 400 12px/1.4 var(--mono); color: var(--muted); padding-top: 14px; }
+  .foot output { color: var(--text); font-variant-numeric: tabular-nums; }
+  .about { max-width: 68ch; margin: 0 auto; padding: 72px 24px 96px; font-size: 17px; line-height: 1.6; color: #C7D2E3; }
+  .about h2 { font-weight: 600; font-size: 22px; color: var(--text); margin: 0 0 12px; }
+  .about code { font-family: var(--mono); font-size: .88em; color: var(--signal); overflow-wrap: anywhere; }
+  .about a { color: var(--signal); }
+  @media (max-width: 640px) {
+    .readout { justify-self: stretch; width: auto; }
+    .foot { font-size: 11px; }
+  }
+  /* les pages du site se fondent l’une dans l’autre ; celle-ci s’y joint, sauf en mouvement réduit */
+  @media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
+</style>
+</head>
+<body>
+<section class="stage" aria-labelledby="title" tabindex="0" data-fw
+  data-calls="0" data-certified="0" data-hits="0" data-active="1" data-vertices="72" data-done="false" data-target="0,0">
+  <canvas aria-hidden="true"></canvas>
+  <div class="hud">
+    <header>
+      <p class="home"><a href="/fr/">Mohamed Hamlil</a></p>
+      <p class="kicker"><b>en direct</b>, calculé dans ce navigateur</p>
+      <h1 id="title">Frank-Wolfe, <em>une seule comparaison</em></h1>
+    </header>
+    <dl class="readout" data-readout>
+      <div class="legend"><span>Frank-Wolfe par paires, 72 coins</span><span>comment chaque appel de l’oracle a été tranché</span></div>
+      <div class="r"><dt>appels de l’oracle</dt><dd data-out="calls">0</dd></div>
+      <div class="r"><dt>&lang;g,v&rang;&nbsp;&lt;&nbsp;&lang;g,s&rang;, absent</dt><dd data-out="certified">0</dd></div>
+      <div class="r"><dt>&lang;g,v&rang; égal à s, actif</dt><dd data-out="hits">0</dd></div>
+      <div class="r"><dt>coins actifs</dt><dd data-out="active">1</dd></div>
+      <div class="r"><dt>ce pas</dt><dd data-out="verdict">-</dd></div>
+    </dl>
+    <div class="foot">
+      <span>pas <output data-out="step">0 / 900</output></span>
+      <span>saut dual <output data-out="gap">-</output></span>
+      <span class="hint">glissez la cible ambre, ou donnez le focus à la scène puis utilisez les flèches</span>
+    </div>
+  </div>
+</section>
+<section class="about">
+  <h2>Ce que vous observez</h2>
+  <p>Le polygone est l’ensemble des points admissibles et ses coins en sont les sommets. Frank-Wolfe par paires cherche le point du polygone le plus proche de la cible ambre, que vous pouvez glisser, ou déplacer avec les flèches une fois la scène focalisée. Le point pâle est l’itéré courant et sa trace le chemin parcouru. Chaque pas calcule le gradient g à l’itéré, demande à l’oracle de minimisation linéaire le coin v qui minimise &lang;g,&middot;&rang; sur tout le polygone, et déplace du poids du coin actif qui le maximise vers v. Les coins allumés forment l’ensemble actif, ceux qui portent encore du poids ; l’éclat grandit avec le poids.</p>
+  <p>Ce déplacement doit placer son poids : sur l’entrée de v si le coin est déjà actif, sur une nouvelle sinon. La bibliothèque répondait longtemps à cette question en parcourant l’ensemble actif, coin par coin, à chaque appel. La comparaison tracée entre s et v y répond sans aucune recherche : s est le coin actif qui minimise &lang;g,&middot;&rang; ; si &lang;g,v&rang;&nbsp;&lt;&nbsp;&lang;g,s&rang; alors v ne peut pas être actif, car sa valeur aurait dû paraître dans la minimisation qui a produit s. Une égalité se tranche par une seule comparaison avec s lui-même, cas où v est s. Le panneau compte, en direct, comment chaque appel a été tranché.</p>
+  <h2>Ce qui a été mesuré</h2>
+  <p>Sur le polytope de Birkhoff des matrices bistochastiques à n&nbsp;=&nbsp;60, une exécution de Frank-Wolfe par paires a fait 20 001 appels à l’oracle et son ensemble actif a atteint 9 368 atomes, le parcours coûtant 10,4 % du temps de calcul ; la comparaison a tranché chacun de ces appels (<code>measurement/results_algorithms.csv</code>, ligne pfw de birkhoff_n60). Par appel sur ces atomes, la comparaison coûte environ 10&nbsp;ns là où le parcours en coûte 2 071 (<code>microbenchmark/results_certificate_timing.csv</code>, birkhoff_n60, miss). Pourquoi la comparaison suffit, avec l’argument d’exactitude et le code, est dans <a href="https://github.com/Tewf/frankwolfe-active-set-lookup">frankwolfe-active-set-lookup</a> ; le dossier guide de ce dépôt réécrit les deux algorithmes en quatre petits fichiers sans dépendance à la bibliothèque. La modification a été fusionnée dans FrankWolfe.jl comme <a href="https://github.com/ZIB-IOL/FrankWolfe.jl/pull/649">demande de fusion #649</a>.</p>
+  <p>Rien ici n’est précalculé : le polygone, l’itéré et le panneau sont le calcul, dessinés sur un canvas sans bibliothèque. Si la réduction des animations est demandée, la page joue toute l’optimisation une fois et montre l’état final.</p>
+</section>
+<script type="module" src="/src/lab/frank-wolfe/entry.js"></script>
+</body>
+</html>

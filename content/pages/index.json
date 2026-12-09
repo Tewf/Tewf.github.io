@@ -82,10 +82,10 @@
             "when": "2026"
           },
           {
-            "key": "lab-descent",
-            "href": "/lab/descent/",
-            "title": "Three optimisers, one landscape",
-            "line": "Gradient descent, momentum and Adam from 1 200 shared starts, drawn live with WebGL2.",
+            "key": "lab-frank-wolfe",
+            "href": "/lab/frank-wolfe/",
+            "title": "Frank-Wolfe, one comparison",
+            "line": "Pairwise Frank-Wolfe runs live on a polygon; one comparison settles each oracle call.",
             "where": "Lab",
             "when": "2026"
           },
@@ -229,10 +229,10 @@
             "when": "2026"
           },
           {
-            "key": "lab-descent",
-            "href": "/fr/lab/descent/",
-            "title": "Trois optimiseurs, un paysage",
-            "line": "Descente de gradient, momentum et Adam depuis 1 200 départs communs, dessinés en direct en WebGL2.",
+            "key": "lab-frank-wolfe",
+            "href": "/fr/lab/frank-wolfe/",
+            "title": "Frank-Wolfe, une seule comparaison",
+            "line": "Frank-Wolfe par paires tourne en direct sur un polygone ; une comparaison tranche chaque appel de l’oracle.",
             "where": "Labo",
             "when": "2026"
           },

@@ -2,6 +2,6 @@
 import '@fontsource-variable/archivo';
 import '@fontsource-variable/archivo/wdth.css';
 import '@fontsource-variable/jetbrains-mono';
-import { mountDescent } from './descent.js';
+import { mountFrankWolfe } from './frankwolfe.js';
 
-mountDescent(document.querySelector('[data-descent]'));
+mountFrankWolfe(document.querySelector('[data-fw]'));

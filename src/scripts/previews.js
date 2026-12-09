@@ -206,15 +206,15 @@ export const SETS = {
     ],
   },
 
-  'lab-descent': {
+  'lab-frank-wolfe': {
     caption: {
-      en: 'Gradient descent, momentum and Adam from the same 1 200 starts, early in the run',
-      fr: 'Descente de gradient, momentum et Adam depuis les mêmes 1 200 départs, au début de la course',
+      en: 'Pairwise Frank-Wolfe on a polygon, the oracle’s vertex and the best active atom compared at each step',
+      fr: 'Frank-Wolfe par paires sur un polygone, le sommet de l’oracle et le meilleur atome actif comparés à chaque pas',
     },
     images: [
-      { src: 'still-lab-descent.webp', w: 800, h: 528,
-        alt: { en: 'Three optimisers racing on one loss landscape',
-               fr: 'Trois optimiseurs sur un même paysage de perte' } },
+      { src: 'still-lab-frank-wolfe.webp', w: 800, h: 528,
+        alt: { en: 'Pairwise Frank-Wolfe closing in on the closest point of a polygon',
+               fr: 'Frank-Wolfe par paires approchant du point le plus proche d’un polygone' } },
     ],
   },
 };
