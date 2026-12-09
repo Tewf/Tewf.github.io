@@ -328,6 +328,7 @@ h1.stacked .line.dim { font-weight: 350; font-variation-settings: "wdth" 112; }
    the track slides under it, so the frame never widens past itself. */
 .pv-carousel {
   --pv-h: 300px;
+  --pv-frame-h: 480px;
   position: relative; overflow: hidden;
   animation: pv-in .3s cubic-bezier(.16, 1, .3, 1);
 }
@@ -343,6 +344,17 @@ h1.stacked .line.dim { font-weight: 350; font-variation-settings: "wdth" 112; }
   border-radius: var(--r-sm); background: var(--raised); display: block;
   border: 1px solid var(--line); padding: 4px;
 }
+/* A live widget takes the picture's box on a project page's own header. The
+   still stays in the slide as the fallback the choosers and reduced motion
+   show (preview.js gives the frame its address only near view). */
+.pv-slide[data-embed] img { display: none; }
+.pv-embed {
+  width: 100%; height: var(--pv-frame-h); display: block;
+  border: 0; border-radius: var(--r-sm); background: var(--raised);
+}
+/* A live widget is taller than a still, so the arrows ride lower with it. */
+.pv-carousel[data-live] .pv-prev,
+.pv-carousel[data-live] .pv-next { top: calc(var(--pv-frame-h) / 2); }
 /* The picture's own words travel under it, its measured result beside them. */
 .pv-note {
   display: flex; flex-wrap: wrap; gap: .15rem .9rem; align-items: baseline;
@@ -387,11 +399,11 @@ h1.stacked .line.dim { font-weight: 350; font-variation-settings: "wdth" 112; }
 
 @media (hover: none) {
   .preview { position: static; }
-  .pv-carousel { --pv-h: 230px; }
+  .pv-carousel { --pv-h: 230px; --pv-frame-h: 560px; }
   .pv-prev, .pv-next { opacity: 1; }
 }
 @media (max-width: 640px) {
-  .pv-carousel { --pv-h: 200px; }
+  .pv-carousel { --pv-h: 200px; --pv-frame-h: 560px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .pv-carousel { animation: none; }
