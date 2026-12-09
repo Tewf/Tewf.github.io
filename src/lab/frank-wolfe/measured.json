@@ -33,5 +33,12 @@
     "column": "lookup_ns",
     "value": 2071.02,
     "label": "linear scan on birkhoff_n60, miss: nanoseconds per call"
+  },
+  {
+    "file": "microbenchmark/results_certificate_timing.csv",
+    "line": 11,
+    "column": "size",
+    "value": 389,
+    "label": "the active set the birkhoff_n60 timings were taken on: number of atoms"
   }
 ]

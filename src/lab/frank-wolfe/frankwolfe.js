@@ -68,7 +68,7 @@ export function mountFrankWolfe(stage) {
   stage.querySelectorAll('[data-out]').forEach((el) => { out[el.dataset.out] = el; });
   stage.dataset.vertices = String(VERTS);
 
-  const t = [1.32 * Math.cos(2.35), 1.32 * Math.sin(2.35)];   // the target, outside the polygon
+  const t = [0.34, -0.21];   // the target, inside the polygon: the optimum then needs several active corners
   const x = [0, 0];                                           // the iterate
   let activeIdx = [], activeW = [];
   let calls = 0, certified = 0, hits = 0, steps = 0, done = false;
@@ -154,11 +154,19 @@ export function mountFrankWolfe(stage) {
     if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
   }
 
+  // Where the polygon sits: right of the title on a wide screen, lower on a
+  // tall one, so the heading never covers the run. Shared by the drawing
+  // (device pixels) and the pointer (CSS pixels).
+  function view(W, H) {
+    const wide = W > H * 1.25;
+    const sc = (wide ? Math.min(W * 0.46, H * 0.74) : Math.min(W, H * 0.46)) / (2 * WORLD);
+    return { sc, cx: wide ? W * 0.58 : W / 2, cy: wide ? H * 0.46 : H * 0.47 };
+  }
+
   function render() {
     resize();
     const W = canvas.width, H = canvas.height;
-    const sc = Math.min(W, H) / (2 * WORLD);
-    const cx = W / 2, cy = H / 2;
+    const { sc, cx, cy } = view(W, H);
     const px = (p) => cx + p[0] * sc, py = (p) => cy - p[1] * sc;
     const mono = (size) => `${Math.round(size * (Math.min(devicePixelRatio || 1, 2)))}px "JetBrains Mono Variable", ui-monospace, monospace`;
 
@@ -239,8 +247,8 @@ export function mountFrankWolfe(stage) {
   // ---------- the visitor moves the target ----------
   function worldFromEvent(e) {
     const r = canvas.getBoundingClientRect();
-    const sc = Math.min(r.width, r.height) / (2 * WORLD);
-    return [(e.clientX - r.left - r.width / 2) / sc, (r.height / 2 - (e.clientY - r.top)) / sc];
+    const { sc, cx, cy } = view(r.width, r.height);
+    return [(e.clientX - r.left - cx) / sc, (cy - (e.clientY - r.top)) / sc];
   }
   let dragging = false;
   function setTarget(e) {
